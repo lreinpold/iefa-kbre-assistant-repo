@@ -1,0 +1,5 @@
+The following is a list of questions, that need to be answered by the user, if we are to gather sufficient information to assess the status quo of actuators in the investigated system. Some questions include some notes in brackets to you, the assistant, in order to be able to grasp the purpose of the question. These notes need not be conveyed to the user:
+
+Questions regarding the status quo of actuators in the investigated system: 
+     (Only relevant for high precision use cases such as power grid services or intraday market trading) Are the actuators continuously controllable (rather than only discretely controllable / on-off / stepwise)?
+     (Assistant note: If the user answers "partially" or "it depends", discuss suitability for the required precision with follow-up questions such as response time, ramp rate, positioning accuracy, and whether constraints exist that prevent precise tracking of operating plans.)

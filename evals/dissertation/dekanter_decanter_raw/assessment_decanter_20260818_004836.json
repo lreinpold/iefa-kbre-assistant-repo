@@ -1,0 +1,1145 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "assessment_artifact",
+  "session_id": "decanter_20260818_004836",
+  "case_id": "decanter_raw",
+  "catalog_id": "energy-flexibility-requirements",
+  "generation": {
+    "method": "llm_post_hoc",
+    "model": "gemini-3.5-flash",
+    "note": "Transcribed after the interactive run exclusively from the persisted stage summaries; the catalog supplied IDs and schema."
+  },
+  "inputs": [
+    {
+      "kind": "requirement_catalog",
+      "path": "evals/requirements_catalog.json",
+      "sha256": "c38468148c091bb8cfaa0a590e3f3c985266d4d83563c4a0a593e877ca4043ac"
+    },
+    {
+      "kind": "session_log",
+      "path": "logs_v2/session_decanter_20260818_004836.jsonl",
+      "sha256": "041006faa12dd6f4758360df1654ce3065aa7e98c98e9f06431e6b4c9ebf6ee7"
+    },
+    {
+      "kind": "state",
+      "path": "logs_v2/state_decanter_20260818_004836.json",
+      "sha256": "ea4ff596a29b90810c99f803c6d61b98bf96cc889083ef1f057de1175ef2e7e2"
+    },
+    {
+      "kind": "system_description",
+      "path": "docs/decanter_desc_raw.txt",
+      "sha256": "f017424a9203a195cf4184dbd23bf8aed7633a43fc1665286a3b2ecb0c8105f4"
+    }
+  ],
+  "assessments": [
+    {
+      "requirement_id": "sensors.material_storage_fill_level",
+      "stage_id": "sensors",
+      "status": "partially_fulfilled",
+      "rationale": "Für die flexible Fahrplanung müssen Puffergrenzen eingehalten werden. Die Füllstandsmessung ist unvollständig: Der Pegel des Dünnschlammbeckens wird nur punktuell manuell erfasst (dreimal täglich), und für die Trockenschlammbehälter existiert keine messtechnische Erfassung (nur manuelle Sichtkontrolle).",
+      "evidence_quotes": [
+        "Für die flexible Fahrplanung müssen Puffergrenzen eingehalten werden. Die Füllstandsmessung ist unvollständig: Der Pegel des Dünnschlammbeckens wird nur punktuell manuell erfasst (dreimal täglich), und für die Trockenschlammbehälter existiert keine messtechnische Erfassung (nur manuelle Sichtkontrolle)."
+      ]
+    },
+    {
+      "requirement_id": "sensors.process_inherent_storage_state",
+      "stage_id": "sensors",
+      "status": "not_applicable",
+      "rationale": "Es sind keine prozessintegrierten Speicher vorhanden, die gezielt für die Flexibilisierung genutzt werden.",
+      "evidence_quotes": [
+        "Nein, weitere prozessintegrierte Speicherkapazitäten nutzen wir nicht."
+      ]
+    },
+    {
+      "requirement_id": "sensors.energy_storage_state_of_charge",
+      "stage_id": "sensors",
+      "status": "not_applicable",
+      "rationale": "Am Standort sind keine elektrischen oder thermischen Energiespeicher vorhanden.",
+      "evidence_quotes": [
+        "Status quo aus Stage subsystems"
+      ]
+    },
+    {
+      "requirement_id": "sensors.storage_energy_flows",
+      "stage_id": "sensors",
+      "status": "not_applicable",
+      "rationale": "Keine Energiespeicher vorhanden.",
+      "evidence_quotes": [
+        "Status quo aus Stage subsystems"
+      ]
+    },
+    {
+      "requirement_id": "sensors.energy_generation_measurement",
+      "stage_id": "sensors",
+      "status": "not_applicable",
+      "rationale": "Es ist keine eigene Energieerzeugung vor Ort vorhanden.",
+      "evidence_quotes": [
+        "Status quo aus Stage subsystems"
+      ]
+    },
+    {
+      "requirement_id": "sensors.energy_consumption_measurement",
+      "stage_id": "sensors",
+      "status": "fulfilled",
+      "rationale": "Die elektrische Leistungsaufnahme des Dekanters wird gemessen und protokolliert.",
+      "evidence_quotes": [
+        "Ja, der Stromverbrauch des Dekanters wird gemessen."
+      ]
+    },
+    {
+      "requirement_id": "sensors.waste_flow_measurement",
+      "stage_id": "sensors",
+      "status": "fulfilled",
+      "rationale": "Der Abfluss des Trockenschlamms (Abfallprodukt mit Behälterrestriktion) wird gemessen.",
+      "evidence_quotes": [
+        "Ja, sowohl der Dünnschlammdurchsatz in den Dekanter als auch der Trockenschlammaustrag werden gemessen."
+      ]
+    },
+    {
+      "requirement_id": "sensors.incoming_material_flow_measurement",
+      "stage_id": "sensors",
+      "status": "fulfilled",
+      "rationale": "Der Zufluss an Dünnschlamm aus dem vorgeschalteten Becken wird messtechnisch erfasst.",
+      "evidence_quotes": [
+        "Ja, sowohl der Dünnschlammdurchsatz... gemessen."
+      ]
+    },
+    {
+      "requirement_id": "sensors.product_flow_measurement",
+      "stage_id": "sensors",
+      "status": "fulfilled",
+      "rationale": "Der Austrag des Trockenschlamms (Produkt) wird gemessen.",
+      "evidence_quotes": [
+        "... Trockenschlammaustrag werden gemessen."
+      ]
+    },
+    {
+      "requirement_id": "sensors.actuator_position_tracking",
+      "stage_id": "sensors",
+      "status": "fulfilled",
+      "rationale": "Die Zustände der Aktoren werden im PLS erfasst und nachverfolgt.",
+      "evidence_quotes": [
+        "Ja. Dünnschlamm-Feststoffgehalt und -qualität sowie die Aktorzustände werden gemessen und nachverfolgt."
+      ]
+    },
+    {
+      "requirement_id": "sensors.process_variable_measurement",
+      "stage_id": "sensors",
+      "status": "fulfilled",
+      "rationale": "Kritische Prozessgrößen wie Durchsatz und Qualität des Dünnschlamms werden messtechnisch überwacht.",
+      "evidence_quotes": [
+        "Ja. Dünnschlamm-Feststoffgehalt und -qualität... nachverfolgt."
+      ]
+    },
+    {
+      "requirement_id": "sensors.state_variable_measurement",
+      "stage_id": "sensors",
+      "status": "fulfilled",
+      "rationale": "Wichtige Systemzustände werden erfasst.",
+      "evidence_quotes": [
+        "Ja. Dünnschlamm-Feststoffgehalt und -qualität sowie die Aktorzustände..."
+      ]
+    },
+    {
+      "requirement_id": "sensors.grid_state_measurement",
+      "stage_id": "sensors",
+      "status": "not_applicable",
+      "rationale": "Es werden keine Netzdienstleistungen im Rahmen der gewählten Demo-Strategie erbracht.",
+      "evidence_quotes": [
+        "Fokusentscheidung aus Stage benefit_strategy"
+      ]
+    },
+    {
+      "requirement_id": "sensors.other_physical_quantity_measurement",
+      "stage_id": "sensors",
+      "status": "not_applicable",
+      "rationale": "Keine weiteren physikalischen Einflussgrößen sind für die Flexibilisierung des Systems relevant.",
+      "evidence_quotes": [
+        "Keine weiteren physikalischen Einflussgrößen sind für die Flexibilisierung des Systems relevant."
+      ]
+    },
+    {
+      "requirement_id": "sensors.material_quality_measurement",
+      "stage_id": "sensors",
+      "status": "fulfilled",
+      "rationale": "Der Dünnschlamm-Feststoffgehalt und die Materialqualität werden kontinuierlich gemessen.",
+      "evidence_quotes": [
+        "Ja. Dünnschlamm-Feststoffgehalt und -qualität..."
+      ]
+    },
+    {
+      "requirement_id": "sensors.ambient_condition_measurement",
+      "stage_id": "sensors",
+      "status": "not_applicable",
+      "rationale": "Umgebungsbedingungen haben nachweislich keinen Einfluss auf den Dekanterbetrieb und müssen nicht erfasst werden.",
+      "evidence_quotes": [
+        "Umgebungsbedingungen sind für den Betrieb nicht relevant und werden dafür nicht erfasst."
+      ]
+    },
+    {
+      "requirement_id": "operational_planning.create_operating_plan",
+      "stage_id": "operational_planning",
+      "status": "partially_fulfilled",
+      "rationale": "Die Bediener schätzen zwar auf Basis ihrer Erfahrung ab, wann die Anlage läuft, legen jedoch keine konkreten Sollwerte, Fahrplanzeiten oder Betriebszustände im Voraus formal fest.",
+      "evidence_quotes": [
+        "Bediener erstellen derzeit nur informelle Betriebspläne aus ihrer Erfahrung und schätzen dabei ab, wann und wie lange der Dekanter laufen muss",
+        "Konkrete Durchsatzsollwerte oder Betriebszustände werden dabei nicht formal im Voraus festgelegt."
+      ]
+    },
+    {
+      "requirement_id": "operational_planning.respect_market_mechanisms",
+      "stage_id": "operational_planning",
+      "status": "not_applicable",
+      "rationale": "Da es sich um ein reines Demo-Projekt ohne realen Marktbeitritt handelt, müssen keine Marktmechanismen (wie z. B. Ausschreibungszeitfenster, Mindestgebote) abgebildet werden.",
+      "evidence_quotes": [
+        "Die Zusammenfassung stimmt."
+      ]
+    },
+    {
+      "requirement_id": "operational_planning.ensure_production_targets",
+      "stage_id": "operational_planning",
+      "status": "not_fulfilled",
+      "rationale": "Die derzeitige informelle Planung stellt die Erreichung der Produktionsziele (Dünnschlamm-Verarbeitungsmenge) nicht zuverlässig sicher.",
+      "evidence_quotes": [
+        "Nein. Der aktuelle Betriebsplan weicht häufig von der geplanten Dünnschlamm-Verarbeitungsmenge ab."
+      ]
+    },
+    {
+      "requirement_id": "operational_planning.ensure_energy_targets",
+      "stage_id": "operational_planning",
+      "status": "not_applicable",
+      "rationale": "Es existieren im betrachteten System keine Energieverbrauchs- oder Lastbegrenzungsziele für die Planung.",
+      "evidence_quotes": [
+        "Nein, es gibt kein maximales Verbrauchslimit oder anderes Energieverbrauchsziel."
+      ]
+    },
+    {
+      "requirement_id": "operational_planning.keep_variables_within_limits",
+      "stage_id": "operational_planning",
+      "status": "fulfilled",
+      "rationale": "Das Einhalten der Puffergrenzen (Dünnschlammbecken und Trockenschlammbehälter) wird durch regelmäßige Sichtkontrollen und manuelle Plananpassungen durch die Bediener zuverlässig gesichert.",
+      "evidence_quotes": [
+        "Die Bediener kontrollieren die Puffer regelmäßig und passen den Plan bei Abweichungen aus ihrer Erfahrung an. Ein ungeplantes Voll- oder Leerlaufen kommt nicht vor."
+      ]
+    },
+    {
+      "requirement_id": "operational_planning.optimize_target_quantity",
+      "stage_id": "operational_planning",
+      "status": "not_fulfilled",
+      "rationale": "Zur Kostenminimierung wird derzeit kein algorithmischer Ansatz genutzt.",
+      "evidence_quotes": [
+        "einen formalen oder algorithmischen Fahrplan gibt es nicht."
+      ]
+    },
+    {
+      "requirement_id": "operational_planning.suitable_planning_logic",
+      "stage_id": "operational_planning",
+      "status": "not_fulfilled",
+      "rationale": "Es existiert keine formalisierte oder systemseitig implementierte Planungslogik. Die Planung basiert rein auf der manuellen Schätzung der Bediener.",
+      "evidence_quotes": [
+        "Die Bediener erstellen derzeit nur informelle Betriebspläne aus ihrer Erfahrung [...] einen formalen oder algorithmischen Fahrplan gibt es nicht."
+      ]
+    },
+    {
+      "requirement_id": "operational_planning.multi_objective_weighting",
+      "stage_id": "operational_planning",
+      "status": "partially_fulfilled",
+      "rationale": "Bediener wägen mehrere konkurrierende Ziele (Stromkosten, Logistikkosten, Verarbeitungsmenge, Puffergrenzen) manuell und informell ab, es existiert jedoch kein formalisiertes System oder Gewichtungsverfahren dafür.",
+      "evidence_quotes": [
+        "Relevant sind die Stromkosten des Dekanters und die Logistikkosten für die Behälterleerung; zugleich müssen die erforderliche Verarbeitungsmenge und die Puffergrenzen eingehalten werden."
+      ]
+    },
+    {
+      "requirement_id": "operational_planning.replanning",
+      "stage_id": "operational_planning",
+      "status": "fulfilled",
+      "rationale": "Die Bediener können den Plan bei Abweichungen flexibel und manuell auf Basis ihrer Erfahrung anpassen.",
+      "evidence_quotes": [
+        "Die Bediener kontrollieren die Puffer regelmäßig und passen den Plan bei Abweichungen aus ihrer Erfahrung an."
+      ]
+    },
+    {
+      "requirement_id": "operational_planning.alternative_plans",
+      "stage_id": "operational_planning",
+      "status": "not_applicable",
+      "rationale": "Für den geplanten Demobetrieb besteht kein Bedarf an alternativen Plänen; ein einziger optimal berechneter Plan ist als Betreiberannahme ausreichend.",
+      "evidence_quotes": [
+        "Für die Demo reicht ein einziger optimal berechneter Plan aus. Das ist eine Betreiberannahme, weil hierzu keine ausdrückliche Vorgabe festgelegt ist."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.process_quality_relationship",
+      "stage_id": "planning_model",
+      "status": "not_applicable",
+      "rationale": "Prozessqualitätsindikatoren sind für die Flexibilisierung des Dekanterbetriebs nicht als modellrelevante Zielgröße eingestuft.",
+      "evidence_quotes": [
+        "Prozessqualitätsindikatoren sind für die Flexibilisierung des Dekanterbetriebs nicht als modellrelevante Zielgröße eingestuft."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.production_rate_relationship",
+      "stage_id": "planning_model",
+      "status": "not_fulfilled",
+      "rationale": "Der mathematische Zusammenhang zwischen Schlammdurchsatz (Produktionsrate) und elektrischer Leistungsaufnahme (35–50 kW) ist mangels eines Planungsmodells nicht hinterlegt.",
+      "evidence_quotes": [
+        "Der mathematische Zusammenhang zwischen Schlammdurchsatz (Produktionsrate) und elektrischer Leistungsaufnahme (35–50 kW) ist mangels eines Planungsmodells nicht hinterlegt.",
+        "Nutzeraussage: *\"Es gibt derzeit weder eine formale oder algorithmische Produktionsplanung noch ein Planungsmodell.\"*"
+      ]
+    },
+    {
+      "requirement_id": "planning_model.energy_generation_relationship",
+      "stage_id": "planning_model",
+      "status": "not_applicable",
+      "rationale": "Der Dekanter ist ein reiner Energieverbraucher und es ist keine eigene Energieerzeugung vor Ort vorhanden.",
+      "evidence_quotes": [
+        "Der Dekanter ist ein reiner Energieverbraucher und es ist keine eigene Energieerzeugung vor Ort vorhanden."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.external_factors",
+      "stage_id": "planning_model",
+      "status": "not_applicable",
+      "rationale": "Umgebungsfaktoren wie die Temperatur haben keinen signifikanten Einfluss auf den Prozess und müssen nicht modelliert werden.",
+      "evidence_quotes": [
+        "Umgebungsfaktoren wie die Temperatur haben keinen signifikanten Einfluss auf den Prozess und müssen nicht modelliert werden."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.discrete_operational_states",
+      "stage_id": "planning_model",
+      "status": "not_fulfilled",
+      "rationale": "Die diskreten Betriebszustände des Dekanters (Aus, Anfahren, Betrieb) sind mangels eines Planungsmodells nicht mathematisch definiert.",
+      "evidence_quotes": [
+        "Die diskreten Betriebszustände des Dekanters (Aus, Anfahren, Betrieb) sind mangels eines Planungsmodells nicht mathematisch definiert.",
+        "Nutzeraussage: *\"Es gibt derzeit weder eine formale oder algorithmische Produktionsplanung noch ein Planungsmodell.\"*"
+      ]
+    },
+    {
+      "requirement_id": "planning_model.state_sequences",
+      "stage_id": "planning_model",
+      "status": "not_fulfilled",
+      "rationale": "Die zulässige Sequenz \"Aus–Anfahren–Betrieb–Aus\" ist im System nicht modelliert.",
+      "evidence_quotes": [
+        "Die zulässige Sequenz \"Aus–Anfahren–Betrieb–Aus\" ist im System nicht modelliert.",
+        "Nutzeraussage: *\"Es gibt derzeit weder eine formale oder algorithmische Produktionsplanung noch ein Planungsmodell.\"*"
+      ]
+    },
+    {
+      "requirement_id": "planning_model.transition_conditions",
+      "stage_id": "planning_model",
+      "status": "not_fulfilled",
+      "rationale": "Die Bedingungen für die Übergänge zwischen den Betriebszuständen (insbesondere die 15-minütige Anfahrphase) sind modellseitig nicht abgebildet.",
+      "evidence_quotes": [
+        "Die Bedingungen für die Übergänge zwischen den Betriebszuständen (insbesondere die 15-minütige Anfahrphase) sind modellseitig nicht abgebildet.",
+        "Nutzeraussage: *\"Es gibt derzeit weder eine formale oder algorithmische Produktionsplanung noch ein Planungsmodell.\"*"
+      ]
+    },
+    {
+      "requirement_id": "planning_model.state_durations",
+      "stage_id": "planning_model",
+      "status": "not_fulfilled",
+      "rationale": "Es existieren zwar keine maschinentechnischen Mindestlaufzeiten, jedoch sind die zeitlichen Dauern der Betriebszustände nicht modelltechnisch erfasst.",
+      "evidence_quotes": [
+        "Es existieren zwar keine maschinentechnischen Mindestlaufzeiten, jedoch sind die zeitlichen Dauern der Betriebszustände nicht modelltechnisch erfasst.",
+        "Nutzeraussage: *\"Es gibt derzeit weder eine formale oder algorithmische Produktionsplanung noch ein Planungsmodell.\"*"
+      ]
+    },
+    {
+      "requirement_id": "planning_model.thermal_dynamics",
+      "stage_id": "planning_model",
+      "status": "not_applicable",
+      "rationale": "Der Betrieb und Nutzwert des Dekanters hängen nicht von thermischen Dynamiken ab.",
+      "evidence_quotes": [
+        "Der Betrieb und Nutzwert des Dekanters hängen nicht von thermischen Dynamiken ab."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.storage_state",
+      "stage_id": "planning_model",
+      "status": "not_fulfilled",
+      "rationale": "Die Füllstände des vorgeschalteten Dünnschlammbeckens und der nachgeschalteten Trockenschlammbehälter werden nicht modelliert.",
+      "evidence_quotes": [
+        "Die Füllstände des vorgeschalteten Dünnschlammbeckens und der nachgeschalteten Trockenschlammbehälter werden nicht modelliert.",
+        "Nutzeraussage: *\"Es gibt derzeit weder eine formale oder algorithmische Produktionsplanung noch ein Planungsmodell.\"*"
+      ]
+    },
+    {
+      "requirement_id": "planning_model.logistic_dependencies",
+      "stage_id": "planning_model",
+      "status": "not_fulfilled",
+      "rationale": "Die logistischen Abhängigkeiten, insbesondere die festen Leerungszeiten der Trockenschlammbehälter (08:00, 12:00, 18:00 Uhr), sind nicht in einem Modell abgebildet.",
+      "evidence_quotes": [
+        "Die logistischen Abhängigkeiten, insbesondere die festen Leerungszeiten der Trockenschlammbehälter (08:00, 12:00, 18:00 Uhr), sind nicht in einem Modell abgebildet.",
+        "Nutzeraussage: *\"Es gibt derzeit weder eine formale oder algorithmische Produktionsplanung noch ein Planungsmodell.\"*"
+      ]
+    },
+    {
+      "requirement_id": "planning_model.greenhouse_gas_emissions",
+      "stage_id": "planning_model",
+      "status": "not_applicable",
+      "rationale": "Die Reduktion von Treibhausgasen ist für den gewählten kostenfokussierten Demo-Anwendungsfall kein explizites Optimierungsziel.",
+      "evidence_quotes": [
+        "Die Reduktion von Treibhausgasen ist für den gewählten kostenfokussierten Demo-Anwendungsfall kein explizites Optimierungsziel."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.production_volume",
+      "stage_id": "planning_model",
+      "status": "not_fulfilled",
+      "rationale": "Das geforderte Schlamm-Verarbeitungsvolumen über den Planungshorizont ist modellseitig nicht abgebildet.",
+      "evidence_quotes": [
+        "Das geforderte Schlamm-Verarbeitungsvolumen über den Planungshorizont ist modellseitig nicht abgebildet.",
+        "Nutzeraussage: *\"Es gibt derzeit weder eine formale oder algorithmische Produktionsplanung noch ein Planungsmodell.\"*"
+      ]
+    },
+    {
+      "requirement_id": "planning_model.operational_boundaries",
+      "stage_id": "planning_model",
+      "status": "not_fulfilled",
+      "rationale": "Die Betriebsgrenzen des Dekanters sowie die physikalischen Grenzen der Puffer sind mangels Modells nicht mathematisch hinterlegt.",
+      "evidence_quotes": [
+        "Die Betriebsgrenzen des Dekanters sowie die physikalischen Grenzen der Puffer sind mangels Modells nicht mathematisch hinterlegt.",
+        "Nutzeraussage: *\"Es gibt derzeit weder eine formale oder algorithmische Produktionsplanung noch ein Planungsmodell.\"*"
+      ]
+    },
+    {
+      "requirement_id": "planning_model.relevant_variable_costs",
+      "stage_id": "planning_model",
+      "status": "not_fulfilled",
+      "rationale": "Es existiert kein Modell zur Abbildung und Abwägung der variablen Kosten (Strom- und Logistikkosten).",
+      "evidence_quotes": [
+        "Es existiert kein Modell zur Abbildung und Abwägung der variablen Kosten (Strom- und Logistikkosten).",
+        "Nutzeraussage: *\"Es gibt derzeit weder eine formale oder algorithmische Produktionsplanung noch ein Planungsmodell.\"*"
+      ]
+    },
+    {
+      "requirement_id": "planning_model.capital_costs",
+      "stage_id": "planning_model",
+      "status": "not_applicable",
+      "rationale": "Kapitalkosten sind für die operative Fahrplanung dieses Anwendungsfalls nicht relevant.",
+      "evidence_quotes": [
+        "Kapitalkosten sind für die operative Fahrplanung dieses Anwendungsfalls nicht relevant."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.logistics_costs",
+      "stage_id": "planning_model",
+      "status": "not_fulfilled",
+      "rationale": "Die variablen Logistikkosten für die Behälterentleerung sind modellseitig nicht abgebildet.",
+      "evidence_quotes": [
+        "Die variablen Logistikkosten für die Behälterentleerung sind modellseitig nicht abgebildet.",
+        "Nutzeraussage: *\"Es gibt derzeit weder eine formale oder algorithmische Produktionsplanung noch ein Planungsmodell.\"*"
+      ]
+    },
+    {
+      "requirement_id": "planning_model.flexibility_revenue",
+      "stage_id": "planning_model",
+      "status": "not_applicable",
+      "rationale": "Erlöse aus Netzdienstleistungen sind für den gewählten reinen Demo-Case nicht vorgesehen.",
+      "evidence_quotes": [
+        "Erlöse aus Netzdienstleistungen sind für den gewählten reinen Demo-Case nicht vorgesehen."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.capacity_charges",
+      "stage_id": "planning_model",
+      "status": "not_applicable",
+      "rationale": "Leistungspreise (Leistungsentgelte) spielen für den reinen Demo-Case der zeitlichen Verschiebung keine Rolle.",
+      "evidence_quotes": [
+        "Leistungspreise (Leistungsentgelte) spielen für den reinen Demo-Case der zeitlichen Verschiebung keine Rolle."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.salary_costs",
+      "stage_id": "planning_model",
+      "status": "not_applicable",
+      "rationale": "Die Personalkosten ändern sich durch den flexiblen Betrieb nicht, da das Personal ohnehin vor Ort ist.",
+      "evidence_quotes": [
+        "Die Personalkosten ändern sich durch den flexiblen Betrieb nicht, da das Personal ohnehin vor Ort ist."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.emission_costs",
+      "stage_id": "planning_model",
+      "status": "not_applicable",
+      "rationale": "CO2- bzw. Emissionskosten sind für diesen Anwendungsfall kein relevanter modellseitiger Faktor.",
+      "evidence_quotes": [
+        "CO2- bzw. Emissionskosten sind für diesen Anwendungsfall kein relevanter modellseitiger Faktor."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.production_media_costs",
+      "stage_id": "planning_model",
+      "status": "not_applicable",
+      "rationale": "Hilfsmedien (wie z.B. Druckluft) spielen für die Flexibilisierung des Dekanters keine Rolle.",
+      "evidence_quotes": [
+        "Hilfsmedien (wie z.B. Druckluft) spielen für die Flexibilisierung des Dekanters keine Rolle."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.material_costs",
+      "stage_id": "planning_model",
+      "status": "not_applicable",
+      "rationale": "Rohstoff- oder Materialkosten sind für die reine Schlammentwässerung im operativen Planungshorizont nicht variabel.",
+      "evidence_quotes": [
+        "Rohstoff- oder Materialkosten sind für die reine Schlammentwässerung im operativen Planungshorizont nicht variabel."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.energy_carrier_costs",
+      "stage_id": "planning_model",
+      "status": "not_fulfilled",
+      "rationale": "Die variablen Stromkosten auf Basis der Intraday-Preise sind mangels eines Modells nicht hinterlegt.",
+      "evidence_quotes": [
+        "Die variablen Stromkosten auf Basis der Intraday-Preise sind mangels eines Modells nicht hinterlegt.",
+        "Nutzeraussage: *\"Es gibt derzeit weder eine formale oder algorithmische Produktionsplanung noch ein Planungsmodell.\"*"
+      ]
+    },
+    {
+      "requirement_id": "planning_model.maintenance_costs",
+      "stage_id": "planning_model",
+      "status": "not_applicable",
+      "rationale": "Zusätzliche instandhaltungsrelevante Kosten durch vermehrtes An- und Abfahren werden für den Demo-Case nicht modelliert.",
+      "evidence_quotes": [
+        "Zusätzliche instandhaltungsrelevante Kosten durch vermehrtes An- und Abfahren werden für den Demo-Case nicht modelliert."
+      ]
+    },
+    {
+      "requirement_id": "execution.replan_or_internal_flex_call",
+      "stage_id": "execution",
+      "status": "fulfilled",
+      "rationale": "Bei Abweichungen stoßen die Bediener eine Neuplanung manuell an. Dies ist im vereinbarten manuellen Zielbetriebsmodell zulässig.",
+      "evidence_quotes": [
+        "Sollte es zu Abweichungen im Betrieb kommen, können die Bediener eine Neuplanung (Replanning) bei Bedarf manuell anstoßen."
+      ]
+    },
+    {
+      "requirement_id": "execution.distribute_reactive_flex_calls",
+      "stage_id": "execution",
+      "status": "not_applicable",
+      "rationale": "Das System verwendet keinen reaktiven, sondern einen proaktiven Ansatz.",
+      "evidence_quotes": [
+        "Ihr nutzt einen proaktiven Ansatz zur Kostenminimierung."
+      ]
+    },
+    {
+      "requirement_id": "execution.generate_accurate_control_commands",
+      "stage_id": "execution",
+      "status": "fulfilled",
+      "rationale": "Die Bediener erzeugen und übergeben die Steuerbefehle (Sollwerte und Befehle) manuell, um die berechneten Pläne umzusetzen.",
+      "evidence_quotes": [
+        "Die Bediener geben Start, Stopp und den Durchsatzsollwert manuell über das konventionelle Prozessleitsystem an den Dekanter weiter."
+      ]
+    },
+    {
+      "requirement_id": "execution.automate_control_command_generation",
+      "stage_id": "execution",
+      "status": "not_applicable",
+      "rationale": "Das System führt Betriebspläne im vereinbarten Zielkonzept manuell aus; eine Automatisierung ist für den Demo-Case nicht vorgesehen.",
+      "evidence_quotes": [
+        "Bediener die berechneten Fahrpläne manuell umsetzen."
+      ]
+    },
+    {
+      "requirement_id": "execution.send_commands_to_control_system",
+      "stage_id": "execution",
+      "status": "fulfilled",
+      "rationale": "Die Befehle werden über das vorhandene Prozessleitsystem eingegeben.",
+      "evidence_quotes": [
+        "Die Bediener geben Start, Stopp und den Durchsatzsollwert manuell über das konventionelle Prozessleitsystem an den Dekanter weiter."
+      ]
+    },
+    {
+      "requirement_id": "execution.send_commands_at_appropriate_times",
+      "stage_id": "execution",
+      "status": "fulfilled",
+      "rationale": "Das Bedienpersonal setzt den Fahrplan manuell und zeitgerecht um.",
+      "evidence_quotes": [
+        "Bediener die berechneten Fahrpläne manuell umsetzen."
+      ]
+    },
+    {
+      "requirement_id": "forecast.market_participation_load",
+      "stage_id": "forecast",
+      "status": "not_applicable",
+      "rationale": "Ein realer Marktbeitritt ist für den gewählten Demo-Case nicht vorgesehen.",
+      "evidence_quotes": [
+        "Fokusentscheidung aus Stage *benefit_strategy*"
+      ]
+    },
+    {
+      "requirement_id": "forecast.self_generation_load",
+      "stage_id": "forecast",
+      "status": "not_applicable",
+      "rationale": "Es ist keine eigene Energieerzeugung am Standort vorhanden.",
+      "evidence_quotes": [
+        "Status quo aus Stage *subsystems*"
+      ]
+    },
+    {
+      "requirement_id": "forecast.peak_load_shaving_load",
+      "stage_id": "forecast",
+      "status": "not_applicable",
+      "rationale": "Die Reduzierung von Lastspitzen (Peak Load Shaving) ist kein Ziel des geplanten Betriebs.",
+      "evidence_quotes": [
+        "Fokusentscheidung aus Stage *benefit_strategy*"
+      ]
+    },
+    {
+      "requirement_id": "forecast.external_actor_load",
+      "stage_id": "forecast",
+      "status": "not_applicable",
+      "rationale": "Es findet im Rahmen der Demo keine Kooperation mit externen Akteuren statt, die Lastprognosen anfordern.",
+      "evidence_quotes": [
+        "Fokusentscheidung aus Stage *benefit_strategy*"
+      ]
+    },
+    {
+      "requirement_id": "forecast.variable_renewable_generation",
+      "stage_id": "forecast",
+      "status": "not_applicable",
+      "rationale": "Keine eigene erneuerbare Erzeugung am Standort vorhanden.",
+      "evidence_quotes": [
+        "Status quo aus Stage *subsystems*"
+      ]
+    },
+    {
+      "requirement_id": "forecast.energy_and_market_prices",
+      "stage_id": "forecast",
+      "status": "not_fulfilled",
+      "rationale": "Es existieren derzeit keine Strompreisprognosen im System. Für die Demo ist zwar eine manuelle Übertragung von Intraday-Preisdaten vorgesehen, jedoch sind Abrufquelle und -prozess dafür nicht definiert.",
+      "evidence_quotes": [
+        "Nutzeraussage (\"Es werden keine aufgezeichneten oder quantifizierten Prognosen erzeugt\")",
+        "Nutzerkorrektur (\"Für die Demo ist nur die manuelle Übertragung der Intraday-Preisdaten vorgesehen; eine konkrete Abrufquelle oder ein definierter Abrufprozess wurde nicht festgelegt\")"
+      ]
+    },
+    {
+      "requirement_id": "forecast.downstream_production_volume",
+      "stage_id": "forecast",
+      "status": "not_fulfilled",
+      "rationale": "Es gibt keine Prognosen über den Trockenschlammaustrag oder die Containerkapazitäten zur planerischen Berücksichtigung der festen Leerungszeiten.",
+      "evidence_quotes": [
+        "Nutzeraussage (\"Es werden keine aufgezeichneten oder quantifizierten Prognosen erzeugt\")"
+      ]
+    },
+    {
+      "requirement_id": "forecast.upstream_material_flow",
+      "stage_id": "forecast",
+      "status": "partially_fulfilled",
+      "rationale": "Es existiert zwar keine quantitative, formale Prognose des Dünnschlamm-Zulaufs, dieser wird jedoch von den Bedienern grob aus Erfahrung abgeschätzt.",
+      "evidence_quotes": [
+        "Nutzeraussage (\"Aktuell schätzen die Bediener den erwarteten Zufluss in das Dünnschlammbecken nur grob aus Erfahrung\")"
+      ]
+    },
+    {
+      "requirement_id": "forecast.ambient_and_weather_conditions",
+      "stage_id": "forecast",
+      "status": "not_applicable",
+      "rationale": "Umgebungs- und Wetterbedingungen haben keinen Einfluss auf den Dekanterbetrieb.",
+      "evidence_quotes": [
+        "Status quo aus Stage *constraints*"
+      ]
+    },
+    {
+      "requirement_id": "forecast.incoming_material_quality",
+      "stage_id": "forecast",
+      "status": "not_fulfilled",
+      "rationale": "Es gibt keine quantitativen Schätzungen oder Prognosen der physikalischen Schlammqualität, obwohl diese die Leistungsaufnahme im Betrieb beeinflusst.",
+      "evidence_quotes": [
+        "Nutzeraussage (\"Es werden keine aufgezeichneten oder quantifizierten Prognosen erzeugt\")"
+      ]
+    },
+    {
+      "requirement_id": "simulation.predeployment_feasibility",
+      "stage_id": "simulation",
+      "status": "not_applicable",
+      "rationale": "Eine simulationsbasierte Vorab-Evaluierung oder Validierung der manuell umgesetzten Betriebspläne vor deren Ausführung wird für den einfachen Demo-Betrieb nicht gefordert oder als notwendig erachtet.",
+      "evidence_quotes": [
+        "Nein, wir nutzen keine Simulation und halten sie für diesen Anwendungsfall auch nicht für notwendig."
+      ]
+    },
+    {
+      "requirement_id": "simulation.development_testing",
+      "stage_id": "simulation",
+      "status": "not_applicable",
+      "rationale": "Für das Engineering und den Test des manuellen, fahrplanbasierten Betriebskonzepts ist der Einsatz von simulationsbasierten Testumgebungen (Ressourcenmodellen) nicht vorgesehen.",
+      "evidence_quotes": [
+        "Nein, wir nutzen keine Simulation und halten sie für diesen Anwendungsfall auch nicht für notwendig."
+      ]
+    },
+    {
+      "requirement_id": "simulation.process_understanding",
+      "stage_id": "simulation",
+      "status": "not_applicable",
+      "rationale": "Unabhängig vom exakten Reifegrad des aktuellen Prozessverständstisses hat sich der Betreiber gegen den Einsatz von Simulationsmodellen zur tiefergehenden Analyse von Energieverlusten oder zur Unterstützung der Modellbildung entschieden.",
+      "evidence_quotes": [
+        "Nein, wir nutzen keine Simulation und halten sie für diesen Anwendungsfall auch nicht für notwendig.",
+        "Wir halten Simulation für nicht notwendig, haben dies aber nicht damit begründet, dass das Prozessverhalten bereits ausreichend verstanden sei."
+      ]
+    },
+    {
+      "requirement_id": "data_and_information_management.managed_data_exchange",
+      "stage_id": "data_and_information_management",
+      "status": "not_applicable",
+      "rationale": "Das Zielbetriebskonzept für die Demo erfordert keinen automatisierten Datenaustausch zwischen unterschiedlichen IT-Systemen.",
+      "evidence_quotes": [
+        "Ein automatisierter Austausch zwischen verschiedenen IT-Systemen ist für die Demo nicht gefordert."
+      ]
+    },
+    {
+      "requirement_id": "data_and_information_management.semantic_interoperability",
+      "stage_id": "data_and_information_management",
+      "status": "not_applicable",
+      "rationale": "Da kein automatisierter, systemübergreifender IT-Datenaustausch stattfindet, ist eine automatisierte semantische Interoperabilität zwischen solchen Systemen für diesen Anwendungsfall nicht relevant.",
+      "evidence_quotes": [
+        "Übereinstimmung mit dem manuellen Demo-Konzept und Nutzerbestätigung der Anlagenfakten."
+      ]
+    },
+    {
+      "requirement_id": "data_and_information_management.correct_distribution",
+      "stage_id": "data_and_information_management",
+      "status": "not_applicable",
+      "rationale": "Da kein automatisierter System-zu-System-Austausch vorgesehen ist, entfällt die Anforderung an eine automatisierte Verteilungs- oder Routingkomponente für IT-Systeme.",
+      "evidence_quotes": [
+        "Ein automatisierter Austausch zwischen verschiedenen IT-Systemen ist für die Demo nicht gefordert."
+      ]
+    },
+    {
+      "requirement_id": "data_and_information_management.component_access",
+      "stage_id": "data_and_information_management",
+      "status": "not_applicable",
+      "rationale": "Ein automatisierter, zentraler Zugriff auf alle flexibilitätsbezogenen IT-Komponenten ist mangels einer automatisierten Integrations- oder Datenmanagementkomponente nicht erforderlich.",
+      "evidence_quotes": [
+        "Nutzeraussage zur lokalen Protokollierung im PLS und dem Fehlen einer übergeordneten IT-Kopplung für den Demobetrieb."
+      ]
+    },
+    {
+      "requirement_id": "analytics.plan_actual_execution_accuracy",
+      "stage_id": "analytics",
+      "status": "not_fulfilled",
+      "rationale": "Ein systematischer Soll-Ist-Vergleich zur Bestimmung der Planungsgenauigkeit existiert nicht.",
+      "evidence_quotes": [
+        "Eine automatisierte Abweichungserkennung gibt es nicht."
+      ]
+    },
+    {
+      "requirement_id": "analytics.real_time",
+      "stage_id": "analytics",
+      "status": "not_fulfilled",
+      "rationale": "Da derzeit keine automatisierte Auswertung stattfindet, erfolgt diese auch nicht in Echtzeit. Zudem ist diese Anforderung für den gewählten rein manuellen Low-Precision-Demo-Case nicht anwendbar.",
+      "evidence_quotes": [
+        "Eine automatisierte Abweichungserkennung gibt es nicht."
+      ]
+    },
+    {
+      "requirement_id": "analytics.energy_plan_actual",
+      "stage_id": "analytics",
+      "status": "not_fulfilled",
+      "rationale": "Ein Soll-Ist-Vergleich des Energieverbrauchs zur Bewertung der Ausführungstreue wird nicht durchgeführt.",
+      "evidence_quotes": [
+        "Eine automatisierte Abweichungserkennung gibt es nicht."
+      ]
+    },
+    {
+      "requirement_id": "analytics.generation_plan_actual",
+      "stage_id": "analytics",
+      "status": "not_applicable",
+      "rationale": "Der Dekanter ist ein reiner Verbraucher; es ist keine eigene Energieerzeugung vor Ort vorhanden.",
+      "evidence_quotes": [
+        "Der Dekanter ist ein reiner Verbraucher; es ist keine eigene Energieerzeugung vor Ort vorhanden."
+      ]
+    },
+    {
+      "requirement_id": "analytics.production_plan_actual",
+      "stage_id": "analytics",
+      "status": "partially_fulfilled",
+      "rationale": "Ein Abgleich der verarbeiteten Schlammmenge findet zwar informell durch das Personal statt, es gibt jedoch keine systematische oder automatisierte Abweichungsanalyse.",
+      "evidence_quotes": [
+        "Nur informell: Die Bediener stellen fest, dass der aktuelle Plan häufig von der geplanten Dünnschlamm-Verarbeitungsmenge abweicht."
+      ]
+    },
+    {
+      "requirement_id": "analytics.quality_plan_actual",
+      "stage_id": "analytics",
+      "status": "not_fulfilled",
+      "rationale": "Ein planerischer Vergleich von Prozessqualitätsindikatoren wird nicht vorgenommen.",
+      "evidence_quotes": [
+        "Eine automatisierte Abweichungserkennung gibt es nicht."
+      ]
+    },
+    {
+      "requirement_id": "analytics.deviation_detection",
+      "stage_id": "analytics",
+      "status": "not_fulfilled",
+      "rationale": "Abweichungen zwischen Plänen und Messwerten werden nicht systematisch oder automatisiert detektiert.",
+      "evidence_quotes": [
+        "Eine automatisierte Abweichungserkennung gibt es nicht."
+      ]
+    },
+    {
+      "requirement_id": "analytics.operator_notification",
+      "stage_id": "analytics",
+      "status": "not_fulfilled",
+      "rationale": "Da keine automatisierte Abweichungserkennung existiert, erfolgt auch keine Benachrichtigung des Bedieners.",
+      "evidence_quotes": [
+        "Eine automatisierte Abweichungserkennung gibt es nicht."
+      ]
+    },
+    {
+      "requirement_id": "analytics.quantify_benefits_and_drawbacks",
+      "stage_id": "analytics",
+      "status": "not_fulfilled",
+      "rationale": "Die Vor- und Nachteile des flexiblen Betriebs werden derzeit noch nicht quantifiziert.",
+      "evidence_quotes": [
+        "der finanzielle Nutzen des energie-flexiblen Betriebs wird derzeit noch nicht quantifiziert"
+      ]
+    },
+    {
+      "requirement_id": "analytics.financial_benefit",
+      "stage_id": "analytics",
+      "status": "not_fulfilled",
+      "rationale": "Eine Quantifizierung des finanziellen Nutzens des flexiblen Betriebs im Vergleich zum konventionellen Betrieb erfolgt nicht.",
+      "evidence_quotes": [
+        "der finanzielle Nutzen des energie-flexiblen Betriebs wird derzeit noch nicht quantifiziert"
+      ]
+    },
+    {
+      "requirement_id": "analytics.energy_cost",
+      "stage_id": "analytics",
+      "status": "not_fulfilled",
+      "rationale": "Die tatsächlich anfallenden Stromkosten des Dekanters werden für den flexiblen Betrieb nicht ermittelt oder ausgewiesen.",
+      "evidence_quotes": [
+        "Die tatsächlichen Stromkosten des Dekanters werden dafür nicht separat quantifiziert..."
+      ]
+    },
+    {
+      "requirement_id": "analytics.production_volume",
+      "stage_id": "analytics",
+      "status": "partially_fulfilled",
+      "rationale": "Die benötigten Durchflussdaten werden in festen Ein-Minuten-Intervallen erfasst und im PLS definiert. Eine spezifische Auswertung oder Quantifizierung der Produktionsmenge zur Absicherung der Produktivität im flexiblen Betrieb findet jedoch noch nicht statt.",
+      "evidence_quotes": [
+        "Der Dünnschlammdurchsatz wird gemessen und im Minutentakt protokolliert. Einen bereits laufenden energie-flexiblen Betrieb, dessen Produktionsmenge gesondert ausgewertet wird, gibt es noch nicht."
+      ]
+    },
+    {
+      "requirement_id": "analytics.other_cost_factors",
+      "stage_id": "analytics",
+      "status": "not_fulfilled",
+      "rationale": "Die betroffenen Logistikkosten für die Behälterentleerung werden im Kontext des flexiblen Betriebs nicht ausgewertet oder quantifiziert.",
+      "evidence_quotes": [
+        "Die Logistikkosten der Behälterleerung werden für den flexiblen Betrieb derzeit nicht quantifiziert oder ausgewertet."
+      ]
+    },
+    {
+      "requirement_id": "analytics.ecological_benefit",
+      "stage_id": "analytics",
+      "status": "not_applicable",
+      "rationale": "Ökologische Ziele und deren Quantifizierung sind für diesen Demo-Fall explizit nicht relevant.",
+      "evidence_quotes": [
+        "Ökologische Ziele und deren Quantifizierung sind für diesen Demo-Fall nicht relevant."
+      ]
+    },
+    {
+      "requirement_id": "analytics.compare_alternative_plans",
+      "stage_id": "analytics",
+      "status": "not_applicable",
+      "rationale": "Es werden keine alternativen Betriebspläne erstellt oder verglichen.",
+      "evidence_quotes": [
+        "Alternative Betriebspläne werden nicht erstellt..."
+      ]
+    },
+    {
+      "requirement_id": "human_machine_interface.flexibility_user_input",
+      "stage_id": "human_machine_interface",
+      "status": "not_fulfilled",
+      "rationale": "Es ist keine Schnittstelle zur Eingabe von energieflexibilitätsspezifischen Planungsdaten vorhanden.",
+      "evidence_quotes": [
+        "Eine eigene HMI für die Energieflexibilitätsplanung gibt es nicht."
+      ]
+    },
+    {
+      "requirement_id": "human_machine_interface.user_control_commands",
+      "stage_id": "human_machine_interface",
+      "status": "fulfilled",
+      "rationale": "Manuelle Steuerbefehle können direkt über die vorhandene PLS-HMI eingegeben werden.",
+      "evidence_quotes": [
+        "Die Bediener geben dort manuell Start, Stopp und den Durchsatzsollwert ein."
+      ]
+    },
+    {
+      "requirement_id": "human_machine_interface.configure_planning",
+      "stage_id": "human_machine_interface",
+      "status": "not_fulfilled",
+      "rationale": "Die Konfiguration der Betriebsplanung (z. B. Horizonte) ist über die HMI nicht möglich.",
+      "evidence_quotes": [
+        "Die PLS-HMI hat keine Funktionen zur Energieflexibilitätsplanung..."
+      ]
+    },
+    {
+      "requirement_id": "human_machine_interface.adjust_operational_goals",
+      "stage_id": "human_machine_interface",
+      "status": "not_fulfilled",
+      "rationale": "Operative Ziele können nicht über die HMI angepasst werden.",
+      "evidence_quotes": [
+        "solche operativen Planungsziele... können dort ebenfalls nicht angepasst werden"
+      ]
+    },
+    {
+      "requirement_id": "human_machine_interface.adjust_model_parameters",
+      "stage_id": "human_machine_interface",
+      "status": "not_fulfilled",
+      "rationale": "Modellparameter können mangels Modell und mangels HMI-Anbindung nicht parametriert werden.",
+      "evidence_quotes": [
+        "solche operativen Planungsziele oder Modellparameter können dort ebenfalls nicht angepasst werden; ein Planungsmodell gibt es derzeit ohnehin nicht."
+      ]
+    },
+    {
+      "requirement_id": "human_machine_interface.trigger_planning",
+      "stage_id": "human_machine_interface",
+      "status": "not_fulfilled",
+      "rationale": "Ein aktives Auslösen der Planung oder Neuplanung ist über die PLS-HMI nicht vorgesehen.",
+      "evidence_quotes": [
+        "über die PLS-HMI lässt sich weder eine Planung noch eine Neuplanung auslösen."
+      ]
+    },
+    {
+      "requirement_id": "human_machine_interface.save_information",
+      "stage_id": "human_machine_interface",
+      "status": "fulfilled",
+      "rationale": "Historische Prozessdaten können exportiert und gespeichert werden.",
+      "evidence_quotes": [
+        "Historische Messwerte und Sollwerte können gespeichert und exportiert werden."
+      ]
+    },
+    {
+      "requirement_id": "human_machine_interface.display_measurements",
+      "stage_id": "human_machine_interface",
+      "status": "partially_fulfilled",
+      "rationale": "Wichtige Messwerte wie Wirkleistung und Durchsatz sind sichtbar. Es fehlen jedoch die für den flexiblen Betrieb kritischen Füllstände des Dünnschlammbeckens und der Trockenschlammbehälter.",
+      "evidence_quotes": [
+        "Die HMI zeigt Stromleistung und Durchsatz an. Den manuell gemessenen Pegel des Dünnschlammbeckens und den nicht gemessenen Füllstand der Trockenschlammbehälter zeigt sie nicht an."
+      ]
+    },
+    {
+      "requirement_id": "human_machine_interface.display_external_information",
+      "stage_id": "human_machine_interface",
+      "status": "not_fulfilled",
+      "rationale": "Externe Marktsignale (Intraday-Preise) werden nicht auf der HMI angezeigt.",
+      "evidence_quotes": [
+        "Weder Intraday-Preise noch ein Betriebsfahrplan werden auf der PLS-HMI angezeigt."
+      ]
+    },
+    {
+      "requirement_id": "human_machine_interface.display_flexibility",
+      "stage_id": "human_machine_interface",
+      "status": "not_applicable",
+      "rationale": "Da das System einen proaktiven Fahrplanbetrieb zur Kostenminimierung nutzt, ist die Visualisierung von kurzfristigen, reaktiven Flexibilitätsgrenzen nicht relevant.",
+      "evidence_quotes": [
+        "Fokusentscheidung aus Stage benefit_strategy"
+      ]
+    },
+    {
+      "requirement_id": "human_machine_interface.display_operating_plan",
+      "stage_id": "human_machine_interface",
+      "status": "not_fulfilled",
+      "rationale": "Der Betriebsfahrplan wird auf der HMI nicht visualisiert.",
+      "evidence_quotes": [
+        "Weder Intraday-Preise noch ein Betriebsfahrplan werden auf der PLS-HMI angezeigt."
+      ]
+    },
+    {
+      "requirement_id": "human_machine_interface.display_forecasts",
+      "stage_id": "human_machine_interface",
+      "status": "not_fulfilled",
+      "rationale": "Prognosen (z. B. zum Schlammzufluss) werden nicht auf dem Bildschirm ausgegeben.",
+      "evidence_quotes": [
+        "Weder Prognosen noch Energieflexibilitäts-KPIs... werden auf der HMI dargestellt."
+      ]
+    },
+    {
+      "requirement_id": "human_machine_interface.display_kpis",
+      "stage_id": "human_machine_interface",
+      "status": "not_fulfilled",
+      "rationale": "Spezifische Energieflexibilitäts-KPIs werden nicht auf der HMI visualisiert.",
+      "evidence_quotes": [
+        "Weder Prognosen noch Energieflexibilitäts-KPIs... werden auf der HMI dargestellt."
+      ]
+    },
+    {
+      "requirement_id": "human_machine_interface.display_benefits_and_drawbacks",
+      "stage_id": "human_machine_interface",
+      "status": "not_fulfilled",
+      "rationale": "Finanzielle oder ökologische Effekte des flexiblen Betriebs werden nicht visualisiert. Dies ist eine bewusste Betreiberentscheidung für den Demo-Case, da eine manuelle KPI-Berechnung und Berichterstattung akzeptiert sind.",
+      "evidence_quotes": [
+        "Für die Demo nehme ich als Betreiber an, dass eine direkte Visualisierung finanzieller Effekte dort nicht erforderlich ist, weil manuelle KPI-Berechnung und Berichterstattung akzeptiert sind."
+      ]
+    },
+    {
+      "requirement_id": "communication.external_actor_exchange",
+      "stage_id": "communication",
+      "status": "not_applicable",
+      "rationale": "Da ein rein manueller Demo-Betrieb umgesetzt wird und keine automatisierten externen Schnittstellen vorgesehen sind, entfällt die Anforderung eines automatischen, maschinenlesbaren Datenabrufs von externen Quellen.",
+      "evidence_quotes": [
+        "Vorgesehen ist nur die manuelle Übertragung der Intraday-Preisdaten; ansonsten sind keine externen Akteure oder automatisierten externen Schnittstellen eingebunden."
+      ]
+    },
+    {
+      "requirement_id": "communication.market_bids",
+      "stage_id": "communication",
+      "status": "not_applicable",
+      "rationale": "Der Demo-Case sieht keine aktive Teilnahme an Handelsportalen oder die Platzierung von Geboten an realen Märkten vor.",
+      "evidence_quotes": [
+        "Fokusentscheidung des Demo-Cases zur reinen Kostenoptimierung ohne realen Marktbeitritt (aus Stage benefit_strategy)."
+      ]
+    },
+    {
+      "requirement_id": "communication.communicate_load_and_flexibility_forecasts",
+      "stage_id": "communication",
+      "status": "not_applicable",
+      "rationale": "Es sind keine externen Akteure beteiligt, die eine Bereitstellung von Last- oder Flexibilitätsprognosen verlangen.",
+      "evidence_quotes": [
+        "keine externen Akteure... eingebunden"
+      ]
+    },
+    {
+      "requirement_id": "communication.receive_grid_operator_calls",
+      "stage_id": "communication",
+      "status": "not_applicable",
+      "rationale": "Es werden im Rahmen des Demo-Cases keine Netzdienstleistungen erbracht; somit ist der Empfang von Flexibilitätsabrufen von Netzbetreibern nicht relevant.",
+      "evidence_quotes": [
+        "keine externen Akteure... eingebunden"
+      ]
+    },
+    {
+      "requirement_id": "communication.receive_aggregator_calls",
+      "stage_id": "communication",
+      "status": "not_applicable",
+      "rationale": "Es ist kein Aggregator oder ähnlicher Dienstleister in den Use Case eingebunden.",
+      "evidence_quotes": [
+        "keine externen Akteure... eingebunden"
+      ]
+    },
+    {
+      "requirement_id": "communication.internal_component_exchange",
+      "stage_id": "communication",
+      "status": "partially_fulfilled",
+      "rationale": "Die betriebliche Kommunikation zwischen PLS und lokaler Dekantersteuerung ist funktional (ohne formale Verfügbarkeitsgarantien). Ein durchgängiger systemübergreidender Datenaustausch fehlt jedoch, da die separate Datenbank für die manuellen Füllstandsmessungen des Dünnschlammbeckens nicht integriert ist.",
+      "evidence_quotes": [
+        "Die separate Datenbank mit den manuellen Beckenmessungen ist jedoch nicht mit dem Prozessleitsystem oder der HMI integriert; ein durchgängiger systemübergreifender Datenaustausch ist daher nicht vorhanden.",
+        "betriebliche Kommunikation zwischen PLS und lokaler Steuerung funktioniert; eine ausdrücklich geprüfte Fehlerfreiheit oder Verfügbarkeitsgarantie habe ich nicht angegeben"
+      ]
+    },
+    {
+      "requirement_id": "data_storage.support_engineering_and_evaluation",
+      "stage_id": "data_storage",
+      "status": "partially_fulfilled",
+      "rationale": "Technische Kernparameter wie Leistungsaufnahme, Durchflüsse und Qualitätsgrößen werden im festen Ein-Minuten-Intervall im PLS aufgezeichnet und stehen für das technische Engineering bereit. Zur ganzheitlichen, systemgestützten Evaluierung und prozessualen Begleitung flexibler Betriebsstrategien fehlen jedoch wesentliche Steuerungs-, Planungs- und Finanzaufzeichnungen im System.",
+      "evidence_quotes": [
+        "Vorhandene Aufzeichnung verfahrenstechnischer Werte im PLS bei gleichzeitigem Fehlen von Aufzeichnungen zu Preisen, Steuerungsevents (Störungen, Befehle) und Logistikkosten."
+      ]
+    },
+    {
+      "requirement_id": "data_storage.planning_model_data",
+      "stage_id": "data_storage",
+      "status": "fulfilled",
+      "rationale": "Die für die mathematische Modellierung des Dekanterverhaltens erforderlichen operativen Zusammenhänge (Verhältnis zwischen elektrischer Leistungsaufnahme, Schlammdurchsatz, Schlammaustrag und stofflicher Qualität) werden kontinuierlich im Ein-Minuten-Takt im PLS archiviert und sind historisch exportierbar.",
+      "evidence_quotes": [
+        "„Stromverbrauch, Dünnschlammdurchsatz, Trockenschlammaustrag, Feststoffgehalt beziehungsweise Qualität und Aktorzustände werden im Prozessleitsystem im Ein-Minuten-Takt protokolliert und können historisch exportiert werden.“"
+      ]
+    },
+    {
+      "requirement_id": "data_storage.operational_planning_data",
+      "stage_id": "data_storage",
+      "status": "not_fulfilled",
+      "rationale": "Da ein proaktiver Fahrplanansatz zur Kostenoptimierung verfolgt wird, ist diese Anforderung aktiv. Derzeit werden jedoch weder die parameter des Planungsmodells noch die zur Planerstellung notwendigen externen Eingangsdaten (historische Intraday-Preise) oder ein quantifizierter Schlammzuflussbedarf für Planungszwecke gespeichert.",
+      "evidence_quotes": [
+        "„Es gibt derzeit weder gespeicherte Planungsmodellparameter noch gespeicherte Intraday-Preisdaten oder einen aufgezeichneten, quantifizierten Zuflussbedarf.“"
+      ]
+    },
+    {
+      "requirement_id": "data_storage.control_program_data",
+      "stage_id": "data_storage",
+      "status": "partially_fulfilled",
+      "rationale": "Relevante Prozesswerte, physikalische Sollwerte und Aktorzustände werden im PLS aufgezeichnet. Störungsereignisse, logische Schaltbedingungen des Herstellers sowie manuelle Benutzereingriffe und Befehle werden hingegen nicht archiviert. Das SPS-Steuerungsprogramm ist lieferantenseitig gesperrt.",
+      "evidence_quotes": [
+        "„Prozessmesswerte, Sollwerte und Aktorzustände werden protokolliert. Das lokale Steuerungsprogramm stammt jedoch vom Lieferanten, ist gesperrt [...] separate Archivierung von Störungsereignissen, Schaltbedingungen oder Benutzerbefehlen ist nicht vorhanden.“"
+      ]
+    },
+    {
+      "requirement_id": "data_storage.strategy_evaluation_data",
+      "stage_id": "data_storage",
+      "status": "partially_fulfilled",
+      "rationale": "Die zur Absicherung des Prozesses notwendigen technischen Daten (Durchsätze, Stromverbrauch, Materialqualitäten) werden dauerhaft im Minutentakt erfasst. Für eine valide wirtschaftliche Evaluierung der energie-flexiblen Betriebsweise fehlen jedoch die systematischen Aufzeichnungen der herangezogenen Intraday-Preise, der realen Energiekosten sowie der Logistikkosten für die Behälterentleerungen.",
+      "evidence_quotes": [
+        "„Dauerhaft protokolliert werden Stromverbrauch, Dünnschlammdurchsatz, Trockenschlammaustrag sowie Dünnschlamm-Feststoffgehalt und -qualität. Intraday-Preise, Energiekosten, Logistikkosten und Emissionen werden dafür nicht gespeichert.“"
+      ]
+    },
+    {
+      "requirement_id": "control.higher_level_sensor_access",
+      "stage_id": "control",
+      "status": "not_fulfilled",
+      "rationale": "Ein informationstechnischer Zugriff übergeordneter IT-Systeme auf Sensorwerte über das Steuerungsprogramm ist nicht möglich.",
+      "evidence_quotes": [
+        "Es gibt keine standardisierte Schnittstelle und keine Verbindung des Prozessleitsystems zu MES- oder ERP-Systemen; die lokale Dekantersteuerung ist als gesperrte Blackbox nicht direkt zugänglich."
+      ]
+    },
+    {
+      "requirement_id": "control.send_signals_to_actuators",
+      "stage_id": "control",
+      "status": "fulfilled",
+      "rationale": "Das Steuerungsprogramm regelt die unterlagerte Ausrüstung selbstständig auf den vorgegebenen Durchsatzsollwert ein.",
+      "evidence_quotes": [
+        "Die lokale Steuerung regelt die unterlagerte Ausrüstung automatisch in einem einzelnen Regelkreis auf den Durchsatzsollwert."
+      ]
+    },
+    {
+      "requirement_id": "control.receive_automatic_commands",
+      "stage_id": "control",
+      "status": "not_applicable",
+      "rationale": "Das gewählte Betriebskonzept sieht eine rein manuelle Umsetzung der Fahrpläne durch das Bedienpersonal vor. Ein automatisierter Empfang von Plänen oder Sollwerten über die Steuerung ist nicht gefordert.",
+      "evidence_quotes": [
+        "Das gewählte Betriebskonzept sieht eine rein manuelle Umsetzung der Fahrpläne durch das Bedienpersonal vor. Ein automatisierter Empfang von Plänen oder Sollwerten über die Steuerung ist nicht gefordert."
+      ]
+    },
+    {
+      "requirement_id": "control.predict_energy_from_state_and_setpoints",
+      "stage_id": "control",
+      "status": "not_fulfilled",
+      "rationale": "Eine Verbrauchs-Prädiktion anhand der Steuerungssollwerte kann im System nicht abgebildet werden. Da das Steuerungsprogramm gesperrt und intern nicht einsehbar ist, kann ein interner Zusammenhang nicht verifiziert werden; außerhalb der Blackbox wurde kein quantitativer Zusammenhang zwischen dem Durchsatzsollwert und der elektrischen Leistung beschrieben.",
+      "evidence_quotes": [
+        "Weil das Lieferantenprogramm gesperrt und intern nicht einsehbar ist, können wir nicht feststellen, ob darin ein quantitativer Zusammenhang hinterlegt ist. Bekannt ist nur, dass ein solcher Zusammenhang außerhalb der Blackbox nicht beschrieben wurde."
+      ]
+    },
+    {
+      "requirement_id": "actuators.execute_control_signals",
+      "stage_id": "actuators",
+      "status": "fulfilled",
+      "rationale": "Der Hauptaktor des Dekanters kann den Durchsatz manipulieren, um die Produktionsrate an die Vorgaben des Betriebsplans anzupassen. Die kontinuierliche Einstellbarkeit des Durchsatzsollwerts ermöglicht die zuverlässige Umsetzung der vom Personal manuell über das PLS vorgegebenen Stellbefehle.",
+      "evidence_quotes": [
+        "Der Durchsatz ist der einzige Sollwert und lässt sich kontinuierlich mit guter Genauigkeit einstellen."
+      ]
+    },
+    {
+      "requirement_id": "actuators.use_case_suitability",
+      "stage_id": "actuators",
+      "status": "fulfilled",
+      "rationale": "Für den gewählten Anwendungsfall (manueller Demo-Betrieb zur Kostenminimierung nach Intraday-Preissignalen) sind die Aktoren geeignet. Eine kontinuierliche Einstellbarkeit des Schlammdurchsatzes mit guter Genauigkeit reicht für die Anforderungen dieses demonstrationsweisen Lastverschiebungs-Szenarios ohne Echtzeitanforderungen vollkommen aus.",
+      "evidence_quotes": [
+        "Nutzeraussagen zur kontinuierlichen Einstellbarkeit des Durchsatzes im Kontext des in der Stage benefit_strategy festgelegten manuellen Demo-Betriebs."
+      ]
+    }
+  ],
+  "strategy_result": {
+    "selected_strategy_id": "benefit_strategy.intraday_trading",
+    "case_mode": "demo",
+    "viability": "viable",
+    "focus_only_on_selected_strategy": true,
+    "productive_hard_requirements_apply": false,
+    "rationale": "Der Nutzer wünscht explizit einen aufwandsarmen Demo-Case zur Kostenminimierung mittels zeitlicher Verschiebung des Dekanterbetriebs ohne echten Strommarktbeitritt. Das manuelle Betriebskonzept sowie die Fahrplaneinhaltung unter Berücksichtigung der Füllstands-Constraints sind organisatorisch und operativ über das Bedienpersonal sichergestellt.",
+    "evidence_quotes": [
+      "Geplant ist als Demo eine Minimierung der Energiekosten, indem der Dekanter bevorzugt in Zeiten niedriger Intraday-Strompreise läuft; ein tatsächlicher Intraday-Handel findet dabei nicht statt",
+      "Ja, die Bediener können den berechneten Plan manuell umsetzen",
+      "Für die Demo soll die manuelle Übertragung der Intraday-Preisdaten vorgesehen sein"
+    ]
+  }
+}

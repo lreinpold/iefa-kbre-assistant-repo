@@ -1,0 +1,11 @@
+Operational Planning
+In proactive approaches, an operating plan must be created. This means that it must be defined which resources operate, how different resources operate (at what set point or operational state), and when different resources operate.
+In proactive approaches, the mechanisms of applicable markets must be respected when creating operating plans. Mechanisms such as opening and closing time of a market, minimum size of bids, market interval, etc. are market specific and must be reflected in the operational planning.
+In proactive approaches, the operating plan must ensure that production targets are reached. A trade-off between production volume and production cost may need to be made.
+In proactive approaches, the operating plan must ensure that applicable energy conversion targets (energy consumption targets or energy generation targets, maximum permissible load, etc.) are reached, if such targets exist.
+In proactive approaches, the operating plan must ensure that process quality indicators and other process- and state variables including the state of charge of storage systems remain within the permissible range throughout the planning horizon.
+In proactive approaches, suitable algorithms should be used to maximize or minimize the target quantity of the responsible party. Common targets are the minimization of costs or greenhouse gas emissions.
+In proactive approaches, a suitable planning logic is required to create operating plans.
+In proactive approaches, if two or more targets are considered (e.g., cost and greenhouse gas emissions), it must be possible to weigh targets against each other (e.g., via different weights or priorities).
+In proactive approaches and in the case of unforeseen events or deviations from the operating plan, it must be possible to adjust or re-plan the operating plan under consideration of the new circumstances.
+In proactive approaches, if the operator prefers to choose between different options, it should be possible to create several alternative operating plans.

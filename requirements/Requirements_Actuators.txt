@@ -1,0 +1,4 @@
+Actuators
+Every requirement is assessed at the system layer it addresses. The requirements below concern the actuators themselves, i.e., their ability to receive a control signal and manipulate the resource accordingly. Capabilities located at other layers are assessed by the requirements that own them and must not be re-assessed here.
+Actuators must execute control signals received from control devices, thereby manipulating resources to adjust the production rate, energy conversion, and other process and state variables to conform to the operating plan.
+Actuators must be suited to the respective use case. High precision use cases requiring a precise realization of operating plans, such as power grid services or intraday market trading, impose stricter requirements on actuators. In such use cases, continuously controllable actuators might be required instead of discretely controlled actuators.

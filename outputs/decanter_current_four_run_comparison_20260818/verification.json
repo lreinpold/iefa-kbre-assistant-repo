@@ -1,0 +1,122 @@
+{
+  "requirementCount": 120,
+  "systematicCount": 22,
+  "runs": [
+    "decanter_20260818_004836",
+    "decanter_20260818_01",
+    "decanter_live_20260818_001",
+    "decanter_live_20260818_134500"
+  ],
+  "matchCounts": [
+    93,
+    93,
+    92,
+    94
+  ],
+  "accuracies": [
+    0.775,
+    0.775,
+    0.7666666666666667,
+    0.7833333333333333
+  ],
+  "deviationDistribution": {
+    "0": 80,
+    "1": 10,
+    "2": 8,
+    "3": 6,
+    "4": 16
+  },
+  "systematicRequirements": [
+    {
+      "id": "operational_planning.alternative_plans",
+      "deviations": 4
+    },
+    {
+      "id": "operational_planning.ensure_energy_targets",
+      "deviations": 4
+    },
+    {
+      "id": "operational_planning.ensure_production_targets",
+      "deviations": 4
+    },
+    {
+      "id": "operational_planning.keep_variables_within_limits",
+      "deviations": 4
+    },
+    {
+      "id": "operational_planning.multi_objective_weighting",
+      "deviations": 3
+    },
+    {
+      "id": "operational_planning.replanning",
+      "deviations": 3
+    },
+    {
+      "id": "planning_model.external_factors",
+      "deviations": 3
+    },
+    {
+      "id": "planning_model.flexibility_revenue",
+      "deviations": 4
+    },
+    {
+      "id": "planning_model.maintenance_costs",
+      "deviations": 4
+    },
+    {
+      "id": "planning_model.material_costs",
+      "deviations": 4
+    },
+    {
+      "id": "forecast.downstream_production_volume",
+      "deviations": 3
+    },
+    {
+      "id": "analytics.other_cost_factors",
+      "deviations": 4
+    },
+    {
+      "id": "analytics.production_volume",
+      "deviations": 3
+    },
+    {
+      "id": "analytics.real_time",
+      "deviations": 4
+    },
+    {
+      "id": "human_machine_interface.display_measurements",
+      "deviations": 4
+    },
+    {
+      "id": "human_machine_interface.save_information",
+      "deviations": 3
+    },
+    {
+      "id": "communication.internal_component_exchange",
+      "deviations": 4
+    },
+    {
+      "id": "data_storage.strategy_evaluation_data",
+      "deviations": 4
+    },
+    {
+      "id": "data_storage.support_engineering_and_evaluation",
+      "deviations": 4
+    },
+    {
+      "id": "sensors.incoming_material_flow_measurement",
+      "deviations": 4
+    },
+    {
+      "id": "sensors.process_variable_measurement",
+      "deviations": 4
+    },
+    {
+      "id": "sensors.state_variable_measurement",
+      "deviations": 4
+    }
+  ],
+  "overviewInspect": "{\"kind\":\"table\",\"sheet\":\"Alle Requirements\",\"address\":\"A1:F20\",\"rows\":20,\"cols\":6,\"values\":[[\"Decanter Raw – aktuelles Gold vs. vier aktuelle Testläufe\",null,null,null,null,null],[\"120 Requirements  |  decanter_20260818_004836: 77.5 %  |  decanter_20260818_01: 77.5 %  |  decanter_live_20260818_001: 76.7 %  |  decanter_live_20260818_134500: 78.3 %\",null,null,null,null,null],[\"Quellen: aktuelles Gold docs/decanter_desc_raw.expected.json sowie die vier aktuellen assessment_<session>.json- und comparison_<session>.json-Dateien; historic wurde ausgeschlossen\",null,null,null,null,null],[null,null,null,null,null,null],[\"Requirement\",\"Gold\",\"decanter_20260818_004836\",\"decanter_20260818_01\",\"decanter_live_20260818_001\",\"decanter_live_20260818_134500\"],[\"operational_planning.alternative_plans\",\"Nicht erfüllt\",\"Nicht anwendbar\",\"Nicht anwendbar\",\"Nicht anwendbar\",\"Nicht anwendbar\"],[\"operational_planning.create_operating_plan\",\"Nicht erfüllt\",\"Teilweise erfüllt\",\"Nicht erfüllt\",\"Teilweise erfüllt\",\"Nicht erfüllt\"],[\"operational_planning.ensure_energy_targets\",\"Nicht erfüllt\",\"Nicht anwendbar\",\"Nicht anwendbar\",\"Nicht anwendbar\",\"Nicht anwendbar\"],[\"operational_planning.ensure_production_targets\",\"Teilweise erfüllt\",\"Nicht erfüllt\",\"Nicht erfüllt\",\"Nicht erfüllt\",\"Nicht erfüllt\"],[\"operational_planning.keep_variables_within_limits\",\"Teilweise erfüllt\",\"Erfüllt\",\"Nicht erfüllt\",\"Nicht erfüllt\",\"Nicht erfüllt\"],[\"operational_planning.multi_objective_weighting\",\"Nicht anwendbar\",\"Teilweise erfüllt\",\"Nicht erfüllt\",\"Teilweise erfüllt\",\"Nicht anwendbar\"],[\"operational_planning.optimize_target_quantity\",\"Nicht erfüllt\",\"Nicht erfüllt\",\"Nicht erfüllt\",\"Nicht erfüllt\",\"Nicht erfüllt\"],[\"operational_planning.replanning\",\"Teilweise erfüllt\",\"Erfüllt\",\"Nicht erfüllt\",\"Teilweise erfüllt\",\"Nicht erfüllt\"],[\"operational_planning.respect_market_mechanisms\",\"Nicht anwendbar\",\"Nicht anwendbar\",\"Nicht anwendbar\",\"Nicht erfüllt\",\"Nicht anwendbar\"],[\"operational_planning.suitable_planning_logic\",\"Nicht erfüllt\",\"Nicht erfüllt\",\"Nicht erfüllt\",\"Teilweise erfüllt\",\"Nicht erfüllt\"],[\"planning_model.capacity_charges\",\"Nicht anwendbar\",\"Nicht anwendbar\",\"Nicht anwendbar\",\"Nicht anwendbar\",\"Nicht anwendbar\"],[\"planning_model.capital_costs\",\"Nicht anwendbar\",\"Nicht anwendbar\",\"Nicht anwendbar\",\"Nicht anwendbar\",\"Nicht anwendbar\"],[\"planning_model.discrete_operational_states\",\"Nicht erfüllt\",\"Nicht erfüllt\",\"Nicht erfüllt\",\"Nicht erfüllt\",\"Nicht erfüllt\"],[\"planning_model.emission_costs\",\"Nicht anwendbar\",\"Nicht anwendbar\",\"Nicht anwendbar\",\"Nicht anwendbar\",\"Nicht anwendbar\"],[\"planning_model.energy_carrier_costs\",\"Nicht erfüllt\",\"Nicht erfüllt\",\"Nicht erfüllt\",\"Nicht erfüllt\",\"Nicht erfüllt\"]]}",
+  "systematicInspect": "{\"kind\":\"table\",\"sheet\":\"≥3 Abweichungen\",\"address\":\"A1:G27\",\"rows\":27,\"cols\":7,\"values\":[[\"Systematische Abweichungen – mindestens drei von vier Läufen\",null,null,null,null,null,null],[\"22 Requirements weichen in mindestens drei Testläufen vom aktuellen Gold-Status ab.\",null,null,null,null,null,null],[\"Die Spalte „Abweichungen“ wird je Zeile per Formel aus den vier Vergleichen mit dem Gold-Status berechnet.\",null,null,null,null,null,null],[null,null,null,null,null,null,null],[\"Requirement\",\"Gold\",\"decanter_20260818_004836\",\"decanter_20260818_01\",\"decanter_live_20260818_001\",\"decanter_live_20260818_134500\",\"Abweichungen\"],[\"operational_planning.alternative_plans\",\"Nicht erfüllt\",\"Nicht anwendbar\",\"Nicht anwendbar\",\"Nicht anwendbar\",\"Nicht anwendbar\",4],[\"operational_planning.ensure_energy_targets\",\"Nicht erfüllt\",\"Nicht anwendbar\",\"Nicht anwendbar\",\"Nicht anwendbar\",\"Nicht anwendbar\",4],[\"operational_planning.ensure_production_targets\",\"Teilweise erfüllt\",\"Nicht erfüllt\",\"Nicht erfüllt\",\"Nicht erfüllt\",\"Nicht erfüllt\",4],[\"operational_planning.keep_variables_within_limits\",\"Teilweise erfüllt\",\"Erfüllt\",\"Nicht erfüllt\",\"Nicht erfüllt\",\"Nicht erfüllt\",4],[\"operational_planning.multi_objective_weighting\",\"Nicht anwendbar\",\"Teilweise erfüllt\",\"Nicht erfüllt\",\"Teilweise erfüllt\",\"Nicht anwendbar\",3],[\"operational_planning.replanning\",\"Teilweise erfüllt\",\"Erfüllt\",\"Nicht erfüllt\",\"Teilweise erfüllt\",\"Nicht erfüllt\",3],[\"planning_model.external_factors\",\"Nicht erfüllt\",\"Nicht anwendbar\",\"Nicht erfüllt\",\"Nicht anwendbar\",\"Nicht anwendbar\",3],[\"planning_model.flexibility_revenue\",\"Nicht erfüllt\",\"Nicht anwendbar\",\"Nicht anwendbar\",\"Nicht anwendbar\",\"Nicht anwendbar\",4],[\"planning_model.maintenance_costs\",\"Nicht erfüllt\",\"Nicht anwendbar\",\"Nicht anwendbar\",\"Nicht anwendbar\",\"Nicht anwendbar\",4],[\"planning_model.material_costs\",\"Nicht erfüllt\",\"Nicht anwendbar\",\"Nicht anwendbar\",\"Nicht anwendbar\",\"Nicht anwendbar\",4],[\"forecast.downstream_production_volume\",\"Nicht anwendbar\",\"Nicht erfüllt\",\"Nicht anwendbar\",\"Nicht erfüllt\",\"Nicht erfüllt\",3],[\"analytics.other_cost_factors\",\"Nicht anwendbar\",\"Nicht erfüllt\",\"Nicht erfüllt\",\"Nicht erfüllt\",\"Nicht erfüllt\",4],[\"analytics.production_volume\",\"Nicht erfüllt\",\"Teilweise erfüllt\",\"Teilweise erfüllt\",\"Nicht erfüllt\",\"Teilweise erfüllt\",3],[\"analytics.real_time\",\"Nicht anwendbar\",\"Nicht erfüllt\",\"Nicht erfüllt\",\"Nicht erfüllt\",\"Nicht erfüllt\",4],[\"human_machine_interface.display_measurements\",\"Erfüllt\",\"Teilweise erfüllt\",\"Teilweise erfüllt\",\"Teilweise erfüllt\",\"Teilweise erfüllt\",4],[\"human_machine_interface.save_information\",\"Teilweise erfüllt\",\"Erfüllt\",\"Erfüllt\",\"Teilweise erfüllt\",\"Erfüllt\",3],[\"communication.internal_component_exchange\",\"Nicht erfüllt\",\"Teilweise erfüllt\",\"Unklar\",\"Erfüllt\",\"Teilweise erfüllt\",4],[\"data_storage.strategy_evaluation_data\",\"Nicht erfüllt\",\"Teilweise erfüllt\",\"Teilweise erfüllt\",\"Teilweise erfüllt\",\"Teilweise erfüllt\",4],[\"data_storage.support_engineering_and_evaluation\",\"Nicht erfüllt\",\"Teilweise erfüllt\",\"Teilweise erfüllt\",\"Teilweise erfüllt\",\"Teilweise erfüllt\",4],[\"sensors.incoming_material_flow_measurement\",\"Nicht erfüllt\",\"Erfüllt\",\"Erfüllt\",\"Erfüllt\",\"Erfüllt\",4],[\"sensors.process_variable_measurement\",\"Teilweise erfüllt\",\"Erfüllt\",\"Erfüllt\",\"Erfüllt\",\"Erfüllt\",4],[\"sensors.state_variable_measurement\",\"Teilweise erfüllt\",\"Erfüllt\",\"Erfüllt\",\"Erfüllt\",\"Erfüllt\",4]]}",
+  "errorInspect": "{\"kind\":\"notice\",\"message\":\"Cell search matched 0 entries.\"}"
+}

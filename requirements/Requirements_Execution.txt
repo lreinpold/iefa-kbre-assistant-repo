@@ -1,0 +1,8 @@
+Execution
+Execution covers reactions to unforeseen events such as deviations between an operating plan and measurements or flexibility calls from external or internal actors.
+If relevant deviations between the operating plan and measured values are detected by analytics, a replanning should be triggered that takes into account the latest measurements and predictions. Alternatively, an internal flexibility call can be created, that must be distributed across various resources by the execution component. It must be determined which resource alters its energy consumption by what amount and for how long to fulfill the flexibility call. This requirement is applicable to proactive approaches.
+In reactive approaches, flexibility calls from internal sources or from external actors such as grid operators or aggregators must be distributed across various resources by the execution component. It must be determined which resource alters its energy consumption by what amount and for how long to fulfill the flexibility call.
+Control commands must be generated, that execute operating plans and flexibility calls in real resources. The control commands must be generated such that the energy consumption and production volume defined in the operating plan are realized as accurately as practically possible.
+If operating plans and flexibility calls are to be executed automatically, the generation of control commands should be automated instead of being triggered manually by resource operators.
+Control commands must be sent to the corresponding control systems of resources (e.g., PLC/SCADA).
+Control commands must be sent at appropriate times to accurately realize operating plans and flexibility calls.

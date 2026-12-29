@@ -1,0 +1,313 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "assessment_comparison",
+  "case_id": "cold_storage",
+  "session_id": "cold_storage_20260826_codex01",
+  "catalog_id": "energy-flexibility-requirements",
+  "summary": {
+    "exact_match": false,
+    "expected_requirement_count": 120,
+    "observed_requirement_count": 120,
+    "matched_status_count": 105,
+    "status_accuracy": 0.875,
+    "missing_requirement_count": 0,
+    "unexpected_requirement_count": 0,
+    "status_mismatch_count": 15,
+    "strategy_mismatch_count": 2,
+    "artifact_consistency_error_count": 0
+  },
+  "expected_status_distribution": {
+    "fulfilled": 47,
+    "partially_fulfilled": 13,
+    "not_fulfilled": 16,
+    "not_applicable": 44,
+    "unclear": 0
+  },
+  "observed_status_distribution": {
+    "fulfilled": 43,
+    "partially_fulfilled": 13,
+    "not_fulfilled": 19,
+    "not_applicable": 45,
+    "unclear": 0
+  },
+  "confusion_matrix": {
+    "fulfilled": {
+      "fulfilled": 40,
+      "partially_fulfilled": 4,
+      "not_fulfilled": 0,
+      "not_applicable": 3,
+      "unclear": 0
+    },
+    "partially_fulfilled": {
+      "fulfilled": 1,
+      "partially_fulfilled": 9,
+      "not_fulfilled": 1,
+      "not_applicable": 2,
+      "unclear": 0
+    },
+    "not_fulfilled": {
+      "fulfilled": 0,
+      "partially_fulfilled": 0,
+      "not_fulfilled": 16,
+      "not_applicable": 0,
+      "unclear": 0
+    },
+    "not_applicable": {
+      "fulfilled": 2,
+      "partially_fulfilled": 0,
+      "not_fulfilled": 2,
+      "not_applicable": 40,
+      "unclear": 0
+    },
+    "unclear": {
+      "fulfilled": 0,
+      "partially_fulfilled": 0,
+      "not_fulfilled": 0,
+      "not_applicable": 0,
+      "unclear": 0
+    }
+  },
+  "missing_requirement_ids": [],
+  "unexpected_requirement_ids": [],
+  "status_mismatches": [
+    {
+      "requirement_id": "actuators.use_case_suitability",
+      "stage_id": "actuators",
+      "expected_status": "fulfilled",
+      "observed_status": "not_applicable",
+      "expected_rationale": "Der Anwendungsfall ist nicht hochpraezise. Boersenhandel ist ausgeschlossen, und fuer die Verschiebung ueber Temperatursollwerte gegen eine Tarifkurve genuegen geschaltete Aktoren.",
+      "observed_rationale": "Die strengeren Anforderungen für hochpräzise Anwendungsfälle (wie die zwingende Notwendigkeit kontinuierlich regelbarer Aktoren für Netzdienstleistungen oder Intraday-Handel) sind für dieses System nicht relevant, da diese Vermarktungsoptionen ausgeschlossen sind. Für die gewählte Kostenoptimierung via variable Tarife ist die diskrete Aktorik geeignet."
+    },
+    {
+      "requirement_id": "analytics.other_cost_factors",
+      "stage_id": "analytics",
+      "expected_status": "not_applicable",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Andere Kostenfaktoren sind nicht materiell betroffen, Instandhaltungs- und Lebensdauereffekte sind ueber die Schaltbestrafung im Modell abgedeckt.",
+      "observed_rationale": "Obwohl ein erhöhter Verschleiß der Kältekompressoren durch Schalthäufigkeit im Planungsmodell bestraft wird, findet im Nachgang keine datenseitige Auswertung oder Quantifizierung dieser zusätzlichen Kosten statt."
+    },
+    {
+      "requirement_id": "data_storage.planning_model_data",
+      "stage_id": "data_storage",
+      "expected_status": "fulfilled",
+      "observed_status": "partially_fulfilled",
+      "expected_rationale": "Messdaten werden mindestens 15-minuetig kontinuierlich im Historian gespeichert und decken die modellrelevanten Groessen ab.",
+      "observed_rationale": "Stromverbrauch, PV-Erzeugung, Raumtemperatur und Außentemperatur werden kontinuierlich erfasst und gespeichert. Für die präzise Charakterisierung und wiederholte Bewertung der thermischen Dynamik des Zwei-Massen-Modells fehlt jedoch die Erfassung und persistente Speicherung der Warentemperatur."
+    },
+    {
+      "requirement_id": "data_storage.support_engineering_and_evaluation",
+      "stage_id": "data_storage",
+      "expected_status": "fulfilled",
+      "observed_status": "partially_fulfilled",
+      "expected_rationale": "Die gespeicherten Daten samt Lauf-Kennungen tragen Engineering und Bewertung der Betriebsstrategie.",
+      "observed_rationale": "Während die wesentlichen Verbrauchs-, Erzeugungs- und Temperaturdaten zur Evaluierung und Planung im Historian vorliegen, fehlen für das vollständige thermodynamische und steuerungstechnische Engineering wichtige Datenklassen wie die Warentemperatur (Modellierung) sowie gerätespezifische Störungen und SPS-Schaltbedingungen (Steuerungs-Engineering)."
+    },
+    {
+      "requirement_id": "execution.replan_or_internal_flex_call",
+      "stage_id": "execution",
+      "expected_status": "partially_fulfilled",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Neuplanung erfolgt zyklisch alle 15 Minuten mit aktuellem Zustand, aber nicht ausgeloest durch eine erkannte Abweichung. Eine Abweichungserkennung existiert nicht.",
+      "observed_rationale": "Es existiert kein Mechanismus, der bei starken Planabweichungen außerhalb des festen 15-Minuten-Taktes eine sofortige, ereignisdiskrete Neuplanung oder einen internen Flexibilitätsabruf auslöst. Das System verlässt sich ausschließlich auf den festen, rollierenden 15-Minuten-Planungszyklus."
+    },
+    {
+      "requirement_id": "forecast.upstream_material_flow",
+      "stage_id": "forecast",
+      "expected_status": "not_applicable",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Es gibt keine vorgelagerten Prozessschritte.",
+      "observed_rationale": "Prognosen des Warenstroms (Menge/Zeitpunkt) sind prozessbedingt nicht verfügbar und können laut Nutzerangaben realistisch nicht bereitgestellt werden."
+    },
+    {
+      "requirement_id": "human_machine_interface.display_measurements",
+      "stage_id": "human_machine_interface",
+      "expected_status": "fulfilled",
+      "observed_status": "partially_fulfilled",
+      "expected_rationale": "Gemessene Raumtemperaturen und Stromverbrauch werden angezeigt.",
+      "observed_rationale": "Wichtige Messgrößen wie Raumtemperaturen und Stromverbrauch der Kältemaschinen werden visualisiert. Allerdings wird die tatsächlich gemessene PV-Erzeugung auf dem Dashboard ausgespart."
+    },
+    {
+      "requirement_id": "operational_planning.alternative_plans",
+      "stage_id": "operational_planning",
+      "expected_status": "not_applicable",
+      "observed_status": "fulfilled",
+      "expected_rationale": "Alternativplaene sind nicht gefordert, der Optimierer erzeugt bewusst genau einen Fahrplan.",
+      "observed_rationale": "Das System erzeugt genau einen optimalen Fahrplan. Da der Betreiber explizit keine Auswahlmöglichkeiten oder manuellen Freigaben von Alternativplänen benötigt, ist diese Anforderung für den Anwendungsfall vollständig abgedeckt."
+    },
+    {
+      "requirement_id": "operational_planning.create_operating_plan",
+      "stage_id": "operational_planning",
+      "expected_status": "fulfilled",
+      "observed_status": "partially_fulfilled",
+      "expected_rationale": "Die rollierende MILP-Optimierung erzeugt alle 15 Minuten einen Fahrplan fuer die folgenden 24 Stunden.",
+      "observed_rationale": "Ein proaktiver Plan wird erstellt. Dieser legt jedoch nur kontinuierliche physikalische Sollwerte (Temperaturen) für das Gesamtsystem fest. Er definiert keine diskreten Schaltzustände (Ein/Aus) oder direkten Betriebszeiten für die einzelnen Ressourcen (Kältekompressoren)."
+    },
+    {
+      "requirement_id": "operational_planning.ensure_production_targets",
+      "stage_id": "operational_planning",
+      "expected_status": "not_applicable",
+      "observed_status": "fulfilled",
+      "expected_rationale": "Das Kuehllager erzeugt keine Gueter, Produktionsziele existieren nicht.",
+      "observed_rationale": "Die Einhaltung der Temperaturbänder zur Produktsicherung ist als harte Nebenbedingung hinterlegt und besitzt absolute Priorität vor der ökonomischen Kostenminimierung."
+    },
+    {
+      "requirement_id": "planning_model.logistic_dependencies",
+      "stage_id": "planning_model",
+      "expected_status": "fulfilled",
+      "observed_status": "not_applicable",
+      "expected_rationale": "Der Betrieb des Kuehlraums haengt vom Tiefkuehlraum ab, weil der Kuehlraumkreis die Abwaerme des Tiefkuehlkreises aufnimmt. Das MILP bildet diese Abhaengigkeit ab.",
+      "observed_rationale": "Es existieren am Standort keine prozessualen oder logistischen Abhängigkeiten zu anderen Ressourcen."
+    },
+    {
+      "requirement_id": "planning_model.maintenance_costs",
+      "stage_id": "planning_model",
+      "expected_status": "partially_fulfilled",
+      "observed_status": "not_applicable",
+      "expected_rationale": "Instandhaltungskosten sind kein eigener Kostenfaktor. Haeufiges Schalten wird nur durch einen groben Pauschalwert bestraft, der nicht aus echten Kosten abgeleitet ist.",
+      "observed_rationale": "Explizite Instandhaltungskosten werden nicht modelliert. Der Verschleiß durch Schalthäufigkeit wird näherungsweise über einen pauschalen Strafterm im Modell berücksichtigt."
+    },
+    {
+      "requirement_id": "planning_model.storage_state",
+      "stage_id": "planning_model",
+      "expected_status": "fulfilled",
+      "observed_status": "not_applicable",
+      "expected_rationale": "Der thermische Speicherzustand ist ueber das Zwei-Massen-Modell aus Raumluft und Lagergut abgebildet.",
+      "observed_rationale": "Es existieren keine dedizierten externen Material- oder Kältespeicher am Standort."
+    },
+    {
+      "requirement_id": "sensors.process_inherent_storage_state",
+      "stage_id": "sensors",
+      "expected_status": "partially_fulfilled",
+      "observed_status": "fulfilled",
+      "expected_rationale": "Die Raumtemperaturen werden quantitativ und 15-minuetig erfasst. Die Temperatur des Lagerguts als zweite Masse des Speichers wird dagegen nicht gemessen.",
+      "observed_rationale": "Die Raumtemperaturen als maßgebliche Zustandsgrößen der thermischen Trägheit werden kontinuierlich quantitativ (nicht nur als binäre Alarmsignale) gemessen und im 15-Minuten-Takt protokolliert."
+    },
+    {
+      "requirement_id": "sensors.process_variable_measurement",
+      "stage_id": "sensors",
+      "expected_status": "partially_fulfilled",
+      "observed_status": "not_applicable",
+      "expected_rationale": "Raumtemperaturen, Abtauereignisse und Stellgroessen werden gemessen. Tueroeffnungen als relevante Stoergroesse werden dagegen nicht erfasst, eine Messung waere wirtschaftlich nicht vertretbar.",
+      "observed_rationale": "Außer den Raumtemperaturen (die als Speicherzustand bewertet werden) existieren keine weiteren qualitäts-, sicherheits- oder programmrelevanten Prozessvariablen."
+    }
+  ],
+  "strategy_mismatches": [
+    {
+      "field": "case_mode",
+      "expected": "demo",
+      "observed": "productive"
+    },
+    {
+      "field": "productive_hard_requirements_apply",
+      "expected": false,
+      "observed": true
+    }
+  ],
+  "artifact_consistency_errors": [],
+  "stage_results": {
+    "sensors": {
+      "expected": 16,
+      "observed": 16,
+      "matched": 14,
+      "status_mismatched": 2,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "operational_planning": {
+      "expected": 10,
+      "observed": 10,
+      "matched": 7,
+      "status_mismatched": 3,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "planning_model": {
+      "expected": 25,
+      "observed": 25,
+      "matched": 22,
+      "status_mismatched": 3,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "execution": {
+      "expected": 6,
+      "observed": 6,
+      "matched": 5,
+      "status_mismatched": 1,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "forecast": {
+      "expected": 10,
+      "observed": 10,
+      "matched": 9,
+      "status_mismatched": 1,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "simulation": {
+      "expected": 3,
+      "observed": 3,
+      "matched": 3,
+      "status_mismatched": 0,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "data_and_information_management": {
+      "expected": 4,
+      "observed": 4,
+      "matched": 4,
+      "status_mismatched": 0,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "analytics": {
+      "expected": 15,
+      "observed": 15,
+      "matched": 14,
+      "status_mismatched": 1,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "human_machine_interface": {
+      "expected": 14,
+      "observed": 14,
+      "matched": 13,
+      "status_mismatched": 1,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "communication": {
+      "expected": 6,
+      "observed": 6,
+      "matched": 6,
+      "status_mismatched": 0,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "data_storage": {
+      "expected": 5,
+      "observed": 5,
+      "matched": 3,
+      "status_mismatched": 2,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "control": {
+      "expected": 4,
+      "observed": 4,
+      "matched": 4,
+      "status_mismatched": 0,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "actuators": {
+      "expected": 2,
+      "observed": 2,
+      "matched": 1,
+      "status_mismatched": 1,
+      "missing": 0,
+      "unexpected": 0
+    }
+  }
+}

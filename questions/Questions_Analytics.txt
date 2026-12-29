@@ -1,0 +1,19 @@
+The following is a list of questions, that need to be answered by the user, if we are to gather sufficient information to assess the status quo of analytics components in the investigated system. Some questions include some notes in brackets to you, the assistant, in order to be able to grasp the purpose of the question. These notes need not be conveyed to the user:
+
+Questions regarding the status quo of analytics in the investigated system:
+     Do you perform any plan-vs-actual comparisons or automated deviation detection for the operation of the investigated system? (If no - skip all questions until "Are these analytics performed in real time?" -> these are answered as no)
+     (Only relevant for proactive approaches) Do you compare planned and measured energy consumption of this resource to assess how accurately operating plans can be executed?
+     (Only relevant for proactive approaches and self-generating resources) Do you compare planned and measured energy generation of this resource to assess prediction accuracy and execution accuracy?
+     (Only relevant for proactive approaches and resources producing goods) Do you compare planned and measured production volume of this resource to assess how accurately operating plans can be executed?
+     (Only relevant for proactive approaches and resources where process quality indicators apply) Do you compare planned and measured process quality indicators of this resource to assess how accurately operating plans can be executed?
+     (Only relevant for proactive approaches) Do you automatically detect deviations between operating plans and actual measurements for this resource?
+     (Only relevant for proactive approaches) If deviations are detected, is the operator notified (e.g., via alarm, email, dashboard notification)?
+     (Only relevant for proactive approaches and high-precision use cases) Are these analytics performed in real time?
+
+Questions regarding KPIs and benefit quantification (system-wide):
+     Do you quantify the financial benefits of energy-flexible operation compared to conventional operation (e.g., cost per unit produced, cost per time)?
+     Do you quantify energy costs during energy-flexible operation (energy rate; and, if applicable, capacity charges and other financial implications)?
+     Do you quantify achieved production volume during energy-flexible operation to ensure productivity is not negatively impacted and to calculate volume-specific cost/consumption?
+     Are there other cost factors (besides energy cost) that are affected by energy-flexible operation (e.g., maintenance cost, salaries)? If so, do you quantify these cost factors?
+     Are ecological targets and/or ecological reporting relevant for your use case? If so, do you quantify ecological benefits of energy-flexible operation (e.g., greenhouse gas emissions per unit produced, energy per unit produced, depending on the use case)?
+     Do you create several alternative operating plans? If so, do you compare alternative operating plans regarding relevant KPIs to support operator decision-making?

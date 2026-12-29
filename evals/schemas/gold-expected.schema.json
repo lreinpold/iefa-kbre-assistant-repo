@@ -1,0 +1,162 @@
+{
+  "$defs": {
+    "RequirementAssessment": {
+      "additionalProperties": false,
+      "properties": {
+        "requirement_id": {
+          "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$",
+          "title": "Requirement Id",
+          "type": "string"
+        },
+        "stage_id": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Stage Id",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "fulfilled",
+            "partially_fulfilled",
+            "not_fulfilled",
+            "not_applicable",
+            "unclear"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "rationale": {
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Quotes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "requirement_id",
+        "stage_id",
+        "status",
+        "rationale"
+      ],
+      "title": "RequirementAssessment",
+      "type": "object"
+    },
+    "StrategyAssessment": {
+      "additionalProperties": false,
+      "properties": {
+        "selected_strategy_id": {
+          "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$",
+          "title": "Selected Strategy Id",
+          "type": "string"
+        },
+        "case_mode": {
+          "enum": [
+            "demo",
+            "productive"
+          ],
+          "title": "Case Mode",
+          "type": "string"
+        },
+        "viability": {
+          "enum": [
+            "viable",
+            "not_viable",
+            "unclear"
+          ],
+          "title": "Viability",
+          "type": "string"
+        },
+        "focus_only_on_selected_strategy": {
+          "title": "Focus Only On Selected Strategy",
+          "type": "boolean"
+        },
+        "productive_hard_requirements_apply": {
+          "title": "Productive Hard Requirements Apply",
+          "type": "boolean"
+        },
+        "rationale": {
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Quotes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "selected_strategy_id",
+        "case_mode",
+        "viability",
+        "focus_only_on_selected_strategy",
+        "productive_hard_requirements_apply",
+        "rationale"
+      ],
+      "title": "StrategyAssessment",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "artifact_type": {
+      "const": "gold_expected",
+      "title": "Artifact Type",
+      "type": "string"
+    },
+    "case_id": {
+      "minLength": 1,
+      "title": "Case Id",
+      "type": "string"
+    },
+    "title": {
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+    },
+    "catalog_id": {
+      "minLength": 1,
+      "title": "Catalog Id",
+      "type": "string"
+    },
+    "system_description": {
+      "minLength": 1,
+      "title": "System Description",
+      "type": "string"
+    },
+    "expected_assessments": {
+      "items": {
+        "$ref": "#/$defs/RequirementAssessment"
+      },
+      "title": "Expected Assessments",
+      "type": "array"
+    },
+    "expected_strategy": {
+      "$ref": "#/$defs/StrategyAssessment"
+    }
+  },
+  "required": [
+    "schema_version",
+    "artifact_type",
+    "case_id",
+    "title",
+    "catalog_id",
+    "system_description",
+    "expected_assessments",
+    "expected_strategy"
+  ],
+  "title": "GoldExpected",
+  "type": "object"
+}

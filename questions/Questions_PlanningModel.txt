@@ -1,0 +1,34 @@
+The following is a list of questions, that need to be answered by the user, if we are to gather sufficient information to assess the status quo of planning models in the investigated system. Planning models represent resource behavior for operational planning (e.g., relationships between energy consumption and utility). Planning models can be linear, non-linear, neural-network based, etc.. Some questions include some notes in brackets to you, the assistant, in order to be able to grasp the purpose of the question. These notes need not be conveyed to the user:
+
+Questions regarding the status quo of planning models in the investigated system:
+     Do you have a planning model for operational / production planning for this resource? (If the answer is no, it should be assumed that non of the following questions is answered with a 'yes'. however the relevance of certain aspects still needs to be assessed. Further questions may be asked to determine the preferences of the user and whether the conditions under which the questions are relevant apply. It should be clear for all questions whether the question is relevant or not. Relevance may be determined based on information from previous summaries, where an obvious answer is provided in a summary. )
+     (Only relevant if process quality indicators are relevant for this resource) Does the planning model capture the relationship between process quality indicators and energy consumption rate?
+     (Only relevant if the resource produces goods) Does the planning model capture the relationship between production rate and energy consumption rate?
+     (Only relevant if the resource generates energy) Does the planning model capture the relationship between energy generation rate and energy consumption rate (if applicable)?
+     (Only relevant if external factors significantly impact this resource) Does the planning logic/model capture the impact of external factors such as temperature or raw-material properties on the utility/behavior of the resource?
+     Does the system exhibit discrete operational states? If yes, does the planning model include discrete operational states (e.g., pause, operation, start-up, idle)?
+     (Only relevant if discrete operational states exist/are relevant) Are the discrete system states bound to specific sequences? If yes, does the planning model include permissible sequences of operational states?
+     (Only relevant if discrete operational states exist/are relevant) Does the planning model include conditions for transitions between operational states?
+     (Only relevant if discrete operational states exist/are relevant) Are there any limitations on how long the operational states must / can be held? If yes does the planning model include permissible maximum and minimum durations of operational states?
+     (Only relevant if utility depends on operating temperature) Does the planning model include thermal dynamics (e.g., temperature trajectory over time)?
+     (Only relevant for storage resources or resources with relevant storage) Does the planning model include state of charge or filling level of energy/material storage resources?
+     (Only relevant if logistic dependencies exist) Does the planning model include dependencies to other resources (e.g., dependencies for energy/material supply)?
+     (Only relevant if the purpose is to produce goods) Does the planning model include production volume throughout the planning horizon?
+     Does the planning model include operational boundaries (e.g., minimum/maximum operating points, minimum/maximum charge levels)?
+     (Only relevant if storage systems are relevant) Does the planning model include the state of charge of storage systems, including charging and discharging dynamics and relevant dependencies on internal state and ambient conditions?
+     Are greenhouse gas emissions a relevant factor for you? If yes, does the planning model include greenhouse gas emissions throughout the planning horizon?
+
+
+Questions regarding cost and revenue factors in planning models:
+     Does the planning model consider costs for various energy carriers?
+     Are costs for logistics an issue? If yes, does the planning model consider logistics costs (e.g., waste disposal)?
+     (Only relevant if applicable) Does the planning model consider revenue from flexibility-related services (e.g., grid services)?
+     Are capacity charges relevant to the use case? If yes, does the planning model consider capacity charges, including cases where capacity charges depend on the operating plan?
+     Are employee salaries expected to change due to energy-flexible operation? If yes, does the planning model consider salary costs, especially if additional shifts or varying staffing levels are required?
+     Are emissions cost a relevant factor? If yes, does the planning model consider emissions costs?
+     Does the planning model consider costs for raw materials and intermediate products?
+     Are any other production media relevant to the use case? If yes, does the planning model consider costs for other production media (e.g., pressurized air)?
+     Are maintenance costs expected to change due to energy flexible operation? If yes, does the planning model consider maintenance costs and potential increases due to more frequent ramping?
+     is the expected lifetime of the system significantly affected by energy-flexible operation? If yes, does the planning model consider capital costs?
+
+     (Assistant note: Capital costs typically do not need to be considered for operational planning; treat "capital costs included" as optional and not required.)

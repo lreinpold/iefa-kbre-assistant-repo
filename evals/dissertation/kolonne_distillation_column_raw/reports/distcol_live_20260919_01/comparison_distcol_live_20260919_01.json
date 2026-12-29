@@ -1,0 +1,334 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "assessment_comparison",
+  "case_id": "distillation_column_raw",
+  "session_id": "distcol_live_20260919_01",
+  "catalog_id": "energy-flexibility-requirements",
+  "summary": {
+    "exact_match": false,
+    "expected_requirement_count": 120,
+    "observed_requirement_count": 120,
+    "matched_status_count": 101,
+    "status_accuracy": 0.8416666666666667,
+    "missing_requirement_count": 0,
+    "unexpected_requirement_count": 0,
+    "status_mismatch_count": 19,
+    "strategy_mismatch_count": 0,
+    "artifact_consistency_error_count": 0
+  },
+  "expected_status_distribution": {
+    "fulfilled": 9,
+    "partially_fulfilled": 3,
+    "not_fulfilled": 67,
+    "not_applicable": 41,
+    "unclear": 0
+  },
+  "observed_status_distribution": {
+    "fulfilled": 8,
+    "partially_fulfilled": 10,
+    "not_fulfilled": 56,
+    "not_applicable": 46,
+    "unclear": 0
+  },
+  "confusion_matrix": {
+    "fulfilled": {
+      "fulfilled": 7,
+      "partially_fulfilled": 2,
+      "not_fulfilled": 0,
+      "not_applicable": 0,
+      "unclear": 0
+    },
+    "partially_fulfilled": {
+      "fulfilled": 0,
+      "partially_fulfilled": 3,
+      "not_fulfilled": 0,
+      "not_applicable": 0,
+      "unclear": 0
+    },
+    "not_fulfilled": {
+      "fulfilled": 1,
+      "partially_fulfilled": 5,
+      "not_fulfilled": 53,
+      "not_applicable": 8,
+      "unclear": 0
+    },
+    "not_applicable": {
+      "fulfilled": 0,
+      "partially_fulfilled": 0,
+      "not_fulfilled": 3,
+      "not_applicable": 38,
+      "unclear": 0
+    },
+    "unclear": {
+      "fulfilled": 0,
+      "partially_fulfilled": 0,
+      "not_fulfilled": 0,
+      "not_applicable": 0,
+      "unclear": 0
+    }
+  },
+  "missing_requirement_ids": [],
+  "unexpected_requirement_ids": [],
+  "status_mismatches": [
+    {
+      "requirement_id": "actuators.use_case_suitability",
+      "stage_id": "actuators",
+      "expected_status": "fulfilled",
+      "observed_status": "partially_fulfilled",
+      "expected_rationale": "Der nicht hochpräzise Demo-Case ist explizit für binäre Ein/Aus-Aktorik ausgelegt.",
+      "observed_rationale": "Die Aktoren können über die Steuerung geschaltet werden, sind jedoch ausschließlich binär (On/Off) steuerbar. Für Anwendungsfälle mit höherem Präzisionsanspruch an die Fahrplantreue (wie die dynamische Intraday-Preisoptimierung) fehlen kontinuierlich regelbare Stellglieder, was die Flexibilität und Genauigkeit der Fahrplanrealisierung einschränkt."
+    },
+    {
+      "requirement_id": "analytics.quality_plan_actual",
+      "stage_id": "analytics",
+      "expected_status": "not_fulfilled",
+      "observed_status": "not_applicable",
+      "expected_rationale": "Die Produktionsrate ist die prozessqualitätsrelevante Größe des Demos und hängt von der unkontrollierten, schwankenden Laborumgebungstemperatur ab. Ein Vergleich geplanter mit gemessenen Prozessqualitätsgrößen findet im Ist-Zustand nicht statt.",
+      "observed_rationale": "Spezifische Kennzahlen oder Indikatoren zur Prozess- und Produktqualität sind für den untersuchten Anwendungsfall ausdrücklich nicht relevant."
+    },
+    {
+      "requirement_id": "communication.internal_component_exchange",
+      "stage_id": "communication",
+      "expected_status": "not_fulfilled",
+      "observed_status": "partially_fulfilled",
+      "expected_rationale": "Interner Austausch funktioniert nur Best Effort; eine jederzeitige Verfügbarkeit ist nicht abgesichert.",
+      "observed_rationale": "Ein grundlegender Datenaustausch ist über die SPS-Entwicklungsumgebung möglich. Der Austausch ist jedoch nicht jederzeit garantiert (Best-Effort) und standardisierte Schnittstellen (z. B. der native OPC-UA-Server) werden gegenwärtig nicht genutzt."
+    },
+    {
+      "requirement_id": "control.higher_level_sensor_access",
+      "stage_id": "control",
+      "expected_status": "fulfilled",
+      "observed_status": "partially_fulfilled",
+      "expected_rationale": "Die SPS hostet nativ einen OPC-UA-Server, über den höhere IT-Komponenten die Sensorwerte lesen könnten; die Schnittstelle wird derzeit nicht genutzt.",
+      "observed_rationale": "Ein Lesezugriff auf Messwerte ist über die SPS-Entwicklungsumgebung möglich. Ein automatisierter, standardisierter Zugriff überlagerter IT-Komponenten ist im Ist-Zustand jedoch nicht gegeben, da der vorhandene native OPC-UA-Server inaktiv ist."
+    },
+    {
+      "requirement_id": "control.receive_automatic_commands",
+      "stage_id": "control",
+      "expected_status": "not_fulfilled",
+      "observed_status": "partially_fulfilled",
+      "expected_rationale": "Das Steuerungsprogramm kann keine Fahrplan-Sollwerte empfangen; es lässt sich nur starten und stoppen.",
+      "observed_rationale": "Betriebspläne sollen vollautomatisch ausgeführt werden. Die Steuerung unterstützt zwar das externe Starten und Stoppen des Programms, kann jedoch im laufenden Betrieb keine dynamischen Fahrplanbefehle oder Sollwerte empfangen."
+    },
+    {
+      "requirement_id": "execution.send_commands_to_control_system",
+      "stage_id": "execution",
+      "expected_status": "not_fulfilled",
+      "observed_status": "partially_fulfilled",
+      "expected_rationale": "Im laufenden Betrieb können keine Sollwerte an die SPS übertragen werden; Aktorwerte lassen sich nur über die Entwicklungsumgebung forcen.",
+      "observed_rationale": "Grundlegende übergeordnete Steuerbefehle (Start/Stopp des SPS-Programms) können extern an die Steuerung gesendet werden. Die Übermittlung fahrplanbasierter, dynamischer Steuerbefehle ist jedoch noch nicht implementiert."
+    },
+    {
+      "requirement_id": "forecast.market_participation_load",
+      "stage_id": "forecast",
+      "expected_status": "not_applicable",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Der Demo umfasst weder Markt- oder Netzdienstleistungsteilnahme, Peak Load Shaving, Eigenerzeugung noch externe Akteure mit Lastprognosebedarf.",
+      "observed_rationale": "Für den proaktiven, preisgeführten Betrieb der Destillationskolonne werden im Ist-Zustand keine elektrischen Lastprognosen erstellt."
+    },
+    {
+      "requirement_id": "human_machine_interface.display_benefits_and_drawbacks",
+      "stage_id": "human_machine_interface",
+      "expected_status": "not_fulfilled",
+      "observed_status": "not_applicable",
+      "expected_rationale": "Es existiert kein HMI. Die SPS-Entwicklungsumgebung ist kein Ersatz für die geforderte Bedien- oder Anzeigeoberfläche.",
+      "observed_rationale": "Die optionale Anforderung zur Visualisierung von Vor- und Nachteilen des flexiblen Betriebs liegt für den untersuchten Status-quo-Demo-Fall ausdrücklich außerhalb des Scopes."
+    },
+    {
+      "requirement_id": "operational_planning.create_operating_plan",
+      "stage_id": "operational_planning",
+      "expected_status": "not_fulfilled",
+      "observed_status": "partially_fulfilled",
+      "expected_rationale": "Es wird kein Fahrplan erzeugt; das Steuerungsprogramm kennt nur Start und Stopp.",
+      "observed_rationale": "Inhaltlich ist definiert, welche Ressourcen wann und in welchen Zuständen (On/Off für Heizung und Hilfsaggregate) betrieben werden sollen. Die tatsächliche operative Erstellung des Betriebsplans ist im Ist-Zustand jedoch noch nicht umgesetzt."
+    },
+    {
+      "requirement_id": "operational_planning.ensure_production_targets",
+      "stage_id": "operational_planning",
+      "expected_status": "not_fulfilled",
+      "observed_status": "fulfilled",
+      "expected_rationale": "Das Tagesproduktionsziel ist vorgegeben, wird aber durch keine Planung abgesichert.",
+      "observed_rationale": "Die Planung stellt sicher, dass das vorgegebene Produktionsvolumen zwingend erreicht wird; Zielkonflikte werden zugunsten des Produktionsziels aufgelöst."
+    },
+    {
+      "requirement_id": "operational_planning.keep_variables_within_limits",
+      "stage_id": "operational_planning",
+      "expected_status": "not_fulfilled",
+      "observed_status": "partially_fulfilled",
+      "expected_rationale": "Ohne Fahrplan werden Füllstände und Temperaturen nicht über einen Planungshorizont in Grenzen gehalten; der Lauf endet erst am Grenzstand.",
+      "observed_rationale": "Die Berücksichtigung von Temperaturgrenzen und Füllständen ist im Zielkonzept vorgesehen. Da im Ist-Zustand jedoch kontinuierliche Füllstandsmessungen fehlen (Bodenbehälter nur binär, Produktbehälter ungemessen), kann die Einhaltung nicht verlässlich über den gesamten Horizont abgesichert werden."
+    },
+    {
+      "requirement_id": "planning_model.process_quality_relationship",
+      "stage_id": "planning_model",
+      "expected_status": "not_fulfilled",
+      "observed_status": "not_applicable",
+      "expected_rationale": "Prozessqualitätsrelevante Größen sind vorhanden: Produkt fällt erst oberhalb von 90 °C Kopftemperatur an, und die schwankende Labortemperatur beeinflusst die Produktionsrate. Ein Planungsmodell, das diesen Zusammenhang mit dem Energieverbrauch abbildet, existiert nicht.",
+      "observed_rationale": "Spezifische Kennzahlen zur Prozess- oder Produktqualität sind für den untersuchten Anwendungsfall nicht relevant."
+    },
+    {
+      "requirement_id": "planning_model.state_durations",
+      "stage_id": "planning_model",
+      "expected_status": "not_fulfilled",
+      "observed_status": "not_applicable",
+      "expected_rationale": "Es existiert kein Planungsmodell, in dem dieser Aspekt abgebildet sein könnte. Die bekannte Aufheizdauer von 30 Minuten ist reines Erfahrungswissen.",
+      "observed_rationale": "Für die Betriebszustände existieren prozessual keine Mindest- oder Maximallaufzeiten."
+    },
+    {
+      "requirement_id": "sensors.incoming_material_flow_measurement",
+      "stage_id": "sensors",
+      "expected_status": "not_applicable",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Es bestehen keine prozessualen Zulaufabhängigkeiten oder verarbeitungsbedingten Rohstofffluss-Constraints.",
+      "observed_rationale": "Der Zulauf des Rohstoffs (Leitungswasser) in das System wird im laufenden Betrieb nicht messtechnisch erfasst."
+    },
+    {
+      "requirement_id": "sensors.material_quality_measurement",
+      "stage_id": "sensors",
+      "expected_status": "not_fulfilled",
+      "observed_status": "not_applicable",
+      "expected_rationale": "Die Konstanz der Leitungswasserqualität ist eine Annahme der Betreiber, keine Messung. Eine Qualitätsmessung, die diese Annahme absichern würde, existiert nicht.",
+      "observed_rationale": "Das Requirement fordert die Messung von Qualitäten, die den Energieverbrauch oder die Produktivität beeinflussen. Laut Nutzerkorrektur hat die Rohstoffqualität im Demo-Fall keinen relevanten Einfluss."
+    },
+    {
+      "requirement_id": "sensors.other_physical_quantity_measurement",
+      "stage_id": "sensors",
+      "expected_status": "not_applicable",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Kühl- und Kondensatorbedingungen gelten konstant; weitere relevante physikalische Einflussgrößen sind für den Testfall nicht definiert.",
+      "observed_rationale": "Ausgehende thermische Energieströme (wie Wärmeabflüsse oder Kühlwasser), die die Energieumwandlung beeinflussen, werden nicht erfasst."
+    },
+    {
+      "requirement_id": "simulation.development_testing",
+      "stage_id": "simulation",
+      "expected_status": "not_fulfilled",
+      "observed_status": "not_applicable",
+      "expected_rationale": "Es existiert kein Simulationsmodell, das für Entwicklung oder Test genutzt werden könnte.",
+      "observed_rationale": "Der Einsatz von Simulationsmodellen zur Erprobung von Planungs- und Ausführungskomponenten während der Entwicklung flexibler Betriebsstrategien ist für den Anwendungsfall nicht vorgesehen; die Validierung findet direkt an der physischen Anlage statt."
+    },
+    {
+      "requirement_id": "simulation.predeployment_feasibility",
+      "stage_id": "simulation",
+      "expected_status": "not_fulfilled",
+      "observed_status": "not_applicable",
+      "expected_rationale": "Das Anlagenverhalten ist nur über streuende Erfahrungswerte bekannt und wird von keinem Planungsmodell exakt abgebildet; eine simulative Machbarkeitsprüfung von Fahrplänen vor der Ausführung existiert nicht.",
+      "observed_rationale": "Die Vorabeinsatz-Evaluierung der Machbarkeit von Betriebsplänen über Simulationen ist für den zeitlich begrenzten Demo-Fall ausdrücklich nicht gefordert oder vorgesehen."
+    },
+    {
+      "requirement_id": "simulation.process_understanding",
+      "stage_id": "simulation",
+      "expected_status": "not_fulfilled",
+      "observed_status": "not_applicable",
+      "expected_rationale": "Die genannten Zahlenwerte sind Erfahrungswerte mit unverstandener Streuung; Simulationen werden zum Prozessverständnis nicht eingesetzt.",
+      "observed_rationale": "Auf eine simulatorische Aufarbeitung zur Vertiefung des Prozessverständnisses oder zur Identifikation von Verlustursachen wird im Rahmen des definierten Demo-Zeithorizonts bewusst verzichtet."
+    }
+  ],
+  "strategy_mismatches": [],
+  "artifact_consistency_errors": [],
+  "stage_results": {
+    "sensors": {
+      "expected": 16,
+      "observed": 16,
+      "matched": 13,
+      "status_mismatched": 3,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "operational_planning": {
+      "expected": 10,
+      "observed": 10,
+      "matched": 7,
+      "status_mismatched": 3,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "planning_model": {
+      "expected": 25,
+      "observed": 25,
+      "matched": 23,
+      "status_mismatched": 2,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "execution": {
+      "expected": 6,
+      "observed": 6,
+      "matched": 5,
+      "status_mismatched": 1,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "forecast": {
+      "expected": 10,
+      "observed": 10,
+      "matched": 9,
+      "status_mismatched": 1,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "simulation": {
+      "expected": 3,
+      "observed": 3,
+      "matched": 0,
+      "status_mismatched": 3,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "data_and_information_management": {
+      "expected": 4,
+      "observed": 4,
+      "matched": 4,
+      "status_mismatched": 0,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "analytics": {
+      "expected": 15,
+      "observed": 15,
+      "matched": 14,
+      "status_mismatched": 1,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "human_machine_interface": {
+      "expected": 14,
+      "observed": 14,
+      "matched": 13,
+      "status_mismatched": 1,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "communication": {
+      "expected": 6,
+      "observed": 6,
+      "matched": 5,
+      "status_mismatched": 1,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "data_storage": {
+      "expected": 5,
+      "observed": 5,
+      "matched": 5,
+      "status_mismatched": 0,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "control": {
+      "expected": 4,
+      "observed": 4,
+      "matched": 2,
+      "status_mismatched": 2,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "actuators": {
+      "expected": 2,
+      "observed": 2,
+      "matched": 1,
+      "status_mismatched": 1,
+      "missing": 0,
+      "unexpected": 0
+    }
+  }
+}

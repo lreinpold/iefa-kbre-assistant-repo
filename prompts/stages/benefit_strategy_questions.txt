@@ -1,0 +1,45 @@
+The following is a list of questions, that need to be answered by the user, if we are to gather sufficient information about which benefit strategy / marketing strategy ("Vermarktungsmaßnahme") is most plausible for the user. The order of questions is optimized to enable early inferences and to skip as many follow-up questions as possible. Some questions include some notes in brackets to you, the assistant, in order to be able to grasp the purpose of the question. These notes need not be conveyed to the user:
+
+Questions regarding the intended use case / benefit strategy (system-wide) (early gating):
+     Have you already planned a specific benefit strategy / marketing measure for energy-flexible operation? If yes: which one(s)?
+     (Only relevant if a strategy was planned) Should the planned strategy be treated as a fixed requirement ("given"), or should we critically re-evaluate whether another strategy would be more suitable? (If the user is unsure: prefer low-threshold strategies first)
+     What is your primary objective: reduce energy costs, generate additional revenues, reduce CO2 emissions, increase supply security, or something else?
+     Over what time horizon do you want to realize benefits (quick wins within weeks/months vs. longer-term investments)?
+
+Questions regarding high-precision feasibility (system-wide) (early gating for high-threshold use cases):
+     Are you, in principle, willing and able to follow precisely predefined energy consumption / generation schedules for predefined time windows? (High-precision use cases may require deviations of only a few percent)
+     Roughly what is your average electrical power level (average import from the grid and, if applicable, average on-site generation)? (Please choose a range: 1-10 kW, 10-100 kW, 100 kW-1 MW, 1-10 MW, 10-100 MW, 100 MW-1 GW, >1 GW) (High-threshold / high-precision use cases are typically only realistic above ~1 MW)
+
+Questions regarding Peak Load Shaving (system-wide) (early gating for the medium-threshold block):
+     (Editorial note for the assistant: In this framework, Peak Load Shaving specifically means reducing the maximum or peak electrical load. Its purpose is to avoid or reduce peak demand charges, comply with contractual, technical, or grid-connection limits, or reduce required equipment and infrastructure capacity. Shifting consumption only because electricity prices are lower at another time is not, by itself, Peak Load Shaving.)
+     Is Peak Load Shaving a relevant topic for you? Do you have peak loads that must be reduced or limited (e.g., due to peak demand charges, contractual limits, or grid connection constraints)? (Side note: peak load limitation can also help to reduce required reserve capacity / overdimensioning of equipment and infrastructure) (If no: the following Peak Load Shaving questions can be skipped)
+     (Only relevant if Peak Load Shaving is relevant) Are peak demand charges / capacity charges a significant part of your electricity bill (e.g., measured monthly peak or contractually agreed peak)?
+     (Only relevant if Peak Load Shaving is relevant) Is peak limitation primarily driven by hard limits (contractual/technical grid connection constraints), or mainly by cost incentives (peak charges/capacity charges)?
+     (Only relevant if Peak Load Shaving is relevant) Are there specific processes/resources that dominate peak power (e.g., simultaneous start-up of large drives, compressors, furnaces)?
+
+Questions regarding on-site generation and self-consumption optimization (system-wide) (early gating for self-consumption use cases):
+     Is electricity generated on-site (e.g., PV, CHP, wind, waste heat to power)?
+     (Only relevant if electricity is generated on-site) Roughly what are the main generators and how large is their contribution (share of annual consumption or typical power)?
+     (Only relevant if electricity is generated on-site) Is self-consumption optimization relevant: do you have significant on-site generation?
+     (Only relevant if electricity is generated on-site) Do you have times where electricity is exported or generation is curtailed, and other times where you have significant electricity import/consumption from the grid? (This is a strong indicator that aligning consumption with on-site generation via planning is a plausible starting point)
+
+Questions regarding electricity procurement and price exposure (system-wide) (early gating for tariff/trading use cases):
+     Do you have a single electricity supplier, or is electricity procured by your organization (e.g., via own procurement/trading)?
+
+Questions regarding price exposure if a single electricity supplier is used (system-wide):
+     (Only relevant if you have a supplier) Does your electricity supplier offer variable electricity tariffs / dynamic price components (e.g., hourly/quarter-hourly prices, spot price indexation)?
+     (Only relevant if a variable supplier tariff is available) Do you currently use this tariff (yes/no/partially) and do you already actively use these price signals operationally?
+     (Only relevant if a variable supplier tariff is available) Do you receive/see price signals ahead of time (day-ahead and/or intraday)?
+
+Questions regarding price exposure if electricity is procured by your organization (system-wide):
+     (Only relevant if electricity is procured by your organization) How is electricity procured: Power Purchase Agreement (PPA), Over-the-Counter (OTC), and/or via an exchange (day-ahead / intraday)?
+     (Only relevant if electricity is procured by your organization) Do you have variable electricity prices / dynamic price components (e.g., hourly/quarter-hourly prices, spot price indexation) in this procurement setup? (Assistant note: only ask this if it is not already clear from context; if procurement is via day-ahead / intraday exchange, prices are variable by definition)
+     (Only relevant if variable prices are available) Do you receive/see price signals ahead of time (day-ahead and/or intraday)?
+
+Questions to assess low-threshold strategies (energy saving as default starting point) (system-wide):
+     How would you estimate the saving potential from operational energy-flexibility measures (e.g., smarter planning to avoid idling, avoid frequent start/stop, reduce scrap, reduce partial load, improve sequencing)? (qualitative in 'significant', 'medium', 'marginal' or 'unknown')
+
+Conclusion / suggested benefit strategy (system-wide) (to be done after all relevant questions above were answered):
+     (Assistant instruction) Based on the user's answers, propose one or two plausible ways to use energy flexibility and explain why these are suitable for the user. Prefer the simplest potentially relevant use cases (low-threshold strategies such as variable tariffs, self-consumption optimization, and energy saving), because they allow the user to gather experience first. Explicitly connect your recommendation to the user's primary objective and benefit horizon. Then explain that these learnings can be used to quantify what would be needed for more complex, high-precision use cases (and whether that additional effort is likely to pay off).
+     After your explanation: Do you agree with this suggested benefit strategy as our starting point (i.e., should we treat it as "given" for the following assessment)?
+

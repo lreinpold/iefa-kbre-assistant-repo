@@ -1,0 +1,7 @@
+Control
+The control program must facilitate access to sensor readings by higher level IT components such as operational planning or forecast.
+The control program must facilitate the sending of control signals to actuators.
+If operating plans are to be executed automatically rather than manually by resource operators, the control program must facilitate the reception of these set points/commands.
+It must be possible to reliably predict the energy consumption of machines based on the operational state and the set points of the control program, in order to regulate the energy consumption according to an operational plan. In cases where conventional feed forward or feedback control is not sufficient to regulate resources according to the operating plan, advanced process control approaches may need to be pursued. 
+Control program requirements apply to production resources, energy generation resources, energy storage resources and infrastructural resources.
+

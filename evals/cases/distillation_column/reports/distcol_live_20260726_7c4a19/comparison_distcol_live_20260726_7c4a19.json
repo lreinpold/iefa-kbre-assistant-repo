@@ -1,0 +1,181 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "assessment_comparison",
+  "case_id": "distillation_column",
+  "session_id": "distcol_live_20260726_7c4a19",
+  "catalog_id": "energy-flexibility-requirements",
+  "summary": {
+    "exact_match": true,
+    "expected_requirement_count": 120,
+    "observed_requirement_count": 120,
+    "matched_status_count": 120,
+    "status_accuracy": 1.0,
+    "missing_requirement_count": 0,
+    "unexpected_requirement_count": 0,
+    "status_mismatch_count": 0,
+    "strategy_mismatch_count": 0,
+    "artifact_consistency_error_count": 0
+  },
+  "expected_status_distribution": {
+    "fulfilled": 35,
+    "partially_fulfilled": 19,
+    "not_fulfilled": 21,
+    "not_applicable": 45,
+    "unclear": 0
+  },
+  "observed_status_distribution": {
+    "fulfilled": 35,
+    "partially_fulfilled": 19,
+    "not_fulfilled": 21,
+    "not_applicable": 45,
+    "unclear": 0
+  },
+  "confusion_matrix": {
+    "fulfilled": {
+      "fulfilled": 35,
+      "partially_fulfilled": 0,
+      "not_fulfilled": 0,
+      "not_applicable": 0,
+      "unclear": 0
+    },
+    "partially_fulfilled": {
+      "fulfilled": 0,
+      "partially_fulfilled": 19,
+      "not_fulfilled": 0,
+      "not_applicable": 0,
+      "unclear": 0
+    },
+    "not_fulfilled": {
+      "fulfilled": 0,
+      "partially_fulfilled": 0,
+      "not_fulfilled": 21,
+      "not_applicable": 0,
+      "unclear": 0
+    },
+    "not_applicable": {
+      "fulfilled": 0,
+      "partially_fulfilled": 0,
+      "not_fulfilled": 0,
+      "not_applicable": 45,
+      "unclear": 0
+    },
+    "unclear": {
+      "fulfilled": 0,
+      "partially_fulfilled": 0,
+      "not_fulfilled": 0,
+      "not_applicable": 0,
+      "unclear": 0
+    }
+  },
+  "missing_requirement_ids": [],
+  "unexpected_requirement_ids": [],
+  "status_mismatches": [],
+  "strategy_mismatches": [],
+  "artifact_consistency_errors": [],
+  "stage_results": {
+    "sensors": {
+      "expected": 16,
+      "observed": 16,
+      "matched": 16,
+      "status_mismatched": 0,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "operational_planning": {
+      "expected": 10,
+      "observed": 10,
+      "matched": 10,
+      "status_mismatched": 0,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "planning_model": {
+      "expected": 25,
+      "observed": 25,
+      "matched": 25,
+      "status_mismatched": 0,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "execution": {
+      "expected": 6,
+      "observed": 6,
+      "matched": 6,
+      "status_mismatched": 0,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "forecast": {
+      "expected": 10,
+      "observed": 10,
+      "matched": 10,
+      "status_mismatched": 0,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "simulation": {
+      "expected": 3,
+      "observed": 3,
+      "matched": 3,
+      "status_mismatched": 0,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "data_and_information_management": {
+      "expected": 4,
+      "observed": 4,
+      "matched": 4,
+      "status_mismatched": 0,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "analytics": {
+      "expected": 15,
+      "observed": 15,
+      "matched": 15,
+      "status_mismatched": 0,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "human_machine_interface": {
+      "expected": 14,
+      "observed": 14,
+      "matched": 14,
+      "status_mismatched": 0,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "communication": {
+      "expected": 6,
+      "observed": 6,
+      "matched": 6,
+      "status_mismatched": 0,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "data_storage": {
+      "expected": 5,
+      "observed": 5,
+      "matched": 5,
+      "status_mismatched": 0,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "control": {
+      "expected": 4,
+      "observed": 4,
+      "matched": 4,
+      "status_mismatched": 0,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "actuators": {
+      "expected": 2,
+      "observed": 2,
+      "matched": 2,
+      "status_mismatched": 0,
+      "missing": 0,
+      "unexpected": 0
+    }
+  }
+}

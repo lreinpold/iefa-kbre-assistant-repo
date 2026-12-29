@@ -1,0 +1,13 @@
+# Environment variables (never commit)
+.env
+.env.*
+.codex_tmp/
+# Allow committed examples
+!.env.example
+
+# Provider-specific runtime knowledge-store caches
+logs_v2/knowledge_store_*.json
+
+# Python bytecode/cache files
+__pycache__/
+*.py[cod]

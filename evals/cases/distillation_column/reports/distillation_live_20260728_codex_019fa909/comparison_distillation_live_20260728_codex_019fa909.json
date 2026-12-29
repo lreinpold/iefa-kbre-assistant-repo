@@ -1,0 +1,262 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "assessment_comparison",
+  "case_id": "distillation_column",
+  "session_id": "distillation_live_20260728_codex_019fa909",
+  "catalog_id": "energy-flexibility-requirements",
+  "summary": {
+    "exact_match": false,
+    "expected_requirement_count": 120,
+    "observed_requirement_count": 120,
+    "matched_status_count": 110,
+    "status_accuracy": 0.9166666666666666,
+    "missing_requirement_count": 0,
+    "unexpected_requirement_count": 0,
+    "status_mismatch_count": 10,
+    "strategy_mismatch_count": 0,
+    "artifact_consistency_error_count": 0
+  },
+  "expected_status_distribution": {
+    "fulfilled": 35,
+    "partially_fulfilled": 19,
+    "not_fulfilled": 21,
+    "not_applicable": 45,
+    "unclear": 0
+  },
+  "observed_status_distribution": {
+    "fulfilled": 32,
+    "partially_fulfilled": 20,
+    "not_fulfilled": 21,
+    "not_applicable": 46,
+    "unclear": 1
+  },
+  "confusion_matrix": {
+    "fulfilled": {
+      "fulfilled": 32,
+      "partially_fulfilled": 1,
+      "not_fulfilled": 0,
+      "not_applicable": 2,
+      "unclear": 0
+    },
+    "partially_fulfilled": {
+      "fulfilled": 0,
+      "partially_fulfilled": 16,
+      "not_fulfilled": 2,
+      "not_applicable": 0,
+      "unclear": 1
+    },
+    "not_fulfilled": {
+      "fulfilled": 0,
+      "partially_fulfilled": 3,
+      "not_fulfilled": 18,
+      "not_applicable": 0,
+      "unclear": 0
+    },
+    "not_applicable": {
+      "fulfilled": 0,
+      "partially_fulfilled": 0,
+      "not_fulfilled": 1,
+      "not_applicable": 44,
+      "unclear": 0
+    },
+    "unclear": {
+      "fulfilled": 0,
+      "partially_fulfilled": 0,
+      "not_fulfilled": 0,
+      "not_applicable": 0,
+      "unclear": 0
+    }
+  },
+  "missing_requirement_ids": [],
+  "unexpected_requirement_ids": [],
+  "status_mismatches": [
+    {
+      "requirement_id": "analytics.deviation_detection",
+      "stage_id": "analytics",
+      "expected_status": "not_fulfilled",
+      "observed_status": "partially_fulfilled",
+      "expected_rationale": "Es gibt keine automatische Abweichungserkennung.",
+      "observed_rationale": "Abweichungen können im Rahmen der manuellen Nachbereitung identifiziert werden, jedoch nicht automatisiert während des Betriebs."
+    },
+    {
+      "requirement_id": "communication.internal_component_exchange",
+      "stage_id": "communication",
+      "expected_status": "not_fulfilled",
+      "observed_status": "partially_fulfilled",
+      "expected_rationale": "Interner Austausch funktioniert nur Best Effort; eine jederzeitige Verfügbarkeit ist nicht abgesichert.",
+      "observed_rationale": "Die Kernübertragung von Messwerten und Sollwerten zwischen SPS und PC läuft automatisiert über OPC UA. Für ein vollautomatisiertes Gesamtsystem fehlen jedoch die durchgängige Integration weiterer Datenflüsse (wie Analytics und Temperaturerfassung) sowie eine Absicherung der Übertragungswege (Best-Effort-Betrieb)."
+    },
+    {
+      "requirement_id": "data_and_information_management.correct_distribution",
+      "stage_id": "data_and_information_management",
+      "expected_status": "partially_fulfilled",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Zeit- und zielgerichtete Übertragung ist implementiert, jedoch nicht gegen Verspätung, Duplikate oder Fehlzuordnung abgesichert.",
+      "observed_rationale": "Es gibt keine Mechanismen oder Garantien, die eine zeitlich und logisch korrekte Verteilung der Daten absichern, wodurch der Datenfluss fehleranfällig ist."
+    },
+    {
+      "requirement_id": "data_storage.operational_planning_data",
+      "stage_id": "data_storage",
+      "expected_status": "partially_fulfilled",
+      "observed_status": "unclear",
+      "expected_rationale": "Mehrstündige Kampagnendatensätze sind vorhanden, aber es gibt weder kontinuierliches Logging noch Historian oder Datenbank für eine fortlaufende, wiederholbare Nutzung.",
+      "observed_rationale": "Die für die proaktive Planung entscheidenden zeitvarianten externen Daten (Zukunfts-Intraday-Preise, Raumtemperaturverläufe) fehlen in den Betriebsdatensätzen. Zudem ist nicht bekannt, ob Planungsmodell und Parameter anderweitig archiviert werden."
+    },
+    {
+      "requirement_id": "execution.replan_or_internal_flex_call",
+      "stage_id": "execution",
+      "expected_status": "not_fulfilled",
+      "observed_status": "partially_fulfilled",
+      "expected_rationale": "Es gibt weder automatische Abweichungserkennung mit ausgelöstem Replanning noch interne Flexibilitätsaufrufe.",
+      "observed_rationale": "Ein Re-Planning ist im aktuellen System prinzipiell möglich, jedoch ist dies mit hohem manuellem Aufwand verbunden und Abweichungen werden nicht automatisch erkannt. Im gewünschten Zielbetriebsmodell soll der Operator die Re-Optimierung bei Bedarf triggern, woraufhin die Berechnung und Ausführung automatisch ablaufen. Interne Flexibilitätsaufrufe werden nicht genutzt."
+    },
+    {
+      "requirement_id": "forecast.market_participation_load",
+      "stage_id": "forecast",
+      "expected_status": "not_applicable",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Der Demo umfasst weder Markt-/Netzdienstleistungsteilnahme, Peak Load Shaving, Eigenerzeugung noch externe Akteure mit Lastprognosebedarf.",
+      "observed_rationale": "Es wird keine eigenständige, statistische Lastprognose erstellt. Der Energiebedarf wird stattdessen deterministisch aus dem berechneten Fahrplan abgeleitet."
+    },
+    {
+      "requirement_id": "planning_model.state_durations",
+      "stage_id": "planning_model",
+      "expected_status": "fulfilled",
+      "observed_status": "not_applicable",
+      "expected_rationale": "Die relevante Aufheizdauer von 30 Minuten ist berücksichtigt; weitere Min-/Max-Dauern bestehen nicht.",
+      "observed_rationale": "Abgesehen von der fixen Aufheizdauer von 30 Minuten gibt es keine verfahrenstechnischen Mindest- oder Maximallaufzeiten."
+    },
+    {
+      "requirement_id": "planning_model.transition_conditions",
+      "stage_id": "planning_model",
+      "expected_status": "fulfilled",
+      "observed_status": "not_applicable",
+      "expected_rationale": "Die feste Sequenz ist abgebildet; weitere Übergangsbedingungen existieren im abgegrenzten Testfall nicht.",
+      "observed_rationale": "Außer der zeitbasierten Aufheizphase und der festen Folge existieren keine weiteren prozessbedingten Übergangsbedingungen im Modell."
+    },
+    {
+      "requirement_id": "sensors.energy_consumption_measurement",
+      "stage_id": "sensors",
+      "expected_status": "fulfilled",
+      "observed_status": "partially_fulfilled",
+      "expected_rationale": "Die elektrische Leistung wird für Heizung und Hilfsaggregate getrennt gemessen. Fehlende kontinuierliche Speicherung ist eine Data-Storage-Lücke und keine Sensorlücke.",
+      "observed_rationale": "Die elektrische Leistung von Heizung und Hilfsaggregaten wird zwar getrennt gemessen, es erfolgt jedoch keine kontinuierliche, automatisierte Protokollierung und Speicherung für den angestrebten vollautomatisierten Betrieb."
+    },
+    {
+      "requirement_id": "simulation.development_testing",
+      "stage_id": "simulation",
+      "expected_status": "partially_fulfilled",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Die Simulation diente der Entwicklung des Planungsmodells, testet aber keine Execution-Komponenten, Kommunikation, Replanung oder Fehlerfälle.",
+      "observed_rationale": "Das physikalische Simulationsmodell wurde während der Entwicklung nicht zur Absicherung der SPS-Ausführungskomponenten oder zur Simulation von Schnittstellen und Fehlerfällen im Sinne einer Software-in-the-Loop-Umgebung genutzt."
+    }
+  ],
+  "strategy_mismatches": [],
+  "artifact_consistency_errors": [],
+  "stage_results": {
+    "sensors": {
+      "expected": 16,
+      "observed": 16,
+      "matched": 15,
+      "status_mismatched": 1,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "operational_planning": {
+      "expected": 10,
+      "observed": 10,
+      "matched": 10,
+      "status_mismatched": 0,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "planning_model": {
+      "expected": 25,
+      "observed": 25,
+      "matched": 23,
+      "status_mismatched": 2,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "execution": {
+      "expected": 6,
+      "observed": 6,
+      "matched": 5,
+      "status_mismatched": 1,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "forecast": {
+      "expected": 10,
+      "observed": 10,
+      "matched": 9,
+      "status_mismatched": 1,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "simulation": {
+      "expected": 3,
+      "observed": 3,
+      "matched": 2,
+      "status_mismatched": 1,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "data_and_information_management": {
+      "expected": 4,
+      "observed": 4,
+      "matched": 3,
+      "status_mismatched": 1,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "analytics": {
+      "expected": 15,
+      "observed": 15,
+      "matched": 14,
+      "status_mismatched": 1,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "human_machine_interface": {
+      "expected": 14,
+      "observed": 14,
+      "matched": 14,
+      "status_mismatched": 0,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "communication": {
+      "expected": 6,
+      "observed": 6,
+      "matched": 5,
+      "status_mismatched": 1,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "data_storage": {
+      "expected": 5,
+      "observed": 5,
+      "matched": 4,
+      "status_mismatched": 1,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "control": {
+      "expected": 4,
+      "observed": 4,
+      "matched": 4,
+      "status_mismatched": 0,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "actuators": {
+      "expected": 2,
+      "observed": 2,
+      "matched": 2,
+      "status_mismatched": 0,
+      "missing": 0,
+      "unexpected": 0
+    }
+  }
+}

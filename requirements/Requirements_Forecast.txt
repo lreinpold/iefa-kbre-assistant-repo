@@ -1,0 +1,18 @@
+Forecast
+Forecasts are only required or beneficial in proactive approaches.
+The required precision of forecasts depends on the use case.
+In some use cases, very simple forecasts can be utilized.
+High precision use cases might require precise forecasts.
+The need for forecasts can be partly alleviated by integrating reactive elements into the operational strategy.
+
+The energy load (electrical, heating, cooling, etc.) should be forecast in use cases actively participating in energy or balancing markets.
+The energy load (electrical, heating, cooling, etc.) should be forecast in use cases maximizing the self-generated energy.
+The energy load (electrical, heating, cooling, etc.) should be forecast in Peak Load Shaving use cases where reducing or limiting the maximum or peak load is an explicit objective.
+The energy load (electrical, heating, cooling, etc.) should be forecast in use cases including the cooperation with external actors who request load forecasts.
+
+In self-generating use cases, the energy generation from variable renewable energy resources (electrical, heating, cooling, etc.) should be forecast.
+In use cases actively participating in energy markets, balancing markets, or leveraging variable energy rates from energy suppliers, energy prices (electricity, heat) and other market prices (grid services, materials) should be forecast.
+In use cases with logistic dependencies to downstream resources, the required production volume of final and/or intermediate products should be forecast.
+In use cases with logistic dependencies to upstream resources, the incoming flow of materials should be forecast (e.g. raw materials, intermediate products, waste materials).
+In temperature dependent use cases, ambient and weather conditions impacting the operation of resources should be forecast.
+In use cases impacted by variable qualities of incoming material flows, physical qualities of incoming materials impacting the operation of resources should be estimated.

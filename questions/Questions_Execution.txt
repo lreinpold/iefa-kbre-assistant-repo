@@ -1,0 +1,9 @@
+The following is a list of questions, that need to be answered by the user, if we are to gather sufficient information to assess the status quo of execution components in the investigated system. The execution component is responsible for distributing flexibility calls, triggering replanning, and generating/sending control commands to real resources. Some questions include some notes in brackets to you, the assistant, in order to be able to grasp the purpose of the question. These notes need not be conveyed to the user:
+
+Questions regarding the status quo of execution in the investigated system:
+     (Only relevant for proactive approaches) If relevant deviations between the operating plan and measured values are detected, is replanning triggered (automatically or manually)?
+     (Only relevant for proactive approaches) Alternatively, do you create internal flexibility calls based on deviations and distribute them (i.e., decide how the investigated system and associated storage/generation adjust their energy consumption by how much and for how long)?
+     (Only relevant for reactive approaches) If flexibility calls are received (internal or from external actors such as grid operators/aggregators), do you distribute them across the system components (i.e., decide which part changes its consumption by how much and for how long)?
+     Do you generate and send control commands to the control systems of the relevant resources (e.g., PLC/SCADA) to execute operating plans and/or flexibility calls in the real system (i.e., take the correct action at the correct time)?
+     If operating plans and flexibility calls are executed automatically, is the generation of control commands automated (instead of being triggered manually by operators)?
+     (Assistant note: Whether control commands are generated centrally or distributed across components is a design decision. The key requirement is that commands are generated for every relevant resource.)

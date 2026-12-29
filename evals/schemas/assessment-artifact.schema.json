@@ -1,0 +1,244 @@
+{
+  "$defs": {
+    "EvaluationInput": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "session_log",
+            "state",
+            "markdown_log",
+            "system_description",
+            "requirement_catalog",
+            "reviewed_findings"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "path": {
+          "minLength": 1,
+          "title": "Path",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "path",
+        "sha256"
+      ],
+      "title": "EvaluationInput",
+      "type": "object"
+    },
+    "GenerationInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "enum": [
+            "llm_post_hoc",
+            "reviewed_post_hoc"
+          ],
+          "title": "Method",
+          "type": "string"
+        },
+        "model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "required": [
+        "method"
+      ],
+      "title": "GenerationInfo",
+      "type": "object"
+    },
+    "RequirementAssessment": {
+      "additionalProperties": false,
+      "properties": {
+        "requirement_id": {
+          "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$",
+          "title": "Requirement Id",
+          "type": "string"
+        },
+        "stage_id": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Stage Id",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "fulfilled",
+            "partially_fulfilled",
+            "not_fulfilled",
+            "not_applicable",
+            "unclear"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "rationale": {
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Quotes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "requirement_id",
+        "stage_id",
+        "status",
+        "rationale"
+      ],
+      "title": "RequirementAssessment",
+      "type": "object"
+    },
+    "StrategyAssessment": {
+      "additionalProperties": false,
+      "properties": {
+        "selected_strategy_id": {
+          "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$",
+          "title": "Selected Strategy Id",
+          "type": "string"
+        },
+        "case_mode": {
+          "enum": [
+            "demo",
+            "productive"
+          ],
+          "title": "Case Mode",
+          "type": "string"
+        },
+        "viability": {
+          "enum": [
+            "viable",
+            "not_viable",
+            "unclear"
+          ],
+          "title": "Viability",
+          "type": "string"
+        },
+        "focus_only_on_selected_strategy": {
+          "title": "Focus Only On Selected Strategy",
+          "type": "boolean"
+        },
+        "productive_hard_requirements_apply": {
+          "title": "Productive Hard Requirements Apply",
+          "type": "boolean"
+        },
+        "rationale": {
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Quotes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "selected_strategy_id",
+        "case_mode",
+        "viability",
+        "focus_only_on_selected_strategy",
+        "productive_hard_requirements_apply",
+        "rationale"
+      ],
+      "title": "StrategyAssessment",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "artifact_type": {
+      "const": "assessment_artifact",
+      "title": "Artifact Type",
+      "type": "string"
+    },
+    "session_id": {
+      "minLength": 1,
+      "title": "Session Id",
+      "type": "string"
+    },
+    "case_id": {
+      "minLength": 1,
+      "title": "Case Id",
+      "type": "string"
+    },
+    "catalog_id": {
+      "minLength": 1,
+      "title": "Catalog Id",
+      "type": "string"
+    },
+    "generation": {
+      "$ref": "#/$defs/GenerationInfo"
+    },
+    "inputs": {
+      "items": {
+        "$ref": "#/$defs/EvaluationInput"
+      },
+      "title": "Inputs",
+      "type": "array"
+    },
+    "assessments": {
+      "items": {
+        "$ref": "#/$defs/RequirementAssessment"
+      },
+      "title": "Assessments",
+      "type": "array"
+    },
+    "strategy_result": {
+      "$ref": "#/$defs/StrategyAssessment"
+    }
+  },
+  "required": [
+    "schema_version",
+    "artifact_type",
+    "session_id",
+    "case_id",
+    "catalog_id",
+    "generation",
+    "inputs",
+    "assessments",
+    "strategy_result"
+  ],
+  "title": "AssessmentArtifact",
+  "type": "object"
+}

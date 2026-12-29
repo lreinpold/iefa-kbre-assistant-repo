@@ -1,0 +1,10 @@
+The following is a list of questions, that need to be answered by the user, if we are to gather sufficient information to assess the status quo of communication interfaces in the investigated system (internal IT/OT communication and external actors). Some questions include some notes in brackets to you, the assistant, in order to be able to grasp the purpose of the question. These notes need not be conveyed to the user:
+
+Questions regarding the status quo of communication interfaces in the investigated system:
+     (System-wide) Which external actors are involved or planned to be involved in your use case (e.g., grid operator, aggregator, energy market platforms, prediction services)? (NOTE: This should ideally be answered in a separate use-case file early in the interaction; if already answered, do not ask again.)
+     (System-wide; only relevant if an automated use case depends on external data) Can current data be retrieved automatically in machine-readable form at the update frequency and availability required by the use case? Manual downloads or static local files do not count as automated retrieval. (e.g., via REST APIs, MQTT, EDI)
+     (Only relevant for use cases actively participating in energy or balancing markets) Can you place bids and accept bids at the applicable market portals (e.g., Day Ahead, Intraday, Grid Services, Peer-to-peer)?
+     Do any external actors (e.g., grid operator, aggregator) require you to provide explicit load forecasts and/or flexibility potentials? If so, can you communicate load forecasts and flexibility potentials to the relevant external actors?
+     (Only relevant if grid services are provided) Can you receive flexibility calls from the grid operator?
+     (Only relevant if an aggregator or similar service provider is involved) Can you receive flexibility calls from the aggregator/service provider?
+     (System-wide; only relevant if the respective components exist) Is it ensured at all times that data can be exchanged between internal IT/OT components such as operational planning, execution, control programs, databases/data storage, analytics, and HMIs? (e.g., OPC UA, MQTT, REST)

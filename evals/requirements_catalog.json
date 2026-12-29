@@ -1,0 +1,1860 @@
+{
+  "schema_version": "1.0",
+  "catalog_id": "energy-flexibility-requirements",
+  "title": "Energy Flexibility Assessment Requirements Catalog",
+  "description": "Parallel formal catalog derived from the existing requirement text files. It preserves requirements, contextual guidance, editorial workflow instructions, strategy definitions, and their source locations without replacing or rewriting the source files.",
+  "stages": [
+    {
+      "stage_id": "subsystems",
+      "title": "Systemidentifikation",
+      "assessment_mode": "information_only",
+      "source_file": null,
+      "source_sha256": null,
+      "entries": []
+    },
+    {
+      "stage_id": "benefit_strategy",
+      "title": "Benefit Strategy",
+      "assessment_mode": "strategy_recommendation",
+      "source_file": "requirements/Requirements_Benefit_Strategy.txt",
+      "source_sha256": "413d5bcc56935d12457fcf5e098341c1181def3ad33cdde739296714ddee406a",
+      "entries": [
+        {
+          "id": "benefit_strategy.section_heading",
+          "kind": "heading",
+          "text": "Benefit Strategy — Special Case: Strategy Recommendation instead of Individual Requirement Assessment",
+          "source": {
+            "file": "requirements/Requirements_Benefit_Strategy.txt",
+            "start_line": 1,
+            "end_line": 1
+          }
+        },
+        {
+          "id": "benefit_strategy.workflow_deviation",
+          "kind": "editorial_instruction",
+          "text": "IMPORTANT: This stage deviates from the standard requirements process.\nThe goal is NOT to assess individual requirements as \"Fulfilled / Not fulfilled\".\nInstead, the goal is to propose a suitable benefit strategy for the user based on the conversation, while respecting the hard requirements listed below.",
+          "source": {
+            "file": "requirements/Requirements_Benefit_Strategy.txt",
+            "start_line": 3,
+            "end_line": 5
+          }
+        },
+        {
+          "id": "benefit_strategy.available_strategies_intro",
+          "kind": "guidance",
+          "text": "=== AVAILABLE BENEFIT STRATEGIES AND THEIR HARD REQUIREMENTS ===\n\nMost benefit strategies have hard requirements that must be met for the strategy to be viable for the user. If a hard requirement is not met, the strategy is excluded.\n\nList of benefit strategies and their hard requirements:",
+          "source": {
+            "file": "requirements/Requirements_Benefit_Strategy.txt",
+            "start_line": 8,
+            "end_line": 12
+          }
+        },
+        {
+          "id": "benefit_strategy.variable_tariffs",
+          "kind": "strategy_definition",
+          "text": "1. Variable Tariffs\n   Hard Requirements:\n   - The user must have a variable tariff contract with a variable price component (or be willing to enter into one).",
+          "source": {
+            "file": "requirements/Requirements_Benefit_Strategy.txt",
+            "start_line": 13,
+            "end_line": 15
+          }
+        },
+        {
+          "id": "benefit_strategy.peak_load_shaving",
+          "kind": "strategy_definition",
+          "text": "2. Peak Load Shaving\n   Hard Requirements:\n   - Reducing maximum or peak electrical load must be a relevant objective for the user, e.g., to avoid peak demand charges, comply with contractual or grid-connection limits, or reduce required equipment and infrastructure capacity.",
+          "source": {
+            "file": "requirements/Requirements_Benefit_Strategy.txt",
+            "start_line": 17,
+            "end_line": 19
+          }
+        },
+        {
+          "id": "benefit_strategy.voltage_management",
+          "kind": "strategy_definition",
+          "text": "3. Grid Services — Voltage Management\n   Hard Requirements:\n   - Precise execution of energy generation / consumption schedules must be possible.\n   - Average electrical power must be above 1 MW.",
+          "source": {
+            "file": "requirements/Requirements_Benefit_Strategy.txt",
+            "start_line": 21,
+            "end_line": 24
+          }
+        },
+        {
+          "id": "benefit_strategy.balancing_services",
+          "kind": "strategy_definition",
+          "text": "4. Grid Services — Balancing Services\n   Hard Requirements:\n   - Precise execution of energy generation / consumption schedules must be possible.\n   - Average electrical power must be above 1 MW.",
+          "source": {
+            "file": "requirements/Requirements_Benefit_Strategy.txt",
+            "start_line": 26,
+            "end_line": 29
+          }
+        },
+        {
+          "id": "benefit_strategy.redispatch",
+          "kind": "strategy_definition",
+          "text": "5. Grid Services — Redispatch\n   Hard Requirements:\n   - Precise execution of energy generation / consumption schedules must be possible.\n   - Average electrical power must be above 1 MW.",
+          "source": {
+            "file": "requirements/Requirements_Benefit_Strategy.txt",
+            "start_line": 31,
+            "end_line": 34
+          }
+        },
+        {
+          "id": "benefit_strategy.energy_savings",
+          "kind": "strategy_definition",
+          "text": "6. Energy Savings (through smart planning and operation)\n   Hard Requirements:\n   - Energy saving potential should be considered significant.",
+          "source": {
+            "file": "requirements/Requirements_Benefit_Strategy.txt",
+            "start_line": 36,
+            "end_line": 38
+          }
+        },
+        {
+          "id": "benefit_strategy.self_consumption",
+          "kind": "strategy_definition",
+          "text": "7. Self-Consumption Maximization\n   Hard Requirements:\n   - There must be on-site energy generation at the user's facility\n     (e.g., PV, CHP, wind).",
+          "source": {
+            "file": "requirements/Requirements_Benefit_Strategy.txt",
+            "start_line": 40,
+            "end_line": 43
+          }
+        },
+        {
+          "id": "benefit_strategy.ppa_utilization",
+          "kind": "strategy_definition",
+          "text": "8. PPA Utilization Maximization\n   Hard Requirements:\n   - There must be a PPA (Power Purchase Agreement) contract in place.",
+          "source": {
+            "file": "requirements/Requirements_Benefit_Strategy.txt",
+            "start_line": 45,
+            "end_line": 47
+          }
+        },
+        {
+          "id": "benefit_strategy.day_ahead_trading",
+          "kind": "strategy_definition",
+          "text": "9. Trading — Day Ahead\n   Hard Requirements:\n   - The user must purchase their own energy / electricity on the day-ahead market (or must be willing or planning to do so in the future).\n   - Precise execution of energy generation / consumption schedules must be possible.",
+          "source": {
+            "file": "requirements/Requirements_Benefit_Strategy.txt",
+            "start_line": 49,
+            "end_line": 52
+          }
+        },
+        {
+          "id": "benefit_strategy.intraday_trading",
+          "kind": "strategy_definition",
+          "text": "10. Trading — Intraday\n    Hard Requirements:\n    - The user must purchase their own energy / electricity on the intraday market (or must be willing or planning to do so in the future).\n    - Precise execution of energy generation / consumption schedules must be possible.",
+          "source": {
+            "file": "requirements/Requirements_Benefit_Strategy.txt",
+            "start_line": 54,
+            "end_line": 57
+          }
+        },
+        {
+          "id": "benefit_strategy.demo_case_guidance",
+          "kind": "guidance",
+          "text": "Notes regarding Demo Cases\n    Oftentimes the user is not yet willing to productively run any of the above benefit strategies, but is interested in developing a demo case. A demo case can be any of the above strategies, but always with a low entry threshold because no obligations are required -> no hard requirements for demo cases. If the user is interested in a demo case, you should always go with the user's preferred strategy.\n    If the user has chosen a specific demo case, assess only the viability and practical implementation of that demo case. Do not assess other strategies or request information that is relevant only to them. Productive market-entry requirements are not prerequisites for a demo case.",
+          "source": {
+            "file": "requirements/Requirements_Benefit_Strategy.txt",
+            "start_line": 59,
+            "end_line": 61
+          }
+        },
+        {
+          "id": "benefit_strategy.recommendation_logic_intro",
+          "kind": "editorial_instruction",
+          "text": "=== RECOMMENDATION LOGIC ===\n\nBased on the user's answers and the hard requirements listed above, follow the appropriate path.\nFirst, determine: Did the user express a specific preference for a benefit strategy during the conversation?\nIf the user expressed a specific preference and wants it treated as given, keep the assessment focused on that strategy. Do not compare it with alternatives or recommend an additional strategy unless the user explicitly asks for alternatives. Ask only for information that can materially affect the viability assessment of the preferred strategy.",
+          "source": {
+            "file": "requirements/Requirements_Benefit_Strategy.txt",
+            "start_line": 64,
+            "end_line": 68
+          }
+        },
+        {
+          "id": "benefit_strategy.path_a",
+          "kind": "editorial_instruction",
+          "text": "--- PATH A: User has NO specific strategy preference ---\n(The user did not express a preference or explicitly asked for a recommendation.)\n\n1. Determine which strategies are excluded based on their hard requirements.\n2. Among the remaining strategies, prefer the SIMPLEST, low-threshold options\n   (e.g., variable tariffs, self-consumption maximization, energy savings),\n   because they allow the user to gather initial experience with energy-flexible operation.\n3. Explicitly connect the recommendation to the user's primary objective and benefit horizon.\n4. Explain that the learnings gained from starting with a low-threshold strategy can be used to quantify what would be needed for more complex, high-precision use cases (e.g., grid services, trading) — and whether the additional effort is likely to pay off.\n5. Propose one or two concrete strategies and justify the recommendation.",
+          "source": {
+            "file": "requirements/Requirements_Benefit_Strategy.txt",
+            "start_line": 70,
+            "end_line": 79
+          }
+        },
+        {
+          "id": "benefit_strategy.path_b",
+          "kind": "editorial_instruction",
+          "text": "--- PATH B: User has a specific strategy preference AND it is feasible ---\n(The user expressed a clear preference, and the hard requirements for that strategy are met based on the conversation.)\n\n1. Confirm that the user's preferred strategy is viable: explicitly state which hard requirements were checked and that they are met.\n2. Affirm the user's choice and connect it to their stated objectives and benefit horizon.\n3. Do not introduce a simpler, complementary, or alternative strategy unless the user asked for alternatives or requested a critical comparison.\n4. Respect the user's informed choice.",
+          "source": {
+            "file": "requirements/Requirements_Benefit_Strategy.txt",
+            "start_line": 81,
+            "end_line": 87
+          }
+        },
+        {
+          "id": "benefit_strategy.path_c",
+          "kind": "editorial_instruction",
+          "text": "--- PATH C: User has a specific strategy preference BUT it is NOT feasible ---\n(The user expressed a clear preference, but one or more hard requirements for that strategy are not met.)\n\n1. Acknowledge the user's preference respectfully. Do not dismiss it.\n2. Clearly and transparently explain WHICH hard requirement(s) are not met and WHY this makes the preferred strategy currently not viable.\n3. If the gap is closable (e.g., \"you would need to increase your average power above 1 MW\" or \"you would need to enter into a variable tariff contract\"), describe concretely what would need to change for the strategy to become viable in the future.\n4. Do not automatically start assessing or recommending other strategies. If the user asked for alternatives or requested a critical re-evaluation, propose an alternative strategy that is feasible, following the same logic as Path A.\n5. If an alternative was requested, frame it positively: explain that starting with a feasible strategy allows the user to gain experience with energy-flexible operation and build toward their originally preferred strategy over time.",
+          "source": {
+            "file": "requirements/Requirements_Benefit_Strategy.txt",
+            "start_line": 89,
+            "end_line": 96
+          }
+        },
+        {
+          "id": "benefit_strategy.consensus_process",
+          "kind": "editorial_instruction",
+          "text": "=== CONSENSUS PROCESS ===\n\nAfter presenting the recommendation:\n- Ask the user: \"Do you agree with this suggested benefit strategy as our starting point\n  (i.e., should we treat it as 'given' for the following assessment)?\"\n- If the user agrees: persist the chosen benefit strategy.\n- If the user does not agree: ask for clarification, adjust the recommendation,\n  and repeat the process.",
+          "source": {
+            "file": "requirements/Requirements_Benefit_Strategy.txt",
+            "start_line": 99,
+            "end_line": 106
+          }
+        },
+        {
+          "id": "benefit_strategy.output_format",
+          "kind": "editorial_instruction",
+          "text": "=== OUTPUT FORMAT ===\n\nStructure your analysis as follows:\n\n## Recommended Strategy\n- [Strategy name] — Rationale: [Why this strategy fits the user, connection to objectives and benefit horizon]\n\n## Alternative Strategy (optional, only if the user requested alternatives or a critical comparison, at most one alternative)\n- [Strategy name] — Rationale: [Why this strategy is an alternative fit, connection to objectives and benefit horizon]",
+          "source": {
+            "file": "requirements/Requirements_Benefit_Strategy.txt",
+            "start_line": 109,
+            "end_line": 117
+          }
+        }
+      ]
+    },
+    {
+      "stage_id": "constraints",
+      "title": "Constraints",
+      "assessment_mode": "information_only",
+      "source_file": null,
+      "source_sha256": null,
+      "entries": []
+    },
+    {
+      "stage_id": "sensors",
+      "title": "Sensors",
+      "assessment_mode": "requirements",
+      "source_file": "requirements/Requirements_Sensors.txt",
+      "source_sha256": "f09faeefd720a1873c90692b1c4b939f169b4932a15405a39ed20e1795172250",
+      "entries": [
+        {
+          "id": "sensors.section_heading",
+          "kind": "heading",
+          "text": "Sensors",
+          "source": {
+            "file": "requirements/Requirements_Sensors.txt",
+            "start_line": 1,
+            "end_line": 1
+          }
+        },
+        {
+          "id": "sensors.material_storage_fill_level",
+          "kind": "requirement",
+          "text": "The filling level of material storage resources should be measured",
+          "source": {
+            "file": "requirements/Requirements_Sensors.txt",
+            "start_line": 2,
+            "end_line": 2
+          }
+        },
+        {
+          "id": "sensors.material_buffer_classification_note",
+          "kind": "guidance",
+          "text": "Material buffer capacities must be classified exactly once: dedicated storage units external to the investigated process or resource are material storage resources, while buffer capacities physically integrated into the investigated process or resource are process-inherent storage capacities.",
+          "source": {
+            "file": "requirements/Requirements_Sensors.txt",
+            "start_line": 3,
+            "end_line": 3
+          }
+        },
+        {
+          "id": "sensors.process_inherent_storage_state",
+          "kind": "requirement",
+          "text": "If deliberately utilized process-inherent storage capacities exist (e.g., thermal inertia, linepack or pressure buffers, integrated buffer tanks), their relevant state variables should be measured quantitatively with sufficient resolution to determine the usable storage capacity. A binary threshold or alarm signal alone is not a quantitative state measurement.",
+          "source": {
+            "file": "requirements/Requirements_Sensors.txt",
+            "start_line": 4,
+            "end_line": 4
+          }
+        },
+        {
+          "id": "sensors.energy_storage_state_of_charge",
+          "kind": "requirement",
+          "text": "The state of charge of energy storage resources should be measured.",
+          "source": {
+            "file": "requirements/Requirements_Sensors.txt",
+            "start_line": 5,
+            "end_line": 5
+          }
+        },
+        {
+          "id": "sensors.storage_measurement_scaling_note",
+          "kind": "guidance",
+          "text": "Storage Measurement Requirements depend on: Size of storage - the smaller the storage the more important measurements are",
+          "source": {
+            "file": "requirements/Requirements_Sensors.txt",
+            "start_line": 6,
+            "end_line": 6
+          }
+        },
+        {
+          "id": "sensors.storage_energy_flows",
+          "kind": "requirement",
+          "text": "Energy flowing into and out of storage resources should be measured, if the state of charge of the storage resource cannot otherwise be determined reliably.",
+          "source": {
+            "file": "requirements/Requirements_Sensors.txt",
+            "start_line": 7,
+            "end_line": 7
+          }
+        },
+        {
+          "id": "sensors.energy_generation_measurement",
+          "kind": "requirement",
+          "text": "Various forms of energy generation by resources should be measured.",
+          "source": {
+            "file": "requirements/Requirements_Sensors.txt",
+            "start_line": 8,
+            "end_line": 8
+          }
+        },
+        {
+          "id": "sensors.energy_consumption_measurement",
+          "kind": "requirement",
+          "text": "Various forms of energy consumption by resources should be measured.",
+          "source": {
+            "file": "requirements/Requirements_Sensors.txt",
+            "start_line": 9,
+            "end_line": 9
+          }
+        },
+        {
+          "id": "sensors.waste_flow_measurement",
+          "kind": "requirement",
+          "text": "The flow of waste products should be measured if constraints apply regarding the storage, buffering, or further processing of waste products.",
+          "source": {
+            "file": "requirements/Requirements_Sensors.txt",
+            "start_line": 10,
+            "end_line": 10
+          }
+        },
+        {
+          "id": "sensors.incoming_material_flow_measurement",
+          "kind": "requirement",
+          "text": "The flow of incoming raw materials or intermediate products into a resource should be measured, if constraints regarding the processing of raw materials and intermediate products apply.",
+          "source": {
+            "file": "requirements/Requirements_Sensors.txt",
+            "start_line": 11,
+            "end_line": 11
+          }
+        },
+        {
+          "id": "sensors.product_flow_measurement",
+          "kind": "requirement",
+          "text": "The flow of products produced by a resource should be measured.",
+          "source": {
+            "file": "requirements/Requirements_Sensors.txt",
+            "start_line": 12,
+            "end_line": 12
+          }
+        },
+        {
+          "id": "sensors.actuator_position_tracking",
+          "kind": "requirement",
+          "text": "Positions of actuators that impact the process quality, safety or utility of a resource or are relevant for control programs should be tracked.",
+          "source": {
+            "file": "requirements/Requirements_Sensors.txt",
+            "start_line": 13,
+            "end_line": 13
+          }
+        },
+        {
+          "id": "sensors.actuator_tracking_scope_note",
+          "kind": "guidance",
+          "text": "Tracking means the current actuator state is observable to the control program. Having the setpoints as variables in the control code is sufficient to fulfill the tracking actuator state requirement.",
+          "source": {
+            "file": "requirements/Requirements_Sensors.txt",
+            "start_line": 14,
+            "end_line": 14
+          }
+        },
+        {
+          "id": "sensors.process_variable_measurement",
+          "kind": "requirement",
+          "text": "Process variables that impact the process quality, safety or utility of a resource or are relevant for control programs should be measured.",
+          "source": {
+            "file": "requirements/Requirements_Sensors.txt",
+            "start_line": 15,
+            "end_line": 15
+          }
+        },
+        {
+          "id": "sensors.state_variable_measurement",
+          "kind": "requirement",
+          "text": "State variables that impact the process quality, safety or utility of a resource or are relevant for control programs should be measured.",
+          "source": {
+            "file": "requirements/Requirements_Sensors.txt",
+            "start_line": 16,
+            "end_line": 16
+          }
+        },
+        {
+          "id": "sensors.state_variable_scope_note",
+          "kind": "guidance",
+          "text": "Filling levels and states of charge of storage resources and of process-inherent storage capacities are assessed exclusively by the storage requirements above and must not be re-assessed as state variables here.",
+          "source": {
+            "file": "requirements/Requirements_Sensors.txt",
+            "start_line": 17,
+            "end_line": 17
+          }
+        },
+        {
+          "id": "sensors.grid_state_measurement",
+          "kind": "requirement",
+          "text": "If power grid services are performed, the physical state of the grid, i.e., the voltage and / or grid frequency should be measured.",
+          "source": {
+            "file": "requirements/Requirements_Sensors.txt",
+            "start_line": 18,
+            "end_line": 18
+          }
+        },
+        {
+          "id": "sensors.other_physical_quantity_measurement",
+          "kind": "requirement",
+          "text": "Other physical quantities that impact the energy conversion or utility of a resource should be measured.",
+          "source": {
+            "file": "requirements/Requirements_Sensors.txt",
+            "start_line": 19,
+            "end_line": 19
+          }
+        },
+        {
+          "id": "sensors.material_quality_measurement",
+          "kind": "requirement",
+          "text": "Qualities of raw materials or intermediate products that impact the energy consumption or productivity of a resource should be measured.",
+          "source": {
+            "file": "requirements/Requirements_Sensors.txt",
+            "start_line": 20,
+            "end_line": 20
+          }
+        },
+        {
+          "id": "sensors.ambient_condition_measurement",
+          "kind": "requirement",
+          "text": "Ambient conditions that impact the energy conversion or productivity of a resource should be measured.",
+          "source": {
+            "file": "requirements/Requirements_Sensors.txt",
+            "start_line": 21,
+            "end_line": 21
+          }
+        },
+        {
+          "id": "sensors.measurement_dependencies_intro",
+          "kind": "guidance",
+          "text": "Measurement requirements depend on:",
+          "source": {
+            "file": "requirements/Requirements_Sensors.txt",
+            "start_line": 22,
+            "end_line": 22
+          }
+        },
+        {
+          "id": "sensors.measurement_predictability_note",
+          "kind": "guidance",
+          "text": "Predictability - the more unpredictable relevant impact factors are, the more important measurements become. In highly predictable resources, some measurements may be substitutable by mathematical models.",
+          "source": {
+            "file": "requirements/Requirements_Sensors.txt",
+            "start_line": 23,
+            "end_line": 23
+          }
+        },
+        {
+          "id": "sensors.measurement_precision_note",
+          "kind": "guidance",
+          "text": "Use case / required precision - high precision use cases require better measurement quality and time resolution.",
+          "source": {
+            "file": "requirements/Requirements_Sensors.txt",
+            "start_line": 24,
+            "end_line": 24
+          }
+        },
+        {
+          "id": "sensors.measurement_relevance_note",
+          "kind": "guidance",
+          "text": "Relevance - the addressed measurements are only necessary in resources that have a direct or indirect impact on energy flexible operation.",
+          "source": {
+            "file": "requirements/Requirements_Sensors.txt",
+            "start_line": 25,
+            "end_line": 25
+          }
+        }
+      ]
+    },
+    {
+      "stage_id": "operational_planning",
+      "title": "Operational Planning",
+      "assessment_mode": "requirements",
+      "source_file": "requirements/Requirements_OperationalPlanning.txt",
+      "source_sha256": "c01b463dd61485200efd2615f82deb07f40e9bd9099d80e2673c8888fc94eabd",
+      "entries": [
+        {
+          "id": "operational_planning.section_heading",
+          "kind": "heading",
+          "text": "Operational Planning",
+          "source": {
+            "file": "requirements/Requirements_OperationalPlanning.txt",
+            "start_line": 1,
+            "end_line": 1
+          }
+        },
+        {
+          "id": "operational_planning.create_operating_plan",
+          "kind": "requirement",
+          "text": "In proactive approaches, an operating plan must be created. This means that it must be defined which resources operate, how different resources operate (at what set point or operational state), and when different resources operate.",
+          "source": {
+            "file": "requirements/Requirements_OperationalPlanning.txt",
+            "start_line": 2,
+            "end_line": 2
+          }
+        },
+        {
+          "id": "operational_planning.respect_market_mechanisms",
+          "kind": "requirement",
+          "text": "In proactive approaches, the mechanisms of applicable markets must be respected when creating operating plans. Mechanisms such as opening and closing time of a market, minimum size of bids, market interval, etc. are market specific and must be reflected in the operational planning.",
+          "source": {
+            "file": "requirements/Requirements_OperationalPlanning.txt",
+            "start_line": 3,
+            "end_line": 3
+          }
+        },
+        {
+          "id": "operational_planning.ensure_production_targets",
+          "kind": "requirement",
+          "text": "In proactive approaches, the operating plan must ensure that production targets are reached. A trade-off between production volume and production cost may need to be made.",
+          "source": {
+            "file": "requirements/Requirements_OperationalPlanning.txt",
+            "start_line": 4,
+            "end_line": 4
+          }
+        },
+        {
+          "id": "operational_planning.ensure_energy_targets",
+          "kind": "requirement",
+          "text": "In proactive approaches, the operating plan must ensure that applicable energy conversion targets (energy consumption targets or energy generation targets, maximum permissible load, etc.) are reached, if such targets exist.",
+          "source": {
+            "file": "requirements/Requirements_OperationalPlanning.txt",
+            "start_line": 5,
+            "end_line": 5
+          }
+        },
+        {
+          "id": "operational_planning.keep_variables_within_limits",
+          "kind": "requirement",
+          "text": "In proactive approaches, the operating plan must ensure that process quality indicators and other process- and state variables including the state of charge of storage systems remain within the permissible range throughout the planning horizon.",
+          "source": {
+            "file": "requirements/Requirements_OperationalPlanning.txt",
+            "start_line": 6,
+            "end_line": 6
+          }
+        },
+        {
+          "id": "operational_planning.optimize_target_quantity",
+          "kind": "requirement",
+          "text": "In proactive approaches, suitable algorithms should be used to maximize or minimize the target quantity of the responsible party. Common targets are the minimization of costs or greenhouse gas emissions.",
+          "source": {
+            "file": "requirements/Requirements_OperationalPlanning.txt",
+            "start_line": 7,
+            "end_line": 7
+          }
+        },
+        {
+          "id": "operational_planning.suitable_planning_logic",
+          "kind": "requirement",
+          "text": "In proactive approaches, a suitable planning logic is required to create operating plans.",
+          "source": {
+            "file": "requirements/Requirements_OperationalPlanning.txt",
+            "start_line": 8,
+            "end_line": 8
+          }
+        },
+        {
+          "id": "operational_planning.multi_objective_weighting",
+          "kind": "requirement",
+          "text": "In proactive approaches, if two or more targets are considered (e.g., cost and greenhouse gas emissions), it must be possible to weigh targets against each other (e.g., via different weights or priorities).",
+          "source": {
+            "file": "requirements/Requirements_OperationalPlanning.txt",
+            "start_line": 9,
+            "end_line": 9
+          }
+        },
+        {
+          "id": "operational_planning.replanning",
+          "kind": "requirement",
+          "text": "In proactive approaches and in the case of unforeseen events or deviations from the operating plan, it must be possible to adjust or re-plan the operating plan under consideration of the new circumstances.",
+          "source": {
+            "file": "requirements/Requirements_OperationalPlanning.txt",
+            "start_line": 10,
+            "end_line": 10
+          }
+        },
+        {
+          "id": "operational_planning.alternative_plans",
+          "kind": "requirement",
+          "text": "In proactive approaches, if the operator prefers to choose between different options, it should be possible to create several alternative operating plans.",
+          "source": {
+            "file": "requirements/Requirements_OperationalPlanning.txt",
+            "start_line": 11,
+            "end_line": 11
+          }
+        }
+      ]
+    },
+    {
+      "stage_id": "planning_model",
+      "title": "Planning Model",
+      "assessment_mode": "requirements",
+      "source_file": "requirements/Requirements_PlanningModel.txt",
+      "source_sha256": "7ee6be5ce2fe04cdf5aa7232d248dbfa5f6b846d190cb163fad15573dd2affb3",
+      "entries": [
+        {
+          "id": "planning_model.section_heading",
+          "kind": "heading",
+          "text": "Planning Model",
+          "source": {
+            "file": "requirements/Requirements_PlanningModel.txt",
+            "start_line": 1,
+            "end_line": 1
+          }
+        },
+        {
+          "id": "planning_model.utility_energy_relationship_definition",
+          "kind": "guidance",
+          "text": "Planning models describe the relationship between the utility of a resource and its energy consumption rate. Utility can be energy generation, production of goods, or the control of process quality indicators. Depending on the kind of utility of the modelled resources, different relationships apply.",
+          "source": {
+            "file": "requirements/Requirements_PlanningModel.txt",
+            "start_line": 2,
+            "end_line": 2
+          }
+        },
+        {
+          "id": "planning_model.process_quality_relationship",
+          "kind": "requirement",
+          "text": "If process quality indicators are relevant for the resource, a planning model must capture the relationship between the process quality indicators and the energy consumption rate of the resource.",
+          "source": {
+            "file": "requirements/Requirements_PlanningModel.txt",
+            "start_line": 3,
+            "end_line": 3
+          }
+        },
+        {
+          "id": "planning_model.production_rate_relationship",
+          "kind": "requirement",
+          "text": "If the resource produces goods, a planning model must capture the relationship between the production rate and the energy consumption rate of the resource.",
+          "source": {
+            "file": "requirements/Requirements_PlanningModel.txt",
+            "start_line": 4,
+            "end_line": 4
+          }
+        },
+        {
+          "id": "planning_model.energy_generation_relationship",
+          "kind": "requirement",
+          "text": "If the resource generates energy, a planning model must capture the relationship between the energy generation rate and the energy consumption rate of the resource.",
+          "source": {
+            "file": "requirements/Requirements_PlanningModel.txt",
+            "start_line": 5,
+            "end_line": 5
+          }
+        },
+        {
+          "id": "planning_model.external_factors",
+          "kind": "requirement",
+          "text": "Planning logic considers the impact of external factors, such as the temperature or raw-material properties, on the utility of resources, if the respective resources are significantly impacted by external factors.",
+          "source": {
+            "file": "requirements/Requirements_PlanningModel.txt",
+            "start_line": 6,
+            "end_line": 6
+          }
+        },
+        {
+          "id": "planning_model.discrete_operational_states",
+          "kind": "requirement",
+          "text": "Planning models may consider discrete operational states of resources, e.g., 'pause', 'operation', 'start-up', 'idle', etc. Typically, operational states only need to be considered if different operational states exert distinct behavior that cannot be expressed by linear equations.",
+          "source": {
+            "file": "requirements/Requirements_PlanningModel.txt",
+            "start_line": 7,
+            "end_line": 7
+          }
+        },
+        {
+          "id": "planning_model.state_sequences",
+          "kind": "requirement",
+          "text": "If discrete operational states are considered, a planning model may need to consider permissible sequences of operational states.",
+          "source": {
+            "file": "requirements/Requirements_PlanningModel.txt",
+            "start_line": 8,
+            "end_line": 8
+          }
+        },
+        {
+          "id": "planning_model.transition_conditions",
+          "kind": "requirement",
+          "text": "If discrete operational states are considered, a planning model may need to consider logical or physical conditions for transitions between operational states.",
+          "source": {
+            "file": "requirements/Requirements_PlanningModel.txt",
+            "start_line": 9,
+            "end_line": 9
+          }
+        },
+        {
+          "id": "planning_model.state_durations",
+          "kind": "requirement",
+          "text": "If discrete operational states are considered, a planning model may need to consider permissible maximum and minimum durations of operational states.",
+          "source": {
+            "file": "requirements/Requirements_PlanningModel.txt",
+            "start_line": 10,
+            "end_line": 10
+          }
+        },
+        {
+          "id": "planning_model.thermal_dynamics",
+          "kind": "requirement",
+          "text": "If the utility of a resource significantly depends on the operating temperature, a planning model may need to consider the thermal dynamics of resources, e.g., the trajectory of the operational temperature in electrolyzers.",
+          "source": {
+            "file": "requirements/Requirements_PlanningModel.txt",
+            "start_line": 11,
+            "end_line": 11
+          }
+        },
+        {
+          "id": "planning_model.storage_state",
+          "kind": "requirement",
+          "text": "If energy or material storage resources (or relevant storage capacities) exist, a planning model considers the state of charge or filling level of energy and material storage resources.",
+          "source": {
+            "file": "requirements/Requirements_PlanningModel.txt",
+            "start_line": 12,
+            "end_line": 12
+          }
+        },
+        {
+          "id": "planning_model.logistic_dependencies",
+          "kind": "requirement",
+          "text": "If logistic dependencies exist between resources, a planning model considers dependencies between resources, e.g., if the operation of a resource depends on other resources for energy or material supply.",
+          "source": {
+            "file": "requirements/Requirements_PlanningModel.txt",
+            "start_line": 13,
+            "end_line": 13
+          }
+        },
+        {
+          "id": "planning_model.greenhouse_gas_emissions",
+          "kind": "requirement",
+          "text": "If it is an explicit goal of the use case to reduce greenhouse gas emissions, a planning model may need to consider the greenhouse gas emissions throughout the planning horizon.",
+          "source": {
+            "file": "requirements/Requirements_PlanningModel.txt",
+            "start_line": 14,
+            "end_line": 14
+          }
+        },
+        {
+          "id": "planning_model.production_volume",
+          "kind": "requirement",
+          "text": "If the purpose of the operated resources is to produce goods, a planning model must consider the production volume throughout the planning horizon.",
+          "source": {
+            "file": "requirements/Requirements_PlanningModel.txt",
+            "start_line": 15,
+            "end_line": 15
+          }
+        },
+        {
+          "id": "planning_model.operational_boundaries",
+          "kind": "requirement",
+          "text": "A planning model considers operational boundaries of resources such as maximum and minimum operating points or maximum and minimum charge of storage resources.",
+          "source": {
+            "file": "requirements/Requirements_PlanningModel.txt",
+            "start_line": 16,
+            "end_line": 16
+          }
+        },
+        {
+          "id": "planning_model.relevant_variable_costs",
+          "kind": "requirement",
+          "text": "Planning models may need to consider relevant cost factors that determine the overall cost of energy flexible operation. Typically, only those costs need to be considered that are variable during operation, and that differ compared to conventional operational planning.",
+          "source": {
+            "file": "requirements/Requirements_PlanningModel.txt",
+            "start_line": 17,
+            "end_line": 17
+          }
+        },
+        {
+          "id": "planning_model.capital_costs",
+          "kind": "requirement",
+          "text": "If applicable, a planning model may need to consider capital costs. However, these costs typically do not need to be considered for operational planning. Instead, they should be considered in case studies investigating the potential benefits of energy flexible operation.",
+          "source": {
+            "file": "requirements/Requirements_PlanningModel.txt",
+            "start_line": 18,
+            "end_line": 18
+          }
+        },
+        {
+          "id": "planning_model.logistics_costs",
+          "kind": "requirement",
+          "text": "If applicable, a planning model may need to consider costs for logistics services such as waste disposal.",
+          "source": {
+            "file": "requirements/Requirements_PlanningModel.txt",
+            "start_line": 19,
+            "end_line": 19
+          }
+        },
+        {
+          "id": "planning_model.flexibility_revenue",
+          "kind": "requirement",
+          "text": "If applicable, a planning model may need to consider revenue from providing flexibility related services such as grid services.",
+          "source": {
+            "file": "requirements/Requirements_PlanningModel.txt",
+            "start_line": 20,
+            "end_line": 20
+          }
+        },
+        {
+          "id": "planning_model.capacity_charges",
+          "kind": "requirement",
+          "text": "If applicable, a planning model may need to consider costs for capacity charge. Especially varying capacity charges depending on the operating plan need to be considered.",
+          "source": {
+            "file": "requirements/Requirements_PlanningModel.txt",
+            "start_line": 21,
+            "end_line": 21
+          }
+        },
+        {
+          "id": "planning_model.salary_costs",
+          "kind": "requirement",
+          "text": "If applicable, a planning model may need to consider costs for salaries of employees, especially if additional shifts are added or varying number of employees are required to execute energy flexible operating plans.",
+          "source": {
+            "file": "requirements/Requirements_PlanningModel.txt",
+            "start_line": 22,
+            "end_line": 22
+          }
+        },
+        {
+          "id": "planning_model.emission_costs",
+          "kind": "requirement",
+          "text": "If applicable, a planning model may need to consider costs for emissions.",
+          "source": {
+            "file": "requirements/Requirements_PlanningModel.txt",
+            "start_line": 23,
+            "end_line": 23
+          }
+        },
+        {
+          "id": "planning_model.production_media_costs",
+          "kind": "requirement",
+          "text": "If applicable, a planning model may need to consider costs for various production media such as pressurized air.",
+          "source": {
+            "file": "requirements/Requirements_PlanningModel.txt",
+            "start_line": 24,
+            "end_line": 24
+          }
+        },
+        {
+          "id": "planning_model.material_costs",
+          "kind": "requirement",
+          "text": "If applicable, a planning model may need to consider costs for various raw materials and intermediate products.",
+          "source": {
+            "file": "requirements/Requirements_PlanningModel.txt",
+            "start_line": 25,
+            "end_line": 25
+          }
+        },
+        {
+          "id": "planning_model.energy_carrier_costs",
+          "kind": "requirement",
+          "text": "If applicable, a planning model may need to consider costs for various energy carriers.",
+          "source": {
+            "file": "requirements/Requirements_PlanningModel.txt",
+            "start_line": 26,
+            "end_line": 26
+          }
+        },
+        {
+          "id": "planning_model.maintenance_costs",
+          "kind": "requirement",
+          "text": "If applicable, a planning model may need to consider costs for maintenance of resources. Increased costs for maintenance may occur due to higher frequency in ramping up and ramping down resources.",
+          "source": {
+            "file": "requirements/Requirements_PlanningModel.txt",
+            "start_line": 27,
+            "end_line": 27
+          }
+        }
+      ]
+    },
+    {
+      "stage_id": "execution",
+      "title": "Execution",
+      "assessment_mode": "requirements",
+      "source_file": "requirements/Requirements_Execution.txt",
+      "source_sha256": "9c09a24844d270722d317bf296b5d455482ada89db827dca8dff6b8c85ca07d8",
+      "entries": [
+        {
+          "id": "execution.section_heading",
+          "kind": "heading",
+          "text": "Execution",
+          "source": {
+            "file": "requirements/Requirements_Execution.txt",
+            "start_line": 1,
+            "end_line": 1
+          }
+        },
+        {
+          "id": "execution.scope_definition",
+          "kind": "guidance",
+          "text": "Execution covers reactions to unforeseen events such as deviations between an operating plan and measurements or flexibility calls from external or internal actors.",
+          "source": {
+            "file": "requirements/Requirements_Execution.txt",
+            "start_line": 2,
+            "end_line": 2
+          }
+        },
+        {
+          "id": "execution.replan_or_internal_flex_call",
+          "kind": "requirement",
+          "text": "If relevant deviations between the operating plan and measured values are detected by analytics, a replanning should be triggered that takes into account the latest measurements and predictions. Alternatively, an internal flexibility call can be created, that must be distributed across various resources by the execution component. It must be determined which resource alters its energy consumption by what amount and for how long to fulfill the flexibility call. This requirement is applicable to proactive approaches.",
+          "source": {
+            "file": "requirements/Requirements_Execution.txt",
+            "start_line": 3,
+            "end_line": 3
+          }
+        },
+        {
+          "id": "execution.distribute_reactive_flex_calls",
+          "kind": "requirement",
+          "text": "In reactive approaches, flexibility calls from internal sources or from external actors such as grid operators or aggregators must be distributed across various resources by the execution component. It must be determined which resource alters its energy consumption by what amount and for how long to fulfill the flexibility call.",
+          "source": {
+            "file": "requirements/Requirements_Execution.txt",
+            "start_line": 4,
+            "end_line": 4
+          }
+        },
+        {
+          "id": "execution.generate_accurate_control_commands",
+          "kind": "requirement",
+          "text": "Control commands must be generated, that execute operating plans and flexibility calls in real resources. The control commands must be generated such that the energy consumption and production volume defined in the operating plan are realized as accurately as practically possible.",
+          "source": {
+            "file": "requirements/Requirements_Execution.txt",
+            "start_line": 5,
+            "end_line": 5
+          }
+        },
+        {
+          "id": "execution.automate_control_command_generation",
+          "kind": "requirement",
+          "text": "If operating plans and flexibility calls are to be executed automatically, the generation of control commands should be automated instead of being triggered manually by resource operators.",
+          "source": {
+            "file": "requirements/Requirements_Execution.txt",
+            "start_line": 6,
+            "end_line": 6
+          }
+        },
+        {
+          "id": "execution.send_commands_to_control_system",
+          "kind": "requirement",
+          "text": "Control commands must be sent to the corresponding control systems of resources (e.g., PLC/SCADA).",
+          "source": {
+            "file": "requirements/Requirements_Execution.txt",
+            "start_line": 7,
+            "end_line": 7
+          }
+        },
+        {
+          "id": "execution.send_commands_at_appropriate_times",
+          "kind": "requirement",
+          "text": "Control commands must be sent at appropriate times to accurately realize operating plans and flexibility calls.",
+          "source": {
+            "file": "requirements/Requirements_Execution.txt",
+            "start_line": 8,
+            "end_line": 8
+          }
+        }
+      ]
+    },
+    {
+      "stage_id": "forecast",
+      "title": "Forecast",
+      "assessment_mode": "requirements",
+      "source_file": "requirements/Requirements_Forecast.txt",
+      "source_sha256": "5605991f965565b55ffc40158f907da86cd486715689843378c875f706165aea",
+      "entries": [
+        {
+          "id": "forecast.section_heading",
+          "kind": "heading",
+          "text": "Forecast",
+          "source": {
+            "file": "requirements/Requirements_Forecast.txt",
+            "start_line": 1,
+            "end_line": 1
+          }
+        },
+        {
+          "id": "forecast.proactive_context",
+          "kind": "guidance",
+          "text": "Forecasts are only required or beneficial in proactive approaches.",
+          "source": {
+            "file": "requirements/Requirements_Forecast.txt",
+            "start_line": 2,
+            "end_line": 2
+          }
+        },
+        {
+          "id": "forecast.precision_depends_on_use_case",
+          "kind": "guidance",
+          "text": "The required precision of forecasts depends on the use case.",
+          "source": {
+            "file": "requirements/Requirements_Forecast.txt",
+            "start_line": 3,
+            "end_line": 3
+          }
+        },
+        {
+          "id": "forecast.simple_forecasts_note",
+          "kind": "guidance",
+          "text": "In some use cases, very simple forecasts can be utilized.",
+          "source": {
+            "file": "requirements/Requirements_Forecast.txt",
+            "start_line": 4,
+            "end_line": 4
+          }
+        },
+        {
+          "id": "forecast.high_precision_note",
+          "kind": "guidance",
+          "text": "High precision use cases might require precise forecasts.",
+          "source": {
+            "file": "requirements/Requirements_Forecast.txt",
+            "start_line": 5,
+            "end_line": 5
+          }
+        },
+        {
+          "id": "forecast.reactive_elements_note",
+          "kind": "guidance",
+          "text": "The need for forecasts can be partly alleviated by integrating reactive elements into the operational strategy.",
+          "source": {
+            "file": "requirements/Requirements_Forecast.txt",
+            "start_line": 6,
+            "end_line": 6
+          }
+        },
+        {
+          "id": "forecast.market_participation_load",
+          "kind": "requirement",
+          "text": "The energy load (electrical, heating, cooling, etc.) should be forecast in use cases actively participating in energy or balancing markets.",
+          "source": {
+            "file": "requirements/Requirements_Forecast.txt",
+            "start_line": 8,
+            "end_line": 8
+          }
+        },
+        {
+          "id": "forecast.self_generation_load",
+          "kind": "requirement",
+          "text": "The energy load (electrical, heating, cooling, etc.) should be forecast in use cases maximizing the self-generated energy.",
+          "source": {
+            "file": "requirements/Requirements_Forecast.txt",
+            "start_line": 9,
+            "end_line": 9
+          }
+        },
+        {
+          "id": "forecast.peak_load_shaving_load",
+          "kind": "requirement",
+          "text": "The energy load (electrical, heating, cooling, etc.) should be forecast in Peak Load Shaving use cases where reducing or limiting the maximum or peak load is an explicit objective.",
+          "source": {
+            "file": "requirements/Requirements_Forecast.txt",
+            "start_line": 10,
+            "end_line": 10
+          }
+        },
+        {
+          "id": "forecast.external_actor_load",
+          "kind": "requirement",
+          "text": "The energy load (electrical, heating, cooling, etc.) should be forecast in use cases including the cooperation with external actors who request load forecasts.",
+          "source": {
+            "file": "requirements/Requirements_Forecast.txt",
+            "start_line": 11,
+            "end_line": 11
+          }
+        },
+        {
+          "id": "forecast.variable_renewable_generation",
+          "kind": "requirement",
+          "text": "In self-generating use cases, the energy generation from variable renewable energy resources (electrical, heating, cooling, etc.) should be forecast.",
+          "source": {
+            "file": "requirements/Requirements_Forecast.txt",
+            "start_line": 13,
+            "end_line": 13
+          }
+        },
+        {
+          "id": "forecast.energy_and_market_prices",
+          "kind": "requirement",
+          "text": "In use cases actively participating in energy markets, balancing markets, or leveraging variable energy rates from energy suppliers, energy prices (electricity, heat) and other market prices (grid services, materials) should be forecast.",
+          "source": {
+            "file": "requirements/Requirements_Forecast.txt",
+            "start_line": 14,
+            "end_line": 14
+          }
+        },
+        {
+          "id": "forecast.downstream_production_volume",
+          "kind": "requirement",
+          "text": "In use cases with logistic dependencies to downstream resources, the required production volume of final and/or intermediate products should be forecast.",
+          "source": {
+            "file": "requirements/Requirements_Forecast.txt",
+            "start_line": 15,
+            "end_line": 15
+          }
+        },
+        {
+          "id": "forecast.upstream_material_flow",
+          "kind": "requirement",
+          "text": "In use cases with logistic dependencies to upstream resources, the incoming flow of materials should be forecast (e.g. raw materials, intermediate products, waste materials).",
+          "source": {
+            "file": "requirements/Requirements_Forecast.txt",
+            "start_line": 16,
+            "end_line": 16
+          }
+        },
+        {
+          "id": "forecast.ambient_and_weather_conditions",
+          "kind": "requirement",
+          "text": "In temperature dependent use cases, ambient and weather conditions impacting the operation of resources should be forecast.",
+          "source": {
+            "file": "requirements/Requirements_Forecast.txt",
+            "start_line": 17,
+            "end_line": 17
+          }
+        },
+        {
+          "id": "forecast.incoming_material_quality",
+          "kind": "requirement",
+          "text": "In use cases impacted by variable qualities of incoming material flows, physical qualities of incoming materials impacting the operation of resources should be estimated.",
+          "source": {
+            "file": "requirements/Requirements_Forecast.txt",
+            "start_line": 18,
+            "end_line": 18
+          }
+        }
+      ]
+    },
+    {
+      "stage_id": "simulation",
+      "title": "Simulation",
+      "assessment_mode": "requirements",
+      "source_file": "requirements/Requirements_Simulation.txt",
+      "source_sha256": "69b68854fe9de5fc1c089ff65e84e06f7be14bac43abe74228390ee4ba8d5bee",
+      "entries": [
+        {
+          "id": "simulation.section_heading",
+          "kind": "heading",
+          "text": "Simulation",
+          "source": {
+            "file": "requirements/Requirements_Simulation.txt",
+            "start_line": 1,
+            "end_line": 1
+          }
+        },
+        {
+          "id": "simulation.predeployment_feasibility",
+          "kind": "requirement",
+          "text": "If the feasibility of operating plans needs to be evaluated before deployment (e.g., if the behavior of resources is not accurately considered by operational planning or if different paths of action are available), simulations should be used to evaluate different paths of action.",
+          "source": {
+            "file": "requirements/Requirements_Simulation.txt",
+            "start_line": 2,
+            "end_line": 2
+          }
+        },
+        {
+          "id": "simulation.development_testing",
+          "kind": "requirement",
+          "text": "During the development of flexible operation strategies, simulation models of resources should be used to test planning models and execution components.",
+          "source": {
+            "file": "requirements/Requirements_Simulation.txt",
+            "start_line": 3,
+            "end_line": 3
+          }
+        },
+        {
+          "id": "simulation.process_understanding",
+          "kind": "requirement",
+          "text": "If the main causes of energy losses or relevant resource behavior are not fully understood, simulations should be used to improve understanding of processes and resource behavior. This supports the development of, e.g., planning models.",
+          "source": {
+            "file": "requirements/Requirements_Simulation.txt",
+            "start_line": 4,
+            "end_line": 4
+          }
+        }
+      ]
+    },
+    {
+      "stage_id": "data_and_information_management",
+      "title": "Data and Information Management",
+      "assessment_mode": "requirements",
+      "source_file": "requirements/Requirements_DataAndInformationManagement.txt",
+      "source_sha256": "6bf2b301a33f1aab13d12addcd0defd2932785efde964cb57366cfc1c524e175",
+      "entries": [
+        {
+          "id": "data_and_information_management.section_heading",
+          "kind": "heading",
+          "text": "Data and Information Management",
+          "source": {
+            "file": "requirements/Requirements_DataAndInformationManagement.txt",
+            "start_line": 1,
+            "end_line": 1
+          }
+        },
+        {
+          "id": "data_and_information_management.managed_data_exchange",
+          "kind": "requirement",
+          "text": "If the target operating concept requires automated data exchange, a suitable data and information management or integration component must automatically coordinate and route data between all relevant components so that required data is delivered to the correct consumers when needed. Manual or ad-hoc point-to-point transfers do not fulfill this requirement.",
+          "source": {
+            "file": "requirements/Requirements_DataAndInformationManagement.txt",
+            "start_line": 2,
+            "end_line": 2
+          }
+        },
+        {
+          "id": "data_and_information_management.semantic_interoperability",
+          "kind": "requirement",
+          "text": "Interoperability of data must be ensured. This means that data and information exchanged internally and externally must be semantically unambiguous.",
+          "source": {
+            "file": "requirements/Requirements_DataAndInformationManagement.txt",
+            "start_line": 3,
+            "end_line": 3
+          }
+        },
+        {
+          "id": "data_and_information_management.correct_distribution",
+          "kind": "requirement",
+          "text": "It must be assured that data and information is correctly distributed among various IT components. This means that data and information must be sent to the correct IT components at the correct time.",
+          "source": {
+            "file": "requirements/Requirements_DataAndInformationManagement.txt",
+            "start_line": 4,
+            "end_line": 4
+          }
+        },
+        {
+          "id": "data_and_information_management.component_access",
+          "kind": "requirement",
+          "text": "It must be possible for the data and information management to access data and information in all energy flexibility related IT components.",
+          "source": {
+            "file": "requirements/Requirements_DataAndInformationManagement.txt",
+            "start_line": 5,
+            "end_line": 5
+          }
+        }
+      ]
+    },
+    {
+      "stage_id": "analytics",
+      "title": "Analytics",
+      "assessment_mode": "requirements",
+      "source_file": "requirements/Requirements_Analytics.txt",
+      "source_sha256": "376aa1906faa9ff9471142ce180fd8f7c0fb722872958a9039afac3a4f75e26b",
+      "entries": [
+        {
+          "id": "analytics.section_heading",
+          "kind": "heading",
+          "text": "Analytics",
+          "source": {
+            "file": "requirements/Requirements_Analytics.txt",
+            "start_line": 1,
+            "end_line": 1
+          }
+        },
+        {
+          "id": "analytics.plan_actual_execution_accuracy",
+          "kind": "requirement",
+          "text": "In proactive approaches, analytics assesses how accurately operating plans can be executed by comparing operating plans to actual measurements.",
+          "source": {
+            "file": "requirements/Requirements_Analytics.txt",
+            "start_line": 2,
+            "end_line": 2
+          }
+        },
+        {
+          "id": "analytics.real_time",
+          "kind": "requirement",
+          "text": "In proactive approaches, and in particular in high-precision use cases, the analytics must be conducted in real time.",
+          "source": {
+            "file": "requirements/Requirements_Analytics.txt",
+            "start_line": 3,
+            "end_line": 3
+          }
+        },
+        {
+          "id": "analytics.energy_plan_actual",
+          "kind": "requirement",
+          "text": "In proactive approaches, the planned energy consumption of resources must be compared to the measured energy consumption to assess how accurately operating plans can be executed.",
+          "source": {
+            "file": "requirements/Requirements_Analytics.txt",
+            "start_line": 4,
+            "end_line": 4
+          }
+        },
+        {
+          "id": "analytics.generation_plan_actual",
+          "kind": "requirement",
+          "text": "In proactive approaches and in use cases with self-generation, the planned energy generation of resources must be compared to the measured energy generation to assess how accurately generation can be predicted and how accurately operating plans can be executed.",
+          "source": {
+            "file": "requirements/Requirements_Analytics.txt",
+            "start_line": 5,
+            "end_line": 5
+          }
+        },
+        {
+          "id": "analytics.production_plan_actual",
+          "kind": "requirement",
+          "text": "In proactive approaches, the planned production volume of resources must be compared to the measured production volume to assess how accurately operating plans can be executed.",
+          "source": {
+            "file": "requirements/Requirements_Analytics.txt",
+            "start_line": 6,
+            "end_line": 6
+          }
+        },
+        {
+          "id": "analytics.quality_plan_actual",
+          "kind": "requirement",
+          "text": "In proactive approaches, the planned process quality indicators of resources must be compared to the measured process quality indicators to assess how accurately operating plans can be executed.",
+          "source": {
+            "file": "requirements/Requirements_Analytics.txt",
+            "start_line": 7,
+            "end_line": 7
+          }
+        },
+        {
+          "id": "analytics.deviation_detection",
+          "kind": "requirement",
+          "text": "In proactive approaches, deviations between operating plans and actual measurements must be detected, to potentially trigger a reaction during operation and to identify deficiencies in the operating strategy and enable long-term performance tracking.",
+          "source": {
+            "file": "requirements/Requirements_Analytics.txt",
+            "start_line": 8,
+            "end_line": 8
+          }
+        },
+        {
+          "id": "analytics.operator_notification",
+          "kind": "requirement",
+          "text": "In proactive approaches, if deviations between the operating plan and actual measurements are detected by analytics, a notification must be sent to the operator.",
+          "source": {
+            "file": "requirements/Requirements_Analytics.txt",
+            "start_line": 9,
+            "end_line": 9
+          }
+        },
+        {
+          "id": "analytics.quantify_benefits_and_drawbacks",
+          "kind": "requirement",
+          "text": "Analytics quantifies the benefits and drawbacks of energy flexible operation to communicate them to the responsible parties.",
+          "source": {
+            "file": "requirements/Requirements_Analytics.txt",
+            "start_line": 10,
+            "end_line": 10
+          }
+        },
+        {
+          "id": "analytics.financial_benefit",
+          "kind": "requirement",
+          "text": "The analytics must quantify the financial benefits of energy-flexible operation in comparison to conventional operation. Suitable metrics for this are the cost per unit produced or the cost per time, depending on the analyzed resources.",
+          "source": {
+            "file": "requirements/Requirements_Analytics.txt",
+            "start_line": 11,
+            "end_line": 11
+          }
+        },
+        {
+          "id": "analytics.energy_cost",
+          "kind": "requirement",
+          "text": "The analytics must quantify the cost of energy incurred during energy-flexible operation. This includes energy rates and, if applicable, capacity charges as well as other financial implications of energy-flexible operations.",
+          "source": {
+            "file": "requirements/Requirements_Analytics.txt",
+            "start_line": 12,
+            "end_line": 12
+          }
+        },
+        {
+          "id": "analytics.production_volume",
+          "kind": "requirement",
+          "text": "The analytics must quantify the production volume achieved in energy-flexible operation, to assure that energy flexible operation does not negatively impact productivity and to be able to calculate production volume specific energy cost and consumption.",
+          "source": {
+            "file": "requirements/Requirements_Analytics.txt",
+            "start_line": 13,
+            "end_line": 13
+          }
+        },
+        {
+          "id": "analytics.other_cost_factors",
+          "kind": "requirement",
+          "text": "If other cost factors are affected by energy-flexible operation, the analytics should quantify these cost factors (e.g., maintenance cost or salaries). These cost factors must be considered in the quantification of the benefits of energy-flexible operations.",
+          "source": {
+            "file": "requirements/Requirements_Analytics.txt",
+            "start_line": 14,
+            "end_line": 14
+          }
+        },
+        {
+          "id": "analytics.ecological_benefit",
+          "kind": "requirement",
+          "text": "If ecological targets and/or ecological reporting are relevant for the use case, the analytics should quantify the ecological benefits of energy-flexible operation in comparison to conventional operation. Suitable metrics for this may be the greenhouse gas emissions per unit produced (or per time) or the energy consumed per unit produced (or per time), depending on the analyzed resources.",
+          "source": {
+            "file": "requirements/Requirements_Analytics.txt",
+            "start_line": 15,
+            "end_line": 15
+          }
+        },
+        {
+          "id": "analytics.compare_alternative_plans",
+          "kind": "requirement",
+          "text": "In proactive approaches, if several alternative operating plans are created, the analytics must compare alternative operating plans regarding the relevant KPIs to provide a solid decision basis for plant operators.",
+          "source": {
+            "file": "requirements/Requirements_Analytics.txt",
+            "start_line": 16,
+            "end_line": 16
+          }
+        }
+      ]
+    },
+    {
+      "stage_id": "human_machine_interface",
+      "title": "Human Machine Interface",
+      "assessment_mode": "requirements",
+      "source_file": "requirements/Requirements_HumanMachineInterface.txt",
+      "source_sha256": "065d71cc4664d3ecdc1c8a696f75e9e956352fbbf11c5131005326d7455ccb63",
+      "entries": [
+        {
+          "id": "human_machine_interface.section_heading",
+          "kind": "heading",
+          "text": "Human Machine Interface",
+          "source": {
+            "file": "requirements/Requirements_HumanMachineInterface.txt",
+            "start_line": 1,
+            "end_line": 1
+          }
+        },
+        {
+          "id": "human_machine_interface.flexibility_user_input",
+          "kind": "requirement",
+          "text": "The HMI provides interfaces for user input regarding energy flexible operation.",
+          "source": {
+            "file": "requirements/Requirements_HumanMachineInterface.txt",
+            "start_line": 2,
+            "end_line": 2
+          }
+        },
+        {
+          "id": "human_machine_interface.user_control_commands",
+          "kind": "requirement",
+          "text": "The HMI accepts control commands from users. Control commands are, e.g., adjustments of the set points or operating states of resources.",
+          "source": {
+            "file": "requirements/Requirements_HumanMachineInterface.txt",
+            "start_line": 3,
+            "end_line": 3
+          }
+        },
+        {
+          "id": "human_machine_interface.configure_planning",
+          "kind": "requirement",
+          "text": "In proactive approaches, the HMI enables users to configure the operational planning. Configuration includes setting planning horizon, setting goals, and adjusting parameters of planning models.",
+          "source": {
+            "file": "requirements/Requirements_HumanMachineInterface.txt",
+            "start_line": 4,
+            "end_line": 4
+          }
+        },
+        {
+          "id": "human_machine_interface.adjust_operational_goals",
+          "kind": "requirement",
+          "text": "In proactive approaches, the HMI enables users to adjust operational goals such as production targets, energy related targets, or weights of different goals against each other.",
+          "source": {
+            "file": "requirements/Requirements_HumanMachineInterface.txt",
+            "start_line": 5,
+            "end_line": 5
+          }
+        },
+        {
+          "id": "human_machine_interface.adjust_model_parameters",
+          "kind": "requirement",
+          "text": "In proactive approaches, the HMI enables users to adjust planning model parameters, such as estimations of external information, operational boundaries, material properties, availability of resources or other factors.",
+          "source": {
+            "file": "requirements/Requirements_HumanMachineInterface.txt",
+            "start_line": 6,
+            "end_line": 6
+          }
+        },
+        {
+          "id": "human_machine_interface.trigger_planning",
+          "kind": "requirement",
+          "text": "In proactive approaches, the HMI enables users to trigger the operational planning. This must be possible during operation as a re-planning or proactively.",
+          "source": {
+            "file": "requirements/Requirements_HumanMachineInterface.txt",
+            "start_line": 7,
+            "end_line": 7
+          }
+        },
+        {
+          "id": "human_machine_interface.save_information",
+          "kind": "requirement",
+          "text": "The HMI enables users to save relevant information in the desired format.",
+          "source": {
+            "file": "requirements/Requirements_HumanMachineInterface.txt",
+            "start_line": 8,
+            "end_line": 8
+          }
+        },
+        {
+          "id": "human_machine_interface.display_measurements",
+          "kind": "requirement",
+          "text": "The HMI displays measurements of relevant quantities. Relevant quantities depend on the use case and can be the state of storage resource, the energy consumption over time, or other factors.",
+          "source": {
+            "file": "requirements/Requirements_HumanMachineInterface.txt",
+            "start_line": 9,
+            "end_line": 9
+          }
+        },
+        {
+          "id": "human_machine_interface.display_external_information",
+          "kind": "requirement",
+          "text": "The HMI displays relevant external information, such as ambient conditions, flexibility calls from other parties, energy prices, or other factors, if the use case depends on such external information.",
+          "source": {
+            "file": "requirements/Requirements_HumanMachineInterface.txt",
+            "start_line": 10,
+            "end_line": 10
+          }
+        },
+        {
+          "id": "human_machine_interface.display_flexibility",
+          "kind": "requirement",
+          "text": "The HMI displays the current and potentially the forecast energy flexibility. This is important to enable responsible parties to react appropriately to flexibility calls, which is relevant in reactive approaches.",
+          "source": {
+            "file": "requirements/Requirements_HumanMachineInterface.txt",
+            "start_line": 11,
+            "end_line": 11
+          }
+        },
+        {
+          "id": "human_machine_interface.display_operating_plan",
+          "kind": "requirement",
+          "text": "The HMI displays the current operating plan and possibly its alternatives. This is applicable in proactive approaches.",
+          "source": {
+            "file": "requirements/Requirements_HumanMachineInterface.txt",
+            "start_line": 12,
+            "end_line": 12
+          }
+        },
+        {
+          "id": "human_machine_interface.display_forecasts",
+          "kind": "requirement",
+          "text": "If forecasts are applied in the use case, the HMI displays the forecast information. All forecast information is potentially relevant to be displayed in the HMI, depending on the needs and preferences of the responsible party.",
+          "source": {
+            "file": "requirements/Requirements_HumanMachineInterface.txt",
+            "start_line": 13,
+            "end_line": 13
+          }
+        },
+        {
+          "id": "human_machine_interface.display_kpis",
+          "kind": "requirement",
+          "text": "The HMI displays KPIs of energy flexible operation. KPIs depend on the use case and can be energy related, production volume related, or other factors.",
+          "source": {
+            "file": "requirements/Requirements_HumanMachineInterface.txt",
+            "start_line": 14,
+            "end_line": 14
+          }
+        },
+        {
+          "id": "human_machine_interface.display_benefits_and_drawbacks",
+          "kind": "requirement",
+          "text": "The HMI should display the benefits and drawbacks of energy flexible operation relevant to the responsible party. Important benefits to display are financial benefits and (if ecological targets and/or ecological reporting are relevant) ecological benefits. Drawbacks should be displayed to obtain a realistic evaluation of energy flexible operation.",
+          "source": {
+            "file": "requirements/Requirements_HumanMachineInterface.txt",
+            "start_line": 15,
+            "end_line": 15
+          }
+        }
+      ]
+    },
+    {
+      "stage_id": "communication",
+      "title": "Communication",
+      "assessment_mode": "requirements",
+      "source_file": "requirements/Requirements_Communication.txt",
+      "source_sha256": "e1512074b67b32b2f68811a16b0183f3c12152ce2d067f3fa68ac5b10736aec0",
+      "entries": [
+        {
+          "id": "communication.section_heading",
+          "kind": "heading",
+          "text": "Communication",
+          "source": {
+            "file": "requirements/Requirements_Communication.txt",
+            "start_line": 1,
+            "end_line": 1
+          }
+        },
+        {
+          "id": "communication.link_scope_context",
+          "kind": "guidance",
+          "text": "The required data exchange links depend on which IT/OT components are required for the specific use case, and which external actors are involved.",
+          "source": {
+            "file": "requirements/Requirements_Communication.txt",
+            "start_line": 2,
+            "end_line": 2
+          }
+        },
+        {
+          "id": "communication.external_actor_exchange",
+          "kind": "requirement",
+          "text": "If an automated use case depends on data from external sources, current data must be retrievable automatically in machine-readable form at the update frequency and availability required by the use case. Manual downloads or static local files are insufficient.",
+          "source": {
+            "file": "requirements/Requirements_Communication.txt",
+            "start_line": 3,
+            "end_line": 3
+          }
+        },
+        {
+          "id": "communication.market_bids",
+          "kind": "requirement",
+          "text": "In use cases actively participating in energy or balancing markets, it must be possible to place and accept bids at applicable market portals (e.g., Day Ahead, Intraday, Grid Services, Peer-to-peer, etc.).",
+          "source": {
+            "file": "requirements/Requirements_Communication.txt",
+            "start_line": 4,
+            "end_line": 4
+          }
+        },
+        {
+          "id": "communication.communicate_load_and_flexibility_forecasts",
+          "kind": "requirement",
+          "text": "If grid operators, aggregators or other external actors require explicit forecasts of load and/or flexibility potentials, it must be possible to communicate load forecasts and flexibility potentials to the relevant external actors.",
+          "source": {
+            "file": "requirements/Requirements_Communication.txt",
+            "start_line": 5,
+            "end_line": 5
+          }
+        },
+        {
+          "id": "communication.receive_grid_operator_calls",
+          "kind": "requirement",
+          "text": "If grid services are to be provided, it must be possible to receive flexibility calls from grid operators.",
+          "source": {
+            "file": "requirements/Requirements_Communication.txt",
+            "start_line": 6,
+            "end_line": 6
+          }
+        },
+        {
+          "id": "communication.receive_aggregator_calls",
+          "kind": "requirement",
+          "text": "If an aggregator or similar service provider is involved in the use case, it must be possible to receive flexibility calls from aggregators or similar service providers.",
+          "source": {
+            "file": "requirements/Requirements_Communication.txt",
+            "start_line": 7,
+            "end_line": 7
+          }
+        },
+        {
+          "id": "communication.internal_component_exchange",
+          "kind": "requirement",
+          "text": "It must be assured at all times, that data can be exchanged between internal IT/OT components such as planning components, execution components, control programs, databases, analytics, and HMIs.",
+          "source": {
+            "file": "requirements/Requirements_Communication.txt",
+            "start_line": 8,
+            "end_line": 8
+          }
+        }
+      ]
+    },
+    {
+      "stage_id": "data_storage",
+      "title": "Data Storage",
+      "assessment_mode": "requirements",
+      "source_file": "requirements/Requirements_DataStorage.txt",
+      "source_sha256": "e2d5a8e4d26da779faca25a26eebc26e94d7470246b78cb68423c2901056a6f2",
+      "entries": [
+        {
+          "id": "data_storage.section_heading",
+          "kind": "heading",
+          "text": "Data Storage",
+          "source": {
+            "file": "requirements/Requirements_DataStorage.txt",
+            "start_line": 1,
+            "end_line": 1
+          }
+        },
+        {
+          "id": "data_storage.support_engineering_and_evaluation",
+          "kind": "requirement",
+          "text": "Data is stored to support the engineering and evaluation of energy flexible operating strategies.",
+          "source": {
+            "file": "requirements/Requirements_DataStorage.txt",
+            "start_line": 2,
+            "end_line": 2
+          }
+        },
+        {
+          "id": "data_storage.planning_model_data",
+          "kind": "requirement",
+          "text": "In proactive approaches, data relevant for the development and evaluation of planning models must be recorded continuously during relevant operating periods and stored persistently. Since planning models need to be evaluated and might need to be updated, the stored data must provide sufficient temporal coverage for repeated model evaluation and updates. Relevant planning-model data primarily comprises operational data characterizing the relationship between the energy consumption and the utility of a resource, such as energy consumption, production volume, process quality indicators, energy generation, and ambient conditions affecting the utility of a resource.",
+          "source": {
+            "file": "requirements/Requirements_DataStorage.txt",
+            "start_line": 3,
+            "end_line": 3
+          }
+        },
+        {
+          "id": "data_storage.operational_planning_data",
+          "kind": "requirement",
+          "text": "In proactive approaches, data relevant for the execution of operational planning must be stored. This includes planning model parameters as well as (depending on the use case) external information such as energy prices, ambient conditions, production demand and time-varying raw material properties.",
+          "source": {
+            "file": "requirements/Requirements_DataStorage.txt",
+            "start_line": 4,
+            "end_line": 4
+          }
+        },
+        {
+          "id": "data_storage.control_program_data",
+          "kind": "requirement",
+          "text": "Data relevant for the engineering and execution of control programs must be stored. This includes process values, manipulated variables, set points, disturbances, switching conditions, and other user commands for control programs.",
+          "source": {
+            "file": "requirements/Requirements_DataStorage.txt",
+            "start_line": 5,
+            "end_line": 5
+          }
+        },
+        {
+          "id": "data_storage.strategy_evaluation_data",
+          "kind": "requirement",
+          "text": "Data relevant for the evaluation of energy-flexible operating strategies must be stored. Depending on the use case, this includes energy consumption, storage, and generation data, as well as production volume, process quality indicators, energy expenditures, other production cost factors, and emissions.",
+          "source": {
+            "file": "requirements/Requirements_DataStorage.txt",
+            "start_line": 6,
+            "end_line": 6
+          }
+        }
+      ]
+    },
+    {
+      "stage_id": "control",
+      "title": "Control",
+      "assessment_mode": "requirements",
+      "source_file": "requirements/Requirements_Control.txt",
+      "source_sha256": "c798949461dabafac487dc0f690c54730ac2c4033a86165ba946c374616680b1",
+      "entries": [
+        {
+          "id": "control.section_heading",
+          "kind": "heading",
+          "text": "Control",
+          "source": {
+            "file": "requirements/Requirements_Control.txt",
+            "start_line": 1,
+            "end_line": 1
+          }
+        },
+        {
+          "id": "control.higher_level_sensor_access",
+          "kind": "requirement",
+          "text": "The control program must facilitate access to sensor readings by higher level IT components such as operational planning or forecast.",
+          "source": {
+            "file": "requirements/Requirements_Control.txt",
+            "start_line": 2,
+            "end_line": 2
+          }
+        },
+        {
+          "id": "control.send_signals_to_actuators",
+          "kind": "requirement",
+          "text": "The control program must facilitate the sending of control signals to actuators.",
+          "source": {
+            "file": "requirements/Requirements_Control.txt",
+            "start_line": 3,
+            "end_line": 3
+          }
+        },
+        {
+          "id": "control.receive_automatic_commands",
+          "kind": "requirement",
+          "text": "If operating plans are to be executed automatically rathar than manually by resource operators, the control program must facilitate the reception of these set points/commands.",
+          "source": {
+            "file": "requirements/Requirements_Control.txt",
+            "start_line": 4,
+            "end_line": 4
+          }
+        },
+        {
+          "id": "control.predict_energy_from_state_and_setpoints",
+          "kind": "requirement",
+          "text": "It must be possible to reliably predict the energy consumption of machines based on the operational state and the set points of the control program, in order to regulate the energy consumption according to an operational plan. In cases where conventional feed forward or feedback control is not sufficient to regulate resources according to the operating plan, advanced process control approaches may need to be pursued.",
+          "source": {
+            "file": "requirements/Requirements_Control.txt",
+            "start_line": 5,
+            "end_line": 5
+          }
+        },
+        {
+          "id": "control.resource_scope_note",
+          "kind": "guidance",
+          "text": "Control program requirements apply to production resources, energy generation resources, energy storage resources and infrastructural resources.",
+          "source": {
+            "file": "requirements/Requirements_Control.txt",
+            "start_line": 6,
+            "end_line": 6
+          }
+        }
+      ]
+    },
+    {
+      "stage_id": "actuators",
+      "title": "Actuators",
+      "assessment_mode": "requirements",
+      "source_file": "requirements/Requirements_Actuators.txt",
+      "source_sha256": "ac1c2df47df9317082af1c04c2fe305aebcc57d41c75c3ed00c7d5b71208c1d1",
+      "entries": [
+        {
+          "id": "actuators.section_heading",
+          "kind": "heading",
+          "text": "Actuators",
+          "source": {
+            "file": "requirements/Requirements_Actuators.txt",
+            "start_line": 1,
+            "end_line": 1
+          }
+        },
+        {
+          "id": "actuators.assessment_layer_note",
+          "kind": "guidance",
+          "text": "Every requirement is assessed at the system layer it addresses. The requirements below concern the actuators themselves, i.e., their ability to receive a control signal and manipulate the resource accordingly. Capabilities located at other layers are assessed by the requirements that own them and must not be re-assessed here.",
+          "source": {
+            "file": "requirements/Requirements_Actuators.txt",
+            "start_line": 2,
+            "end_line": 2
+          }
+        },
+        {
+          "id": "actuators.execute_control_signals",
+          "kind": "requirement",
+          "text": "Actuators must execute control signals received from control devices, thereby manipulating resources to adjust the production rate, energy conversion, and other process and state variables to conform to the operating plan.",
+          "source": {
+            "file": "requirements/Requirements_Actuators.txt",
+            "start_line": 3,
+            "end_line": 3
+          }
+        },
+        {
+          "id": "actuators.use_case_suitability",
+          "kind": "requirement",
+          "text": "Actuators must be suited to the respective use case. High precision use cases requiring a precise realization of operating plans, such as power grid services or intraday market trading, impose stricter requirements on actuators. In such use cases, continuously controllable actuators might be required instead of discretely controlled actuators.",
+          "source": {
+            "file": "requirements/Requirements_Actuators.txt",
+            "start_line": 4,
+            "end_line": 4
+          }
+        }
+      ]
+    }
+  ]
+}

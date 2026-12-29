@@ -1,0 +1,406 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "assessment_comparison",
+  "case_id": "decanter_raw",
+  "session_id": "decanter_live_20260818_001",
+  "catalog_id": "energy-flexibility-requirements",
+  "summary": {
+    "exact_match": false,
+    "expected_requirement_count": 120,
+    "observed_requirement_count": 120,
+    "matched_status_count": 92,
+    "status_accuracy": 0.7666666666666667,
+    "missing_requirement_count": 0,
+    "unexpected_requirement_count": 0,
+    "status_mismatch_count": 28,
+    "strategy_mismatch_count": 0,
+    "artifact_consistency_error_count": 0
+  },
+  "expected_status_distribution": {
+    "fulfilled": 17,
+    "partially_fulfilled": 7,
+    "not_fulfilled": 50,
+    "not_applicable": 46,
+    "unclear": 0
+  },
+  "observed_status_distribution": {
+    "fulfilled": 18,
+    "partially_fulfilled": 13,
+    "not_fulfilled": 40,
+    "not_applicable": 49,
+    "unclear": 0
+  },
+  "confusion_matrix": {
+    "fulfilled": {
+      "fulfilled": 14,
+      "partially_fulfilled": 3,
+      "not_fulfilled": 0,
+      "not_applicable": 0,
+      "unclear": 0
+    },
+    "partially_fulfilled": {
+      "fulfilled": 2,
+      "partially_fulfilled": 3,
+      "not_fulfilled": 2,
+      "not_applicable": 0,
+      "unclear": 0
+    },
+    "not_fulfilled": {
+      "fulfilled": 2,
+      "partially_fulfilled": 6,
+      "not_fulfilled": 34,
+      "not_applicable": 8,
+      "unclear": 0
+    },
+    "not_applicable": {
+      "fulfilled": 0,
+      "partially_fulfilled": 1,
+      "not_fulfilled": 4,
+      "not_applicable": 41,
+      "unclear": 0
+    },
+    "unclear": {
+      "fulfilled": 0,
+      "partially_fulfilled": 0,
+      "not_fulfilled": 0,
+      "not_applicable": 0,
+      "unclear": 0
+    }
+  },
+  "missing_requirement_ids": [],
+  "unexpected_requirement_ids": [],
+  "status_mismatches": [
+    {
+      "requirement_id": "analytics.other_cost_factors",
+      "stage_id": "analytics",
+      "expected_status": "not_applicable",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Fuer das beschriebene System nicht zutreffend.",
+      "observed_rationale": "Logistikkosten sind zwar relevant und dürfen künftig manuell berechnet werden, eine Quantifizierung im Rahmen des flexiblen Betriebs findet aber derzeit noch nicht statt. Andere Faktoren wie Wartungs- oder Personalkosten sind irrelevant."
+    },
+    {
+      "requirement_id": "analytics.real_time",
+      "stage_id": "analytics",
+      "expected_status": "not_applicable",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Fuer das beschriebene System nicht zutreffend.",
+      "observed_rationale": "Da überhaupt keine Soll-Ist-Analysen stattfinden, erfolgt auch keine Echtzeit-Analyse. Zudem liegt kein Hochpräzisions-Use-Case vor (rein manuelles Demo-Konzept)."
+    },
+    {
+      "requirement_id": "communication.internal_component_exchange",
+      "stage_id": "communication",
+      "expected_status": "not_fulfilled",
+      "observed_status": "fulfilled",
+      "expected_rationale": "Aus der Anlagenbeschreibung als nicht erfuellt zu bewerten.",
+      "observed_rationale": "Für das für den Demo-Fall vereinbarte, rein manuelle Betriebskonzept ist die manuelle Übermittlung von Daten durch das Personal ausreichend und explizit akzeptiert. Der Datenaustausch ist über diesen Weg gewährleistet."
+    },
+    {
+      "requirement_id": "data_storage.control_program_data",
+      "stage_id": "data_storage",
+      "expected_status": "fulfilled",
+      "observed_status": "partially_fulfilled",
+      "expected_rationale": "Aus der Anlagenbeschreibung als erfuellt zu bewerten.",
+      "observed_rationale": "Prozessmesswerte, Sollwerte und Aktuatorzustände werden lückenlos historisiert. Eine ereignisbasierte, separate Aufzeichnung von Bedienbefehlen, Störungsmeldungen oder diskreten Schaltbedingungen erfolgt jedoch nicht."
+    },
+    {
+      "requirement_id": "data_storage.operational_planning_data",
+      "stage_id": "data_storage",
+      "expected_status": "not_fulfilled",
+      "observed_status": "partially_fulfilled",
+      "expected_rationale": "Aus der Anlagenbeschreibung als nicht erfuellt zu bewerten.",
+      "observed_rationale": "Während prozessseitige Parameter wie die Schlammqualität erfasst werden, findet keine Speicherung externer Einflussfaktoren (Intraday-Referenzpreise) oder der internen Zulaufprognosen statt."
+    },
+    {
+      "requirement_id": "data_storage.strategy_evaluation_data",
+      "stage_id": "data_storage",
+      "expected_status": "not_fulfilled",
+      "observed_status": "partially_fulfilled",
+      "expected_rationale": "Aus der Anlagenbeschreibung als nicht erfuellt zu bewerten.",
+      "observed_rationale": "Der Stromverbrauch und das Produktvolumen (Trockenschlammaustrag) sind als Datensätze vorhanden. Es fehlen jedoch Daten zu den Logistikkosten, den tatsächlichen Entleerungsmengen der Trockenschlammbehälter sowie der systematischen Erfassung hypothetischer Stromeinsparungen zur Nutzenbewertung."
+    },
+    {
+      "requirement_id": "data_storage.support_engineering_and_evaluation",
+      "stage_id": "data_storage",
+      "expected_status": "not_fulfilled",
+      "observed_status": "partially_fulfilled",
+      "expected_rationale": "Aus der Anlagenbeschreibung als nicht erfuellt zu bewerten.",
+      "observed_rationale": "Das System speichert zwar grundlegende Betriebs- und Produktdaten zur physikalischen Modellbildung des Dekanters, wichtige Daten zur Auswertung der operativen Einsatzplanung und zur finanziellen Nutzenbewertung sind jedoch im System nicht verfügbar."
+    },
+    {
+      "requirement_id": "forecast.downstream_production_volume",
+      "stage_id": "forecast",
+      "expected_status": "not_applicable",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Fuer das beschriebene System nicht zutreffend.",
+      "observed_rationale": "Um die Absicherung der nachgelagerten Trockenschlammbehälter vor den festen Leerungszeiten planerisch zu gewährleisten, fehlt eine vorausschauende Prognose der Behälterfüllstände (bzw. des akkumulierten Schlamm-Produktionsvolumens) zu den Terminen um 08:00, 12:00 und ca. 18:00 Uhr."
+    },
+    {
+      "requirement_id": "forecast.upstream_material_flow",
+      "stage_id": "forecast",
+      "expected_status": "not_fulfilled",
+      "observed_status": "partially_fulfilled",
+      "expected_rationale": "Aus der Anlagenbeschreibung als nicht erfuellt zu bewerten.",
+      "observed_rationale": "Der zu erwartende Zulauf in das Dünnschlammbecken wird von den Bedienern grob abgeschätzt. Diese Prognose erfolgt jedoch rein mental auf Basis persönlicher Erfahrung und wird weder quantifiziert noch aufgezeichnet."
+    },
+    {
+      "requirement_id": "human_machine_interface.display_benefits_and_drawbacks",
+      "stage_id": "human_machine_interface",
+      "expected_status": "not_fulfilled",
+      "observed_status": "not_applicable",
+      "expected_rationale": "Aus der Anlagenbeschreibung als nicht erfuellt zu bewerten.",
+      "observed_rationale": "Eine Live-Visualisierung von Vor- und Nachteilen ist für diesen manuellen Demo-Anwendungsfall nicht relevant, da dem Nutzer eine nachgelagerte, manuelle Auswertung außerhalb der HMI genügt."
+    },
+    {
+      "requirement_id": "human_machine_interface.display_measurements",
+      "stage_id": "human_machine_interface",
+      "expected_status": "fulfilled",
+      "observed_status": "partially_fulfilled",
+      "expected_rationale": "Aus der Anlagenbeschreibung als erfuellt zu bewerten.",
+      "observed_rationale": "Elektrische Leistungsaufnahme und Materialdurchsatz des Dekanters sind sichtbar, die Füllstände der für die zeitliche Verschiebung kritischen Materialspeicher fehlen jedoch."
+    },
+    {
+      "requirement_id": "operational_planning.alternative_plans",
+      "stage_id": "operational_planning",
+      "expected_status": "not_fulfilled",
+      "observed_status": "not_applicable",
+      "expected_rationale": "Aus der Anlagenbeschreibung als nicht erfuellt zu bewerten.",
+      "observed_rationale": "Die Erstellung alternativer Betriebspläne ist für das vorgesehene Betriebskonzept explizit nicht gewünscht und wird nicht benötigt."
+    },
+    {
+      "requirement_id": "operational_planning.create_operating_plan",
+      "stage_id": "operational_planning",
+      "expected_status": "not_fulfilled",
+      "observed_status": "partially_fulfilled",
+      "expected_rationale": "Aus der Anlagenbeschreibung als nicht erfuellt zu bewerten.",
+      "observed_rationale": "Es wird zwar ein informeller Einsatzplan im Voraus erstellt, dieser definiert jedoch keine konkreten Betriebspunkte, Sollwerte oder exakten Zeiten."
+    },
+    {
+      "requirement_id": "operational_planning.ensure_energy_targets",
+      "stage_id": "operational_planning",
+      "expected_status": "not_fulfilled",
+      "observed_status": "not_applicable",
+      "expected_rationale": "Aus der Anlagenbeschreibung als nicht erfuellt zu bewerten.",
+      "observed_rationale": "Es existieren für den Dekanter bzw. Standort keine spezifischen einzuhaltenden Energieziele wie Lastobergrenzen oder Verbrauchsreduktionsvorgaben."
+    },
+    {
+      "requirement_id": "operational_planning.ensure_production_targets",
+      "stage_id": "operational_planning",
+      "expected_status": "partially_fulfilled",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Aus der Anlagenbeschreibung als teilweise erfuellt zu bewerten.",
+      "observed_rationale": "Der aktuelle Planungsprozess sichert das Erreichen der Produktionsziele nicht verlässlich im Voraus ab."
+    },
+    {
+      "requirement_id": "operational_planning.keep_variables_within_limits",
+      "stage_id": "operational_planning",
+      "expected_status": "partially_fulfilled",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Aus der Anlagenbeschreibung als teilweise erfuellt zu bewerten.",
+      "observed_rationale": "Die Einhaltung der Füllstände von Dünnschlammbecken und Trockenschlammbehältern wird nicht im Voraus über den Planungshorizont sichergestellt, sondern im laufenden Betrieb kontrolliert."
+    },
+    {
+      "requirement_id": "operational_planning.multi_objective_weighting",
+      "stage_id": "operational_planning",
+      "expected_status": "not_applicable",
+      "observed_status": "partially_fulfilled",
+      "expected_rationale": "Fuer das beschriebene System nicht zutreffend.",
+      "observed_rationale": "Es werden zwar mehrere Ziele (Stromkosten, Logistikkosten, Start-Stopp-Vermeidung) berücksichtigt, eine formale Gewichtung oder mathematische Abwägung findet jedoch nicht statt."
+    },
+    {
+      "requirement_id": "operational_planning.respect_market_mechanisms",
+      "stage_id": "operational_planning",
+      "expected_status": "not_applicable",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Fuer das beschriebene System nicht zutreffend.",
+      "observed_rationale": "Marktmechanismen des angestrebten Intraday-Marktes (wie 15-Minuten-Intervalle oder Handelsgrenzen) werden in der aktuellen Planung nicht berücksichtigt."
+    },
+    {
+      "requirement_id": "operational_planning.suitable_planning_logic",
+      "stage_id": "operational_planning",
+      "expected_status": "not_fulfilled",
+      "observed_status": "partially_fulfilled",
+      "expected_rationale": "Aus der Anlagenbeschreibung als nicht erfuellt zu bewerten.",
+      "observed_rationale": "Es gibt keine formalisierte oder systemgestützte Planungslogik. Es wird lediglich die informelle, erfahrungsbasierte Logik des Personals genutzt."
+    },
+    {
+      "requirement_id": "planning_model.external_factors",
+      "stage_id": "planning_model",
+      "expected_status": "not_fulfilled",
+      "observed_status": "not_applicable",
+      "expected_rationale": "Aus der Anlagenbeschreibung als nicht erfuellt zu bewerten.",
+      "observed_rationale": "Externe Faktoren wie die Umgebungstemperatur haben keinen Einfluss auf die Ressource; die Schlammeigenschaften (Qualität) werden messtechnisch erfasst, ihr quantitativer Einfluss ist jedoch nicht modellierbar."
+    },
+    {
+      "requirement_id": "planning_model.flexibility_revenue",
+      "stage_id": "planning_model",
+      "expected_status": "not_fulfilled",
+      "observed_status": "not_applicable",
+      "expected_rationale": "Aus der Anlagenbeschreibung als nicht erfuellt zu bewerten.",
+      "observed_rationale": "Es werden keine Netzdienstleistungen oder direkten Flexibilitätsvermarktungen durchgeführt, die Erlöse generieren."
+    },
+    {
+      "requirement_id": "planning_model.maintenance_costs",
+      "stage_id": "planning_model",
+      "expected_status": "not_fulfilled",
+      "observed_status": "not_applicable",
+      "expected_rationale": "Aus der Anlagenbeschreibung als nicht erfuellt zu bewerten.",
+      "observed_rationale": "Instandhaltungskosten verändern sich durch den flexiblen Betrieb nicht relevant und sind keine Zielgröße des Modells."
+    },
+    {
+      "requirement_id": "planning_model.material_costs",
+      "stage_id": "planning_model",
+      "expected_status": "not_fulfilled",
+      "observed_status": "not_applicable",
+      "expected_rationale": "Aus der Anlagenbeschreibung als nicht erfuellt zu bewerten.",
+      "observed_rationale": "Rohstoffkosten (Dünnschlammzulauf) sind nicht variabel bzw. hängen nicht vom flexiblen Betrieb ab."
+    },
+    {
+      "requirement_id": "planning_model.state_durations",
+      "stage_id": "planning_model",
+      "expected_status": "not_fulfilled",
+      "observed_status": "not_applicable",
+      "expected_rationale": "Aus der Anlagenbeschreibung als nicht erfuellt zu bewerten.",
+      "observed_rationale": "Es gibt keine festen minimalen oder maximalen Haltezeiten für die Betriebszustände, die ein Modell berücksichtigen müsste."
+    },
+    {
+      "requirement_id": "sensors.incoming_material_flow_measurement",
+      "stage_id": "sensors",
+      "expected_status": "not_fulfilled",
+      "observed_status": "fulfilled",
+      "expected_rationale": "Aus der Anlagenbeschreibung als nicht erfuellt zu bewerten.",
+      "observed_rationale": "Der Zufluss an Rohschlamm direkt in das Betriebsmittel (Dekanter) wird messtechnisch erfasst."
+    },
+    {
+      "requirement_id": "sensors.process_variable_measurement",
+      "stage_id": "sensors",
+      "expected_status": "partially_fulfilled",
+      "observed_status": "fulfilled",
+      "expected_rationale": "Aus der Anlagenbeschreibung als teilweise erfuellt zu bewerten.",
+      "observed_rationale": "Kritische Prozessgrößen (wie Drehzahlen, Drücke und Temperaturen) werden erfasst und aufgezeichnet."
+    },
+    {
+      "requirement_id": "sensors.state_variable_measurement",
+      "stage_id": "sensors",
+      "expected_status": "partially_fulfilled",
+      "observed_status": "fulfilled",
+      "expected_rationale": "Aus der Anlagenbeschreibung als teilweise erfuellt zu bewerten.",
+      "observed_rationale": "Relevante interne Zustandsparameter für den Betrieb des Dekanters werden gemessen und im PLS protokolliert (die Speicherfüllstände werden hierbei exklusiv über die spezifischen Speicher-Requirements abgedeckt)."
+    },
+    {
+      "requirement_id": "sensors.waste_flow_measurement",
+      "stage_id": "sensors",
+      "expected_status": "fulfilled",
+      "observed_status": "partially_fulfilled",
+      "expected_rationale": "Aus der Anlagenbeschreibung als erfuellt zu bewerten.",
+      "observed_rationale": "Für die Pufferung des Trockenschlamms (Abfallprodukt) gelten verfahrenstechnische Einschränkungen (Entleerungszeiten). Der Zulauf (Trockenschlammaustrag des Dekanters) wird gemessen, der Ablauf (Entleerungsmenge aus den Behältern) wird jedoch nicht messtechnisch erfasst."
+    }
+  ],
+  "strategy_mismatches": [],
+  "artifact_consistency_errors": [],
+  "stage_results": {
+    "sensors": {
+      "expected": 16,
+      "observed": 16,
+      "matched": 12,
+      "status_mismatched": 4,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "operational_planning": {
+      "expected": 10,
+      "observed": 10,
+      "matched": 2,
+      "status_mismatched": 8,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "planning_model": {
+      "expected": 25,
+      "observed": 25,
+      "matched": 20,
+      "status_mismatched": 5,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "execution": {
+      "expected": 6,
+      "observed": 6,
+      "matched": 6,
+      "status_mismatched": 0,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "forecast": {
+      "expected": 10,
+      "observed": 10,
+      "matched": 8,
+      "status_mismatched": 2,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "simulation": {
+      "expected": 3,
+      "observed": 3,
+      "matched": 3,
+      "status_mismatched": 0,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "data_and_information_management": {
+      "expected": 4,
+      "observed": 4,
+      "matched": 4,
+      "status_mismatched": 0,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "analytics": {
+      "expected": 15,
+      "observed": 15,
+      "matched": 13,
+      "status_mismatched": 2,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "human_machine_interface": {
+      "expected": 14,
+      "observed": 14,
+      "matched": 12,
+      "status_mismatched": 2,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "communication": {
+      "expected": 6,
+      "observed": 6,
+      "matched": 5,
+      "status_mismatched": 1,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "data_storage": {
+      "expected": 5,
+      "observed": 5,
+      "matched": 1,
+      "status_mismatched": 4,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "control": {
+      "expected": 4,
+      "observed": 4,
+      "matched": 4,
+      "status_mismatched": 0,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "actuators": {
+      "expected": 2,
+      "observed": 2,
+      "matched": 2,
+      "status_mismatched": 0,
+      "missing": 0,
+      "unexpected": 0
+    }
+  }
+}

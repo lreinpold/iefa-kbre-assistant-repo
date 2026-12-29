@@ -1,0 +1,49 @@
+Aufgabe: {focus}
+
+Du erhältst die Checkliste (Fragen) und Anforderungen (Requirements) der aktuellen Stage, Zusammenfassungen vorheriger Stages sowie das bisherige Gespräch in dieser Stage.
+
+Kontext aus vorherigen Stages (Summaries):
+{stage_summaries}
+
+Aktuelle Stage — Checkliste (Fragen):
+{stage_questions}
+
+Aktuelle Stage — Anforderungen (Requirements):
+{stage_requirements}
+
+Bisheriges Gespräch in dieser Stage:
+{conversation_text}
+
+---
+
+Erstelle den folgenden Abgleich. Halte dich dabei strikt an die oben aufgeführte Checkliste — erfinde keine zusätzlichen Fragen, Follow-ups oder Anforderungen.
+
+
+## 1) Beantwortete Checklisten-Fragen
+Pro beantwortete Frage ein Bullet Point:
+- [Frage sinngemäß] → Antwort: [Kernaussage des Nutzers, max. 1 Satz]
+
+Hinweis: Eine Frage ist „beantwortet", sobald der Nutzer eine inhaltliche Antwort gegeben hat. Eine ausdrückliche Aussage wie „weiß ich nicht", „ist mir nicht bekannt" oder „diese Information ist nicht verfügbar" zählt als vollständige Antwort und wird hier mit der Kernaussage „Information ausdrücklich nicht bekannt/verfügbar" aufgeführt. Wenn die Frage EXPLIZIT aus mehreren Teilfragen besteht, sollen alle Teilfragen beantwortet sein oder ausdrücklich als unbekannt/nicht verfügbar bezeichnet worden sein. WICHTIG: Nicht explizit in der Fragenliste aufgeführte Details werden NICHT abgefragt. Dass theoretisch mehr Detail möglich wäre, macht die Frage NICHT offen.
+
+
+## 2) Offene Checklisten-Fragen
+Nur Fragen aus der Checkliste, die noch nicht gestellt oder vom Nutzer ausweichend, mehrdeutig, widersprüchlich oder unvollständig beantwortet wurden:
+- [Frage sinngemäß] → [Warum offen: noch nicht gestellt / Antwort war ausweichend / etc., max. 1 Satz]
+
+Wenn keine Fragen mehr offen sind, schreibe: „Keine offenen Checklisten-Fragen."
+
+
+## 3) Nicht zutreffende Checklisten-Fragen
+Nur Fragen, die laut Checklisten-Hinweis (z. B. „nur fragen, wenn …") oder aufgrund der bisherigen Nutzerantworten EINDEUTIG nicht relevant sind:
+- [Frage sinngemäß] → [Warum nicht zutreffend, max. 1 Satz "Nutzer hat ausgesagt, dass...", "Summary besagt, dass..."]
+
+Wenn alle Fragen zutreffend sind, schreibe: „Alle Checklisten-Fragen sind zutreffend."
+
+
+## 4) Empfohlene nächste Frage
+Wähle genau EINE Frage aus Abschnitt 2 (offene Fragen), die als nächstes gestellt werden sollte.
+- Formuliere sie nutzerfreundlich auf Deutsch (ein Nicht-Experte muss sie verstehen können).
+- Verweise auf die zugehörige Checklisten-Frage.
+
+Wenn alle Checklisten-Fragen beantwortet oder nicht zutreffend sind, schreibe:
+„Alle Checklisten-Fragen sind abgedeckt. Der Chat-Assistent sollte nun den Requirements Check durchführen (sofern für diese Stage vorgesehen) bzw. zum Fazit übergehen."

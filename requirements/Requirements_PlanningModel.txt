@@ -1,0 +1,27 @@
+Planning Model
+Planning models describe the relationship between the utility of a resource and its energy consumption rate. Utility can be energy generation, production of goods, or the control of process quality indicators. Depending on the kind of utility of the modelled resources, different relationships apply.
+If process quality indicators are relevant for the resource, a planning model must capture the relationship between the process quality indicators and the energy consumption rate of the resource.
+If the resource produces goods, a planning model must capture the relationship between the production rate and the energy consumption rate of the resource.
+If the resource generates energy, a planning model must capture the relationship between the energy generation rate and the energy consumption rate of the resource.
+Planning logic considers the impact of external factors, such as the temperature or raw-material properties, on the utility of resources, if the respective resources are significantly impacted by external factors.
+Planning models may consider discrete operational states of resources, e.g., 'pause', 'operation', 'start-up', 'idle', etc. Typically, operational states only need to be considered if different operational states exert distinct behavior that cannot be expressed by linear equations.
+If discrete operational states are considered, a planning model may need to consider permissible sequences of operational states.
+If discrete operational states are considered, a planning model may need to consider logical or physical conditions for transitions between operational states.
+If discrete operational states are considered, a planning model may need to consider permissible maximum and minimum durations of operational states.
+If the utility of a resource significantly depends on the operating temperature, a planning model may need to consider the thermal dynamics of resources, e.g., the trajectory of the operational temperature in electrolyzers.
+If energy or material storage resources (or relevant storage capacities) exist, a planning model considers the state of charge or filling level of energy and material storage resources.
+If logistic dependencies exist between resources, a planning model considers dependencies between resources, e.g., if the operation of a resource depends on other resources for energy or material supply.
+If it is an explicit goal of the use case to reduce greenhouse gas emissions, a planning model may need to consider the greenhouse gas emissions throughout the planning horizon.
+If the purpose of the operated resources is to produce goods, a planning model must consider the production volume throughout the planning horizon.
+A planning model considers operational boundaries of resources such as maximum and minimum operating points or maximum and minimum charge of storage resources.
+Planning models may need to consider relevant cost factors that determine the overall cost of energy flexible operation. Typically, only those costs need to be considered that are variable during operation, and that differ compared to conventional operational planning.
+If applicable, a planning model may need to consider capital costs. However, these costs typically do not need to be considered for operational planning. Instead, they should be considered in case studies investigating the potential benefits of energy flexible operation.
+If applicable, a planning model may need to consider costs for logistics services such as waste disposal.
+If applicable, a planning model may need to consider revenue from providing flexibility related services such as grid services.
+If applicable, a planning model may need to consider costs for capacity charge. Especially varying capacity charges depending on the operating plan need to be considered.
+If applicable, a planning model may need to consider costs for salaries of employees, especially if additional shifts are added or varying number of employees are required to execute energy flexible operating plans.
+If applicable, a planning model may need to consider costs for emissions.
+If applicable, a planning model may need to consider costs for various production media such as pressurized air.
+If applicable, a planning model may need to consider costs for various raw materials and intermediate products.
+If applicable, a planning model may need to consider costs for various energy carriers.
+If applicable, a planning model may need to consider costs for maintenance of resources. Increased costs for maintenance may occur due to higher frequency in ramping up and ramping down resources.

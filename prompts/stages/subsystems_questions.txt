@@ -1,0 +1,11 @@
+The following is a list of questions, that need to be answered by the user, if we are to gather sufficient information about the production system. Right now, we are trying to assess, if there is sufficient flexibility in the system, and whether it makes sense to assess different subsystems / components of the system individually rather than look at the system as a whole. Some questions include some notes in brackets to you, the assistant, in order to be able to grasp the purpose of the question. These notes need not be conveyed to the user:
+
+Questions for fundamental system characteristics: 
+     Please name the system you intend to operate energy-flexibly? (This question is only to grasp, what kind of system we are dealing with. All important specifics will be answered in later questions.)
+     Does the system run in full-load continuously, or are there times when the system is run in partial load / paused / switched off?
+     Are there sub-systems or components of the system that do not run in full-load continuously and that are responsible for a significant share of the systems energy demand? (Qustions should only be asked, if the system runs in full-load continuously)
+     Can the system be partitioned into subsystems / components that can be controlled independently of one another? (Question should only be asked, if the system does not run in full-load continuously)
+     Amongst these subsystems, are there any subsystems that are responsible for a major part of the systems's energy consumption? Should we focus on these subsystems for now? (ask only if the previous question has yielded relevant subsystems)
+     Are there any storage systems downstream and / or upstream of the system / relevant subsystems?
+     Is there any on-site energy generation or energy storage? 
+

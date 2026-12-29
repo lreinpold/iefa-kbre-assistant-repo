@@ -1,0 +1,1257 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "assessment_artifact",
+  "session_id": "distcol_live_20260727_019fa47c",
+  "case_id": "distillation_column",
+  "catalog_id": "energy-flexibility-requirements",
+  "generation": {
+    "method": "llm_post_hoc",
+    "model": "gpt-5.2",
+    "note": "Transcribed after the interactive run exclusively from the persisted stage summaries; the catalog supplied IDs and schema."
+  },
+  "inputs": [
+    {
+      "kind": "requirement_catalog",
+      "path": "evals/requirements_catalog.json",
+      "sha256": "0c3f3a09c30d5b36ea592f656172de64d8a6096ba69e2b1b146b3d382b42c1ce"
+    },
+    {
+      "kind": "session_log",
+      "path": "logs_v2/session_distcol_live_20260727_019fa47c.jsonl",
+      "sha256": "660f654af9d933a71c63fed0e7d6ef75aff06511643b97d27ad053a581df436d"
+    },
+    {
+      "kind": "state",
+      "path": "logs_v2/state_distcol_live_20260727_019fa47c.json",
+      "sha256": "f12e8ee446022cb76039737ec2e851533d48e91ceea2375e1c7798d34c66de45"
+    },
+    {
+      "kind": "system_description",
+      "path": "docs/distillation_column_desc.txt",
+      "sha256": "b4741c481de2405f5fa73014bfae5c22a758ab7999af53e4786f6a2d60ae669a"
+    }
+  ],
+  "assessments": [
+    {
+      "requirement_id": "sensors.material_storage_fill_level",
+      "stage_id": "sensors",
+      "status": "fulfilled",
+      "rationale": "Bodenbehälter mit Niedrigstandsensor; Produktbehälter mit kontinuierlicher/exakter Füllstandsmessung.",
+      "evidence_quotes": [
+        "sensors.material_storage_fill_level — Erfüllt. Evidenz: Bodenbehälter Niedrigstandsensor; Produktbehälter kontinuierliche/exakte Füllstandsmessung."
+      ]
+    },
+    {
+      "requirement_id": "sensors.process_inherent_storage_state",
+      "stage_id": "sensors",
+      "status": "fulfilled",
+      "rationale": "Thermische Trägheit als relevante Kapazität; Zustand über Kopf- und Sumpftemperatur gemessen.",
+      "evidence_quotes": [
+        "sensors.process_inherent_storage_state — Erfüllt. Evidenz: thermische Trägheit als relevante Kapazität; Zustand über Kopf- und Sumpftemperatur gemessen."
+      ]
+    },
+    {
+      "requirement_id": "sensors.energy_storage_state_of_charge",
+      "stage_id": "sensors",
+      "status": "not_applicable",
+      "rationale": "Keine Energiespeicher vorhanden.",
+      "evidence_quotes": [
+        "sensors.energy_storage_state_of_charge — Nicht anwendbar. Evidenz: keine Energiespeicher vorhanden."
+      ]
+    },
+    {
+      "requirement_id": "sensors.storage_energy_flows",
+      "stage_id": "sensors",
+      "status": "not_applicable",
+      "rationale": "Keine Energiespeicher vorhanden.",
+      "evidence_quotes": [
+        "sensors.storage_energy_flows — Nicht anwendbar. Evidenz: keine Energiespeicher vorhanden."
+      ]
+    },
+    {
+      "requirement_id": "sensors.energy_generation_measurement",
+      "stage_id": "sensors",
+      "status": "not_applicable",
+      "rationale": "Keine Eigenerzeugung vorhanden.",
+      "evidence_quotes": [
+        "sensors.energy_generation_measurement — Nicht anwendbar. Evidenz: keine Eigenerzeugung vorhanden."
+      ]
+    },
+    {
+      "requirement_id": "sensors.energy_consumption_measurement",
+      "stage_id": "sensors",
+      "status": "fulfilled",
+      "rationale": "Elektrische Leistung von Heizung und Hilfsaggregaten wird separat gemessen (mehrstündige Datensätze).",
+      "evidence_quotes": [
+        "sensors.energy_consumption_measurement — Erfüllt. Evidenz: elektrische Leistung von Heizung und Hilfsaggregaten wird separat gemessen (mehrstündige Datensätze)."
+      ]
+    },
+    {
+      "requirement_id": "sensors.waste_flow_measurement",
+      "stage_id": "sensors",
+      "status": "not_applicable",
+      "rationale": "Keine relevanten Abfall-/Reststoffströme und keine entsprechenden Constraints im Testfall.",
+      "evidence_quotes": [
+        "sensors.waste_flow_measurement — Nicht anwendbar. Evidenz: keine relevanten Abfall-/Reststoffströme und keine entsprechenden Constraints im Testfall."
+      ]
+    },
+    {
+      "requirement_id": "sensors.incoming_material_flow_measurement",
+      "stage_id": "sensors",
+      "status": "not_applicable",
+      "rationale": "Innerhalb des täglichen Horizonts kein kontinuierlicher Zulaufstrom; Bodenbehälter startet mit 1,5 l, Befüllung zwischen Horizonten; Verfügbarkeit über Modellzustand + Niedrigstandsensor abgesichert.",
+      "evidence_quotes": [
+        "sensors.incoming_material_flow_measurement — Nicht anwendbar (für den Demo-Use-Case). Evidenz: innerhalb des täglichen Horizonts kein kontinuierlicher Zulaufstrom; Bodenbehälter startet mit 1,5 l, Befüllung zwischen Horizonten; relevante Verfügbarkeit über Modellzustand + Niedrigstandsensor abgesichert."
+      ]
+    },
+    {
+      "requirement_id": "sensors.product_flow_measurement",
+      "stage_id": "sensors",
+      "status": "fulfilled",
+      "rationale": "Produzierte Menge/Rate wird aus kontinuierlicher exakter Füllstandsmessung des Produktbehälters abgeleitet.",
+      "evidence_quotes": [
+        "sensors.product_flow_measurement — Erfüllt. Evidenz: produzierte Menge/Rate wird aus kontinuierlicher exakter Füllstandsmessung des Produktbehälters abgeleitet."
+      ]
+    },
+    {
+      "requirement_id": "sensors.actuator_position_tracking",
+      "stage_id": "sensors",
+      "status": "fulfilled",
+      "rationale": "Heizung Ein/Aus und Hilfsaggregate Ein/Aus werden getrackt (Pumpe/Mischer/Kühlung gemeinsam über Hilfsaggregat-Variable).",
+      "evidence_quotes": [
+        "sensors.actuator_position_tracking — Erfüllt. Evidenz: Heizung Ein/Aus und Hilfsaggregate Ein/Aus werden getrackt (Pumpe/Mischer/Kühlung gemeinsam über Hilfsaggregat-Variable)."
+      ]
+    },
+    {
+      "requirement_id": "sensors.process_variable_measurement",
+      "stage_id": "sensors",
+      "status": "fulfilled",
+      "rationale": "Messung von Kopf- und Sumpftemperatur sowie relevanter Füllstände (insb. Produktbehälter).",
+      "evidence_quotes": [
+        "sensors.process_variable_measurement — Erfüllt. Evidenz: Messung von Kopf- und Sumpftemperatur sowie relevanter Füllstände (insb. Produktbehälter)."
+      ]
+    },
+    {
+      "requirement_id": "sensors.state_variable_measurement",
+      "stage_id": "sensors",
+      "status": "fulfilled",
+      "rationale": "Niedrigstand Bodenbehälter (binär) und Produktfüllstand (kontinuierlich) sowie relevante Schaltzustände werden erfasst.",
+      "evidence_quotes": [
+        "sensors.state_variable_measurement — Erfüllt. Evidenz: Niedrigstand Bodenbehälter (binär) und Produktfüllstand (kontinuierlich) sowie relevante Schaltzustände werden erfasst."
+      ]
+    },
+    {
+      "requirement_id": "sensors.grid_state_measurement",
+      "stage_id": "sensors",
+      "status": "not_applicable",
+      "rationale": "Keine Netzdienstleistungen vorgesehen.",
+      "evidence_quotes": [
+        "sensors.grid_state_measurement — Nicht anwendbar. Evidenz: keine Netzdienstleistungen vorgesehen."
+      ]
+    },
+    {
+      "requirement_id": "sensors.other_physical_quantity_measurement",
+      "stage_id": "sensors",
+      "status": "fulfilled",
+      "rationale": "Als relevant benannte Größen sind gemessen/getrackt: Kopf-/Sumpftemperatur, Füllstände, elektrische Leistung, Schaltzustände, Raumtemperatur; weitere Größen (Druck/Ventile/weitere Temperaturen) sind nicht als erforderlich für den Use Case ausgewiesen.",
+      "evidence_quotes": [
+        "sensors.other_physical_quantity_measurement — Erfüllt. Evidenz: als relevant benannte Größen sind gemessen/getrackt: Kopf-/Sumpftemperatur, Füllstände, elektrische Leistung, Schaltzustände, Raumtemperatur; weitere Größen (Druck/Ventile/weitere Temperaturen) sind nicht als erforderlich für den Use Case ausgewiesen."
+      ]
+    },
+    {
+      "requirement_id": "sensors.material_quality_measurement",
+      "stage_id": "sensors",
+      "status": "not_applicable",
+      "rationale": "Wasserqualität konstant und nicht relevant; Anfangstemperatur im Demo bewusst als fixer Modelleingang (20°C) statt Messung.",
+      "evidence_quotes": [
+        "sensors.material_quality_measurement — Nicht anwendbar (für den Demo-Use-Case). Evidenz: Wasserqualität konstant und nicht relevant; Anfangstemperatur im Demo bewusst als fixer Modelleingang (20°C) statt Messung."
+      ]
+    },
+    {
+      "requirement_id": "sensors.ambient_condition_measurement",
+      "stage_id": "sensors",
+      "status": "fulfilled",
+      "rationale": "Labor-Raumtemperatur wird (manuell) gemessen.",
+      "evidence_quotes": [
+        "sensors.ambient_condition_measurement — Erfüllt. Evidenz: Labor-Raumtemperatur wird (manuell) gemessen."
+      ]
+    },
+    {
+      "requirement_id": "operational_planning.create_operating_plan",
+      "stage_id": "operational_planning",
+      "status": "fulfilled",
+      "rationale": "Proaktiv wird ein 24‑h‑Betriebsplan erstellt; er definiert wie (Ein/Aus-Betriebszustände) und wann betrieben wird und wird per OPC UA an die SPS übergeben.",
+      "evidence_quotes": [
+        "Es wird proaktiv ein 24‑h‑Betriebsplan (Operating Plan) erstellt",
+        "Plan definiert Betriebszustände als Ein/Aus (für Heizung/Hilfsaggregate) zu festen Ausführungszeiten.",
+        "Übergabe zur Ausführung erfolgt per OPC UA in die SPS/PLC, die den Plan zeitbasiert ausführt."
+      ]
+    },
+    {
+      "requirement_id": "operational_planning.respect_market_mechanisms",
+      "stage_id": "operational_planning",
+      "status": "not_applicable",
+      "rationale": "Im Demo erfolgt keine reale Marktbeteiligung/kein Trading/keine reale Beschaffung; Intraday-Preise dienen nur als exogenes Eingangssignal (hypothetischer Tarif).",
+      "evidence_quotes": [
+        "Nicht zutreffend im Demo, da keine reale Marktbeteiligung/kein Trading/keine reale Beschaffung erfolgt; Intraday-Preise dienen nur als exogenes Eingangssignal (hypothetischer Tarif)."
+      ]
+    },
+    {
+      "requirement_id": "operational_planning.ensure_production_targets",
+      "stage_id": "operational_planning",
+      "status": "fulfilled",
+      "rationale": "Produktionsvorgabe 480 ml Destillat in 24 h wird im Planungsansatz als Vorgabe/Constraint berücksichtigt und durch den Plan eingehalten.",
+      "evidence_quotes": [
+        "Betriebsplan berücksichtigt ein Produktionsziel: 480 ml Destillat innerhalb von 24 h (als Vorgabe/Constraint).",
+        "Produktionsvorgabe 480 ml Destillat in 24 h wird im Planungsansatz als Vorgabe/Constraint berücksichtigt und durch den Plan eingehalten."
+      ]
+    },
+    {
+      "requirement_id": "operational_planning.ensure_energy_targets",
+      "stage_id": "operational_planning",
+      "status": "not_applicable",
+      "rationale": "Es existieren im Demo keine entsprechenden Energieumwandlungsziele (kein Peak‑Shaving, keine Anschluss-/Leistungsgrenze, kein Leistungspreis).",
+      "evidence_quotes": [
+        "Energieumwandlungsziele: Es existieren im Demo keine entsprechenden Ziele (z. B. kein Peak-Shaving, keine vertragliche Anschluss-/Leistungsgrenze, kein Leistungspreis), daher kein diesbezügliches Ziel abzusichern."
+      ]
+    },
+    {
+      "requirement_id": "operational_planning.keep_variables_within_limits",
+      "stage_id": "operational_planning",
+      "status": "fulfilled",
+      "rationale": "Zulässige Temperatur- und Füllstandsgrenzen werden im Planungsansatz/Planungsmodell berücksichtigt.",
+      "evidence_quotes": [
+        "Temperatur- und Füllstandsgrenzen (zulässige Bereiche) werden im Planungsansatz/Planungsmodell berücksichtigt."
+      ]
+    },
+    {
+      "requirement_id": "operational_planning.optimize_target_quantity",
+      "stage_id": "operational_planning",
+      "status": "fulfilled",
+      "rationale": "Es wird kostenoptimiert (Ziel: Energiekostenminimierung) auf Basis des Intraday-Preissignals; Ergebnis ist ein kostenoptimierter Betriebsplan.",
+      "evidence_quotes": [
+        "Es wird ein Algorithmus zur Kostenoptimierung genutzt (Ziel: Energiekostenminimierung auf Basis Intraday-Preissignal).",
+        "Es wird kostenoptimiert (Ziel: Energiekostenminimierung) auf Basis des Intraday-Preissignals; Ergebnis ist ein kostenoptimierter Betriebsplan."
+      ]
+    },
+    {
+      "requirement_id": "operational_planning.suitable_planning_logic",
+      "stage_id": "operational_planning",
+      "status": "fulfilled",
+      "rationale": "Es gibt ein definiertes Optimierungs-/Planungsmodell, das den Betriebsplan erzeugt.",
+      "evidence_quotes": [
+        "Es existiert ein definiertes Optimierungs-/Planungsmodell, das den kostenoptimierten Plan erzeugt.",
+        "Es gibt ein definiertes Optimierungs-/Planungsmodell, das den Betriebsplan erzeugt."
+      ]
+    },
+    {
+      "requirement_id": "operational_planning.multi_objective_weighting",
+      "stage_id": "operational_planning",
+      "status": "not_applicable",
+      "rationale": "Es wird kein Multi-Objective verfolgt; genannt ist nur das Ziel Kosten.",
+      "evidence_quotes": [
+        "Nicht vorhanden; es wird nur ein Ziel (Kosten) optimiert, keine gleichzeitige Optimierung von z. B. Kosten und CO₂, daher keine Gewichtung nötig.",
+        "Es wird kein Multi-Objective verfolgt; genannt ist nur das Ziel Kosten."
+      ]
+    },
+    {
+      "requirement_id": "operational_planning.replanning",
+      "stage_id": "operational_planning",
+      "status": "partially_fulfilled",
+      "rationale": "Re-Planung ist möglich, aber nicht systemintegriert automatisiert; sie wird manuell angestoßen und ist mit erheblichem manuellem Aufwand verbunden (Implementierungslücke gegenüber dem Zielbild „vollständig automatisiert“).",
+      "evidence_quotes": [
+        "Re-Planung ist technisch möglich, aber aktuell nicht systemintegriert automatisiert; sie kann manuell angestoßen werden und erfordert erheblichen manuellen Aufwand (Implementierungslücke gegenüber Zielbild „vollständig automatisiert“)."
+      ]
+    },
+    {
+      "requirement_id": "operational_planning.alternative_plans",
+      "stage_id": "operational_planning",
+      "status": "not_applicable",
+      "rationale": "Operator-Auswahl zwischen Optionen ist im Demo nicht vorgesehen; es wird genau ein kostenoptimierter Plan erzeugt (keine Alternativen).",
+      "evidence_quotes": [
+        "Alternative Betriebspläne zur Auswahl: Nein; es wird genau ein kostenoptimierter Betriebsplan erzeugt; keine alternativen Fahrpläne (Plan A/Plan B) im Demo.",
+        "Operator-Auswahl zwischen Optionen ist im Demo nicht vorgesehen; es wird genau ein kostenoptimierter Plan erzeugt (keine Alternativen)."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.process_quality_relationship",
+      "stage_id": "planning_model",
+      "status": "not_applicable",
+      "rationale": "Keine relevanten Prozessqualitätsindikatoren für den Use Case; Wasserqualität als konstant/nicht relevant angenommen.",
+      "evidence_quotes": [
+        "planning_model.process_quality_relationship — Nicht anwendbar.",
+        "Begründung/Evidenz: Keine relevanten Prozessqualitätsindikatoren für den Use Case; Wasserqualität als konstant/nicht relevant angenommen."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.production_rate_relationship",
+      "stage_id": "planning_model",
+      "status": "fulfilled",
+      "rationale": "Produktionsrate ist temperaturabhängig (erst >90\f\n0\f am Kopf positiv) und thermische Dynamik/Temperaturtrajektorien sowie Heiz-/Schaltlogik sind im Modell, womit der Zusammenhang Produktion ↔ Energieverbrauch abgebildet ist.",
+      "evidence_quotes": [
+        "planning_model.production_rate_relationship — Erfüllt.",
+        "Begründung/Evidenz: Produktionsrate ist temperaturabhängig (erst >90\f\n0\f am Kopf positiv) und thermische Dynamik/Temperaturtrajektorien sowie Heiz-/Schaltlogik sind im Modell, womit der Zusammenhang Produktion ↔ Energieverbrauch abgebildet ist."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.energy_generation_relationship",
+      "stage_id": "planning_model",
+      "status": "not_applicable",
+      "rationale": "Destillationskolonne erzeugt keine Energie; keine Eigenerzeugung.",
+      "evidence_quotes": [
+        "planning_model.energy_generation_relationship — Nicht anwendbar.",
+        "Begründung/Evidenz: Destillationskolonne erzeugt keine Energie; keine Eigenerzeugung."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.external_factors",
+      "stage_id": "planning_model",
+      "status": "fulfilled",
+      "rationale": "Raumtemperatur wird als Modelleingang ber\f\n0\f\f\n0\fcksichtigt (Standardtest fix 20\f\n0\f; sonst als vorgegebene, sehr ungenaue Prognosekurve).",
+      "evidence_quotes": [
+        "planning_model.external_factors — Erfüllt.",
+        "Begründung/Evidenz: Raumtemperatur wird als Modelleingang berücksichtigt (Standardtest fix 20\f\n0\f; sonst als vorgegebene, sehr ungenaue Prognosekurve)."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.discrete_operational_states",
+      "stage_id": "planning_model",
+      "status": "fulfilled",
+      "rationale": "Diskrete Betriebszustände werden modelliert (Ein/Aus-Plan; Zustandsfolge inkl. Aufheizen/Betrieb/Abk\f\n0\fühl\f\n0\fen).",
+      "evidence_quotes": [
+        "planning_model.discrete_operational_states — Erfüllt.",
+        "Begründung/Evidenz: Diskrete Betriebszustände werden modelliert (Ein/Aus-Plan; Zustandsfolge inkl. Aufheizen/Betrieb/Abkühlen)."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.state_sequences",
+      "stage_id": "planning_model",
+      "status": "fulfilled",
+      "rationale": "Feste zulässige Zustandsfolge ist im Modell abgebildet.",
+      "evidence_quotes": [
+        "planning_model.state_sequences — Erfüllt.",
+        "Begründung/Evidenz: Feste zulässige Zustandsfolge ist im Modell abgebildet."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.transition_conditions",
+      "stage_id": "planning_model",
+      "status": "fulfilled",
+      "rationale": "Transition-Logik im Sinne der festen Zustandsfolge plus 30\f\n0\f\f\n0\fmin Aufheizdauer; Nutzerpr\f\n0\fäzisierung: keine weiteren Transition-Constraints (90\f\n0\f \f\n0\fist Teil der Produktionsratenfunktion, nicht Transition-Bedingung).",
+      "evidence_quotes": [
+        "planning_model.transition_conditions — Erfüllt.",
+        "Begründung/Evidenz: Transition-Logik im Sinne der **festen Zustandsfolge** plus **30\f\n0\fmin Aufheizdauer**; Nutzerpräzisierung: keine weiteren Transition-Constraints (90\f\n0\f ist Teil der Produktionsratenfunktion, nicht Transition-Bedingung)."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.state_durations",
+      "stage_id": "planning_model",
+      "status": "fulfilled",
+      "rationale": "30\f\n0\f\f\n0\fmin Aufheizdauer als Zustandsdauer ist fest vorgegeben und berücksichtigt; darüber hinaus keine weiteren Dauerrestriktionen genannt.",
+      "evidence_quotes": [
+        "planning_model.state_durations — Erfüllt.",
+        "Begründung/Evidenz: **30\f\n0\fmin Aufheizdauer** als Zustandsdauer ist fest vorgegeben und berücksichtigt; darüber hinaus keine weiteren Dauerrestriktionen genannt."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.thermal_dynamics",
+      "stage_id": "planning_model",
+      "status": "fulfilled",
+      "rationale": "Thermische Dynamik/Temperaturtrajektorien sind explizit Bestandteil des Modells.",
+      "evidence_quotes": [
+        "planning_model.thermal_dynamics — Erfüllt.",
+        "Begründung/Evidenz: Thermische Dynamik/Temperaturtrajektorien sind explizit Bestandteil des Modells."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.storage_state",
+      "stage_id": "planning_model",
+      "status": "fulfilled",
+      "rationale": "Füllstands-/Kapazitätsgrenzen der Materialpuffer (Upstream/Downstream-Behälter) werden im Modell als Constraints/operative Grenzen berücksichtigt.",
+      "evidence_quotes": [
+        "planning_model.storage_state — Erfüllt.",
+        "Begründung/Evidenz: Füllstands-/Kapazitätsgrenzen der Materialpuffer (Upstream/Downstream-Behälter) werden im Modell als Constraints/operative Grenzen berücksichtigt."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.logistic_dependencies",
+      "stage_id": "planning_model",
+      "status": "not_applicable",
+      "rationale": "Keine logistischen Abhängigkeiten zu anderen Ressourcen/Prozessen vorhanden.",
+      "evidence_quotes": [
+        "planning_model.logistic_dependencies — Nicht anwendbar.",
+        "Begründung/Evidenz: Keine logistischen Abhängigkeiten zu anderen Ressourcen/Prozessen vorhanden."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.greenhouse_gas_emissions",
+      "stage_id": "planning_model",
+      "status": "not_applicable",
+      "rationale": "CO₂-Reduktion/ökologische Berichterstattung ist kein Ziel; Emissionen werden nicht modelliert.",
+      "evidence_quotes": [
+        "planning_model.greenhouse_gas_emissions — Nicht anwendbar.",
+        "Begründung/Evidenz: CO₂-Reduktion/ökologische Berichterstattung ist kein Ziel; Emissionen werden nicht modelliert."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.production_volume",
+      "stage_id": "planning_model",
+      "status": "fulfilled",
+      "rationale": "Produktionsvorgabe 480\f\n0\f\f\n0\fml/24\f\n0\fh wird im Planungshorizont berücksichtigt.",
+      "evidence_quotes": [
+        "planning_model.production_volume — Erfüllt.",
+        "Begründung/Evidenz: Produktionsvorgabe **480\f\n0\fml/24\f\n0\fh** wird im Planungshorizont berücksichtigt."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.operational_boundaries",
+      "stage_id": "planning_model",
+      "status": "fulfilled",
+      "rationale": "Temperatur- und Füllstandsgrenzen sind im Modell enthalten.",
+      "evidence_quotes": [
+        "planning_model.operational_boundaries — Erfüllt.",
+        "Begründung/Evidenz: Temperatur- und Füllstandsgrenzen sind im Modell enthalten."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.relevant_variable_costs",
+      "stage_id": "planning_model",
+      "status": "fulfilled",
+      "rationale": "Für den Demo-Use-Case wird nur Strom als variable Kostenkomponente optimiert; andere Kosten sind bewusst konstant/irrelevant gesetzt.",
+      "evidence_quotes": [
+        "planning_model.relevant_variable_costs — Erfüllt.",
+        "Begründung/Evidenz: Für den Demo-Use-Case wird **nur Strom** als variable Kostenkomponente optimiert; andere Kosten sind bewusst konstant/irrelevant gesetzt."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.capital_costs",
+      "stage_id": "planning_model",
+      "status": "not_applicable",
+      "rationale": "Lebensdauer/Verschleiß/Kapitalaspekte werden im Demo als konstant/irrelevant behandelt und nicht modelliert.",
+      "evidence_quotes": [
+        "planning_model.capital_costs — Nicht anwendbar.",
+        "Begründung/Evidenz: Lebensdauer/Verschleiß/Kapitalaspekte werden im Demo als konstant/irrelevant behandelt und nicht modelliert."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.logistics_costs",
+      "stage_id": "planning_model",
+      "status": "not_applicable",
+      "rationale": "Logistik-/Entsorgungskosten im Demo konstant/irrelevant; nicht im Modell.",
+      "evidence_quotes": [
+        "planning_model.logistics_costs — Nicht anwendbar.",
+        "Begründung/Evidenz: Logistik-/Entsorgungskosten im Demo konstant/irrelevant; nicht im Modell."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.flexibility_revenue",
+      "stage_id": "planning_model",
+      "status": "not_applicable",
+      "rationale": "Keine Netzdienstleistungen/Vermarktung/Trading im Demo; keine Erlösmodellierung.",
+      "evidence_quotes": [
+        "planning_model.flexibility_revenue — Nicht anwendbar.",
+        "Begründung/Evidenz: Keine Netzdienstleistungen/Vermarktung/Trading im Demo; keine Erlösmodellierung."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.capacity_charges",
+      "stage_id": "planning_model",
+      "status": "not_applicable",
+      "rationale": "Kein Leistungspreis/keine Capacity Charges relevant im Demo; daher nicht modelliert.",
+      "evidence_quotes": [
+        "planning_model.capacity_charges — Nicht anwendbar.",
+        "Begründung/Evidenz: Kein Leistungspreis/keine Capacity Charges relevant im Demo; daher nicht modelliert."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.salary_costs",
+      "stage_id": "planning_model",
+      "status": "not_applicable",
+      "rationale": "Personalkosten gelten als konstant/irrelevant; nicht modelliert.",
+      "evidence_quotes": [
+        "planning_model.salary_costs — Nicht anwendbar.",
+        "Begründung/Evidenz: Personalkosten gelten als konstant/irrelevant; nicht modelliert."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.emission_costs",
+      "stage_id": "planning_model",
+      "status": "not_applicable",
+      "rationale": "Emissionen/CO₂ nicht relevant; daher keine Emissionskosten im Modell.",
+      "evidence_quotes": [
+        "planning_model.emission_costs — Nicht anwendbar.",
+        "Begründung/Evidenz: Emissionen/CO₂ nicht relevant; daher keine Emissionskosten im Modell."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.production_media_costs",
+      "stage_id": "planning_model",
+      "status": "not_applicable",
+      "rationale": "Weitere Produktionsmedienkosten (z.\f\n0\f\f\n0\fB. Druckluft) gelten als konstant/irrelevant; nicht modelliert.",
+      "evidence_quotes": [
+        "planning_model.production_media_costs — Nicht anwendbar.",
+        "Begründung/Evidenz: Weitere Produktionsmedienkosten (z.\f\n0\fB. Druckluft) gelten als konstant/irrelevant; nicht modelliert."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.material_costs",
+      "stage_id": "planning_model",
+      "status": "not_applicable",
+      "rationale": "Wasser/Rohstoffkosten gelten als konstant/irrelevant; nicht modelliert.",
+      "evidence_quotes": [
+        "planning_model.material_costs — Nicht anwendbar.",
+        "Begründung/Evidenz: Wasser/Rohstoffkosten gelten als konstant/irrelevant; nicht modelliert."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.energy_carrier_costs",
+      "stage_id": "planning_model",
+      "status": "fulfilled",
+      "rationale": "Energieträgerkosten werden für Strom über die Intraday-Preiszeitreihe im Modell berücksichtigt (weitere Energieträger nicht relevant).",
+      "evidence_quotes": [
+        "planning_model.energy_carrier_costs — Erfüllt.",
+        "Begründung/Evidenz: Energieträgerkosten werden für **Strom** über die Intraday-Preiszeitreihe im Modell berücksichtigt (weitere Energieträger nicht relevant)."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.maintenance_costs",
+      "stage_id": "planning_model",
+      "status": "not_applicable",
+      "rationale": "Wartung/Instandhaltung sowie Verschleiß/Lebensdauer werden im Demo als konstant/irrelevant behandelt und nicht berücksichtigt.",
+      "evidence_quotes": [
+        "planning_model.maintenance_costs — Nicht anwendbar.",
+        "Begründung/Evidenz: Wartung/Instandhaltung sowie Verschleiß/Lebensdauer werden im Demo als konstant/irrelevant behandelt und nicht berücksichtigt."
+      ]
+    },
+    {
+      "requirement_id": "execution.replan_or_internal_flex_call",
+      "stage_id": "execution",
+      "status": "not_fulfilled",
+      "rationale": "Keine automatische Abweichungserkennung, daher kein automatischer Replan-Trigger; Re‑Optimierung nur manuell und aufwändig. Zudem keine internen Flexibilitätsabrufe/keine Flexibilitätsverteilung bei Abweichungen („Man bleibt beim bestehenden Fahrplan oder stößt die Re-Optimierung manuell an.“).",
+      "evidence_quotes": [
+        "Abweichungen zwischen Fahrplan und Ist-Betrieb werden derzeit nicht automatisch erkannt, daher wird keine Neuplanung automatisch ausgelöst.",
+        "Eine Re‑Optimierung/Neuplanung ist nur manuell möglich und aktuell aufwändig.",
+        "Es gibt keine internen Flexibilitätsabrufe und keine separate Flexibilitätsverteilung auf Basis von Abweichungen; bei Abweichungen bleibt man beim bestehenden Fahrplan oder stößt manuell eine Re‑Optimierung an."
+      ]
+    },
+    {
+      "requirement_id": "execution.distribute_reactive_flex_calls",
+      "stage_id": "execution",
+      "status": "not_applicable",
+      "rationale": "Use Case ist proaktiv mit 24‑h‑Fahrplan; keine externen/reaktiven Flexibilitätsabrufe (keine Netzdienstleistungen im Demo).",
+      "evidence_quotes": [
+        "Reaktiver Ansatz / externe Flexibilitätsabrufe: Für den Demo-Use-Case nicht zutreffend (keine Netzdienstleistungen/keine externen Flexibilitätsabrufe im Scope).",
+        "Use Case ist proaktiv mit 24‑h‑Fahrplan; keine externen/reaktiven Flexibilitätsabrufe (keine Netzdienstleistungen im Demo)."
+      ]
+    },
+    {
+      "requirement_id": "execution.generate_accurate_control_commands",
+      "stage_id": "execution",
+      "status": "fulfilled",
+      "rationale": "Steuer-/Schaltbefehle werden aus dem Fahrplan als Ein/Aus‑Sollwerte erzeugt und zur Realisierung des Plans genutzt; alle relevanten Fahrplanwerte werden per OPC UA in die SPS/PLC geschrieben und ausgeführt.",
+      "evidence_quotes": [
+        "Steuer-/Schaltbefehle werden aus dem Fahrplan als Ein/Aus‑Sollwerte erzeugt und zur Realisierung des Plans genutzt („alle relevanten Fahrplanwerte … direkt per OPC UA … geschrieben und … ausgeführt“).",
+        "Relevante Fahrplanwerte (Ein/Aus‑Sollwerte für Heizung und Hilfsaggregate) werden zu festgelegten Zeitpunkten per OPC UA direkt in die SPS/PLC geschrieben."
+      ]
+    },
+    {
+      "requirement_id": "execution.automate_control_command_generation",
+      "stage_id": "execution",
+      "status": "fulfilled",
+      "rationale": "Automatisierte Übergabe der Sollwerte während der Laufzeit; Operator nur optional zur vorgelagerten Aufsicht/Freigabe.",
+      "evidence_quotes": [
+        "Übergabe/„Befehlerzeugung“ und zeitliche Ausführung sind automatisiert; eine menschliche Fahrplanfreigabe kann vorgelagert als reine Aufsicht erfolgen.",
+        "Automatisierte Übergabe der Sollwerte während der Laufzeit; Operator nur optional zur vorgelagerten Aufsicht/Freigabe."
+      ]
+    },
+    {
+      "requirement_id": "execution.send_commands_to_control_system",
+      "stage_id": "execution",
+      "status": "fulfilled",
+      "rationale": "Sollwerte werden per OPC UA direkt in die SPS/PLC geschrieben.",
+      "evidence_quotes": [
+        "Sollwerte werden per OPC UA direkt in die SPS/PLC geschrieben."
+      ]
+    },
+    {
+      "requirement_id": "execution.send_commands_at_appropriate_times",
+      "stage_id": "execution",
+      "status": "fulfilled",
+      "rationale": "Sollwerte werden zu den festgelegten Zeitpunkten geschrieben und von der SPS zeitbasiert ausgeführt.",
+      "evidence_quotes": [
+        "Sollwerte werden zu den festgelegten Zeitpunkten geschrieben und von der SPS zeitbasiert ausgeführt.",
+        "Relevante Fahrplanwerte (Ein/Aus‑Sollwerte für Heizung und Hilfsaggregate) werden zu festgelegten Zeitpunkten per OPC UA direkt in die SPS/PLC geschrieben.",
+        "Die SPS/PLC führt die Sollwerte zeitbasiert aus."
+      ]
+    },
+    {
+      "requirement_id": "forecast.market_participation_load",
+      "stage_id": "forecast",
+      "status": "not_applicable",
+      "rationale": "Demo nutzt Intraday-Preise nur als exogenes Signal; keine aktive Teilnahme an Energie-/Regelenergiemärkten (keine Marktbeteiligung/kein Trading).",
+      "evidence_quotes": [
+        "Demo nutzt Intraday-Preise nur als exogenes Signal; **keine aktive Teilnahme an Energie-/Regelenergiemärkten** (keine Marktbeteiligung/kein Trading)."
+      ]
+    },
+    {
+      "requirement_id": "forecast.self_generation_load",
+      "stage_id": "forecast",
+      "status": "not_applicable",
+      "rationale": "Keine Eigenerzeugung am Testsystem/Standort im Scope; Use Case ist nicht „Eigenverbrauchsmaximierung“.",
+      "evidence_quotes": [
+        "**Keine Eigenerzeugung** am Testsystem/Standort im Scope; Use Case ist nicht „Eigenverbrauchsmaximierung“."
+      ]
+    },
+    {
+      "requirement_id": "forecast.peak_load_shaving_load",
+      "stage_id": "forecast",
+      "status": "not_applicable",
+      "rationale": "Peak Load Shaving ist explizit kein Ziel (kein Leistungspreis/keine Spitzenlastgrenze im Demo).",
+      "evidence_quotes": [
+        "**Peak Load Shaving ist explizit kein Ziel** (kein Leistungspreis/keine Spitzenlastgrenze im Demo)."
+      ]
+    },
+    {
+      "requirement_id": "forecast.external_actor_load",
+      "stage_id": "forecast",
+      "status": "not_applicable",
+      "rationale": "Keine externen Akteure genannt, die Lastprognosen anfordern; Betrieb als internes Demo-Setup.",
+      "evidence_quotes": [
+        "**Keine externen Akteure** genannt, die Lastprognosen anfordern; Betrieb als internes Demo-Setup."
+      ]
+    },
+    {
+      "requirement_id": "forecast.variable_renewable_generation",
+      "stage_id": "forecast",
+      "status": "not_applicable",
+      "rationale": "Keine variable erneuerbare Eigenerzeugung (kein PV/BHKW etc.).",
+      "evidence_quotes": [
+        "**Keine variable erneuerbare Eigenerzeugung** (kein PV/BHKW etc.)."
+      ]
+    },
+    {
+      "requirement_id": "forecast.energy_and_market_prices",
+      "stage_id": "forecast",
+      "status": "fulfilled",
+      "rationale": "Nutzung einer 24‑h Intraday‑Preiszeitreihe für zukünftige Lieferperioden als Preisprognose/Forecast-Input in der Optimierung.",
+      "evidence_quotes": [
+        "Nutzung einer **24‑h Intraday‑Preiszeitreihe für zukünftige Lieferperioden** als **Preisprognose/Forecast-Input** in der Optimierung („Die 24‑h‑Preiszeitreihe … zählt als Preisprognose“)."
+      ]
+    },
+    {
+      "requirement_id": "forecast.downstream_production_volume",
+      "stage_id": "forecast",
+      "status": "not_applicable",
+      "rationale": "Keine downstream logistischen Abhängigkeiten; Produktionsmenge ist als fixes Ziel 480 ml/24 h vorgegeben, nicht als prognostizierter Bedarf.",
+      "evidence_quotes": [
+        "**Keine downstream logistischen Abhängigkeiten**; Produktionsmenge ist als **fixes Ziel 480 ml/24 h** vorgegeben, nicht als prognostizierter Bedarf."
+      ]
+    },
+    {
+      "requirement_id": "forecast.upstream_material_flow",
+      "stage_id": "forecast",
+      "status": "not_applicable",
+      "rationale": "Keine upstream logistischen Abhängigkeiten im Tagesbetrieb; Zulauf/Befüllung erfolgt zwischen Tageshorizonten.",
+      "evidence_quotes": [
+        "**Keine upstream logistischen Abhängigkeiten** im Tagesbetrieb; Zulauf/Befüllung erfolgt **zwischen** Tageshorizonten."
+      ]
+    },
+    {
+      "requirement_id": "forecast.ambient_and_weather_conditions",
+      "stage_id": "forecast",
+      "status": "partially_fulfilled",
+      "rationale": "Eine sehr grobe Raumtemperatur‑Prognose wird nur in Tests mit variabler Umgebung genutzt (manuelle Morgentemperatur + Erfahrung als feste Kurve, sehr geringe Genauigkeit); im Standardtest ist Raumtemperatur fix 20 °C (keine Prognose).",
+      "evidence_quotes": [
+        "Eine **sehr grobe Raumtemperatur‑Prognose** wird **nur** in Tests mit variabler Umgebung genutzt (manuelle Morgentemperatur + Erfahrung als feste Kurve, **sehr geringe Genauigkeit**); im Standardtest ist Raumtemperatur **fix 20 °C** (keine Prognose)."
+      ]
+    },
+    {
+      "requirement_id": "forecast.incoming_material_quality",
+      "stage_id": "forecast",
+      "status": "not_applicable",
+      "rationale": "Wasserqualität konstant; keine qualitätsgetriebene Variabilität, daher keine Prognose/Schätzung der Materialqualität erforderlich.",
+      "evidence_quotes": [
+        "**Wasserqualität konstant**; keine qualitätsgetriebene Variabilität, daher keine Prognose/Schätzung der Materialqualität erforderlich."
+      ]
+    },
+    {
+      "requirement_id": "simulation.predeployment_feasibility",
+      "stage_id": "simulation",
+      "status": "not_applicable",
+      "rationale": "Im Demo werden keine alternativen Fahrpläne erzeugt oder zur Auswahl gestellt und keine Simulation zur routinemäßigen Vorabprüfung konkreter 24‑h‑Fahrpläne genutzt („nicht routinemäßig …; keine alternativen Fahrpläne … simulativ verglichen“). Damit greift die im Requirement genannte Situation „Bewertung verschiedener Handlungsoptionen“ hier nicht.",
+      "evidence_quotes": [
+        "Simulation zur Fahrplan-Vorabprüfung (Predeployment-Validierung): Nein. Das Simulationsmodell wird nicht routinemäßig genutzt, um jeden konkreten 24‑h‑Betriebsplan vor der Ausführung auf Machbarkeit/erwartetes Verhalten zu prüfen.",
+        "Es werden zudem keine alternativen Fahrpläne erzeugt, die simulativ gegeneinander verglichen würden.",
+        "simulation.predeployment_feasibility — Nicht anwendbar."
+      ]
+    },
+    {
+      "requirement_id": "simulation.development_testing",
+      "stage_id": "simulation",
+      "status": "partially_fulfilled",
+      "rationale": "Simulation wurde zur Entwicklung/Herleitung des Optimierungs-/Planungsmodells genutzt („als Grundlage für das Optimierungsmodell“, „… genutzt … und daraus das Optimierungsmodell abzuleiten“), aber nicht zum Testen von Execution-Komponenten (SPS/OPC‑UA), Re‑Planung oder Fehlerfällen („nicht als Software-in-the-Loop-Testumgebung …“).",
+      "evidence_quotes": [
+        "Simulation in Engineering/Entwicklung als Testumgebung (SiL): Teilweise: Simulation wurde in der Entwicklung für Prozessverständnis und Modellerstellung genutzt, aber nicht als Software-in-the-Loop zum Testen von SPS/PLC-Logik, OPC‑UA‑Kommunikation, Re‑Planung oder Fehler-/Störfällen.",
+        "Das thermische Simulationsmodell wurde genutzt, um daraus das Optimierungs-/Planungsmodell abzuleiten.",
+        "simulation.development_testing — Teilweise erfüllt."
+      ]
+    },
+    {
+      "requirement_id": "simulation.process_understanding",
+      "stage_id": "simulation",
+      "status": "fulfilled",
+      "rationale": "Simulation wurde explizit zur Verbesserung des Prozess-/Ressourcenverständnisses eingesetzt, inkl. Aufheizen, Abkühlen und temperaturabhängiger Wärmeverluste, und diente damit als Basis zur Modellableitung.",
+      "evidence_quotes": [
+        "Prozessverständnis/Analyse: Simulation gezielt eingesetzt, um Aufheizen, Abkühlen und temperaturabhängige Wärmeverluste (inkl. Einflussgrößen wie Umgebung) zu verstehen.",
+        "Grundlage für Planung/Optimierung: Das thermische Simulationsmodell wurde genutzt, um daraus das Optimierungs-/Planungsmodell abzuleiten.",
+        "simulation.process_understanding — Erfüllt."
+      ]
+    },
+    {
+      "requirement_id": "data_and_information_management.managed_data_exchange",
+      "stage_id": "data_and_information_management",
+      "status": "partially_fulfilled",
+      "rationale": "Datenaustausch existiert (PC↔SPS via OPC UA; lokale Preisdaten als Input), aber keine geeignete Management-/Integrationskomponente, die Verfügbarkeit „wenn und wo benötigt“ sicherstellt. Evidenz: „keine dedizierte Datenplattform/Middleware“; Austausch „Best‑Effort ohne Verfügbarkeitsgarantie“; Preise „manuell beschafft“.",
+      "evidence_quotes": [
+        "Datenaustausch existiert (PC↔SPS via OPC UA; lokale Preisdaten als Input), aber keine geeignete Management-/Integrationskomponente, die Verfügbarkeit „wenn und wo benötigt“ sicherstellt.",
+        "„keine dedizierte Datenplattform/Middleware“",
+        "Austausch „Best‑Effort ohne Verfügbarkeitsgarantie“",
+        "Preise „manuell beschafft“"
+      ]
+    },
+    {
+      "requirement_id": "data_and_information_management.semantic_interoperability",
+      "stage_id": "data_and_information_management",
+      "status": "not_fulfilled",
+      "rationale": "Semantische Eindeutigkeit ist nicht abgesichert. Evidenz: Bedeutung „informell bekannt, aber nicht formal dokumentiert“; „durchgängige, verbindliche semantische Definition … nicht sichergestellt“; keine semantischen Standards/Informationsmodelle dokumentiert.",
+      "evidence_quotes": [
+        "Semantische Eindeutigkeit ist nicht abgesichert.",
+        "Bedeutung „informell bekannt, aber nicht formal dokumentiert“",
+        "„durchgängige, verbindliche semantische Definition … nicht sichergestellt“",
+        "keine semantischen Standards/Informationsmodelle dokumentiert"
+      ]
+    },
+    {
+      "requirement_id": "data_and_information_management.correct_distribution",
+      "stage_id": "data_and_information_management",
+      "status": "partially_fulfilled",
+      "rationale": "Sollwerte werden zwar „planmäßig zu festen Zeiten geschrieben“, aber es fehlt die geforderte Absicherung, dass Daten korrekt und rechtzeitig ankommen (z. B. gegen Verbindungsabbrüche/veraltete Dateien/Versionsfehler). Zusätzlich manuelle Preisbereitstellung; Best‑Effort ohne Garantie.",
+      "evidence_quotes": [
+        "Sollwerte werden zwar „planmäßig zu festen Zeiten geschrieben“",
+        "es fehlt die geforderte Absicherung, dass Daten korrekt und rechtzeitig ankommen (z. B. gegen Verbindungsabbrüche/veraltete Dateien/Versionsfehler)",
+        "Zusätzlich manuelle Preisbereitstellung; Best‑Effort ohne Garantie."
+      ]
+    },
+    {
+      "requirement_id": "data_and_information_management.component_access",
+      "stage_id": "data_and_information_management",
+      "status": "partially_fulfilled",
+      "rationale": "Zugriff auf SPS‑Daten und Schreiben von Sollwerten über OPC UA ist gegeben; jedoch sind relevante Informationen nicht durchgängig über IT‑Komponenten integriert/verfügbar (Preise und Raumtemperatur manuell; keine kontinuierliche Speicherung in Historian/DB).",
+      "evidence_quotes": [
+        "Zugriff auf SPS‑Daten und Schreiben von Sollwerten über OPC UA ist gegeben",
+        "jedoch sind relevante Informationen nicht durchgängig über IT‑Komponenten integriert/verfügbar (Preise und Raumtemperatur manuell; keine kontinuierliche Speicherung in Historian/DB)"
+      ]
+    },
+    {
+      "requirement_id": "analytics.plan_actual_execution_accuracy",
+      "stage_id": "analytics",
+      "status": "partially_fulfilled",
+      "rationale": "Ausführungsgenauigkeit wird manuell/offline über relevante KPIs betrachtet (u. a. Energie/Produktion), aber es gibt keine automatisierten Plan‑Ist‑Analytics/Abweichungserkennung.",
+      "evidence_quotes": [
+        "Ausführungsgenauigkeit wird **manuell/offline** über relevante KPIs betrachtet (u. a. Energie/Produktion), aber es gibt **keine automatisierten** Plan‑Ist‑Analytics/Abweichungserkennung.",
+        "Es gibt **keine automatisierten** Plan‑Ist‑Vergleiche und **keine automatische Abweichungserkennung** zwischen Fahrplan und Ist‑Betrieb."
+      ]
+    },
+    {
+      "requirement_id": "analytics.real_time",
+      "stage_id": "analytics",
+      "status": "not_fulfilled",
+      "rationale": "Keine Echtzeit-Analytics; Plan-Ist/Deviation-Analytics werden nicht in Echtzeit betrieben.",
+      "evidence_quotes": [
+        "**Keine Echtzeit‑Analytics**; Plan‑Ist/Deviation‑Analytics werden nicht in Echtzeit betrieben.",
+        "Entsprechend **keine** … **Echtzeit‑Analytics**."
+      ]
+    },
+    {
+      "requirement_id": "analytics.energy_plan_actual",
+      "stage_id": "analytics",
+      "status": "partially_fulfilled",
+      "rationale": "Energiebezug wird manuell ausgewertet aus Preiszeitreihe × (aus Fahrplan bzw. gemessenen Ein/Aus‑Leistungen abgeleiteter) Energie; kein automatisierter Plan‑Ist‑Vergleich als integrierte Analytics‑Funktion.",
+      "evidence_quotes": [
+        "Energiebezug wird **manuell** ausgewertet aus Preiszeitreihe × (aus **Fahrplan** bzw. **gemessenen Ein/Aus‑Leistungen** abgeleiteter) Energie; kein automatisierter Plan‑Ist‑Vergleich als integrierte Analytics‑Funktion.",
+        "Energiekosten im flexiblen Betrieb: **Manuell** aus **Intraday‑Preiszeitreihe × Energieverbrauch**; Energieverbrauch wird aus dem **Fahrplan** bzw. aus den **gemessenen Ein/Aus‑Leistungen** abgeleitet."
+      ]
+    },
+    {
+      "requirement_id": "analytics.generation_plan_actual",
+      "stage_id": "analytics",
+      "status": "not_applicable",
+      "rationale": "Keine Eigenerzeugung im Testsystem/Scope.",
+      "evidence_quotes": [
+        "**Keine Eigenerzeugung** im Testsystem/Scope."
+      ]
+    },
+    {
+      "requirement_id": "analytics.production_plan_actual",
+      "stage_id": "analytics",
+      "status": "partially_fulfilled",
+      "rationale": "Produktionsvolumen/Tag und Zielerfüllung 480 ml/24 h werden manuell aus dem kontinuierlichen Produktbehälter‑Füllstand ausgewertet; kein automatisierter Plan‑Ist‑Vergleich.",
+      "evidence_quotes": [
+        "Produktionsvolumen/Tag und Zielerfüllung **480 ml/24 h** werden **manuell** aus dem kontinuierlichen Produktbehälter‑Füllstand ausgewertet; kein automatisierter Plan‑Ist‑Vergleich.",
+        "Produktionsmenge / Produktivität: KPIs **produziertes Volumen pro Tag** sowie **Produktionszielerfüllung** gegenüber **480 ml pro 24 h**. Messgrundlage: **kontinuierlicher Produktbehälter‑Füllstand**. Auswertung **manuell**."
+      ]
+    },
+    {
+      "requirement_id": "analytics.quality_plan_actual",
+      "stage_id": "analytics",
+      "status": "not_applicable",
+      "rationale": "Keine relevanten Prozessqualitätsindikatoren im Demo; Wasserqualität konstant/irrelevant.",
+      "evidence_quotes": [
+        "Keine relevanten Prozessqualitätsindikatoren im Demo; Wasserqualität konstant/irrelevant."
+      ]
+    },
+    {
+      "requirement_id": "analytics.deviation_detection",
+      "stage_id": "analytics",
+      "status": "not_fulfilled",
+      "rationale": "Keine automatische Abweichungserkennung zwischen Fahrplan und Ist‑Messungen.",
+      "evidence_quotes": [
+        "**Keine automatische Abweichungserkennung** zwischen Fahrplan und Ist‑Messungen.",
+        "Es gibt **keine automatisierten** Plan‑Ist‑Vergleiche und **keine automatische Abweichungserkennung** zwischen Fahrplan und Ist‑Betrieb."
+      ]
+    },
+    {
+      "requirement_id": "analytics.operator_notification",
+      "stage_id": "analytics",
+      "status": "not_fulfilled",
+      "rationale": "Da keine automatische Abweichungserkennung existiert, gibt es keine automatische Operator‑Benachrichtigung (Alarm/E‑Mail/Dashboard‑Notification).",
+      "evidence_quotes": [
+        "Da keine automatische Abweichungserkennung existiert, gibt es **keine automatische Operator‑Benachrichtigung** (Alarm/E‑Mail/Dashboard‑Notification).",
+        "Entsprechend **keine** automatischen Abweichungsalarme/Operator‑Notifications."
+      ]
+    },
+    {
+      "requirement_id": "analytics.quantify_benefits_and_drawbacks",
+      "stage_id": "analytics",
+      "status": "partially_fulfilled",
+      "rationale": "Nutzen-/KPI‑Quantifizierung ist fachlich vorhanden, aber nur manuell (nicht integriert/automatisiert).",
+      "evidence_quotes": [
+        "Nutzen-/KPI‑Quantifizierung ist **fachlich vorhanden**, aber **nur manuell** (nicht integriert/automatisiert).",
+        "Manuelle/Offline‑Analytics (z. B. Excel) vorhanden."
+      ]
+    },
+    {
+      "requirement_id": "analytics.financial_benefit",
+      "stage_id": "analytics",
+      "status": "partially_fulfilled",
+      "rationale": "Manuelle Quantifizierung des finanziellen Nutzens via Vergleich Stromkosten „preisoptimierter Fahrplan“ vs. Referenz „frühestmöglich ohne Preisoptimierung“; KPIs €/Tag und €/Liter; nicht automatisiert.",
+      "evidence_quotes": [
+        "Manuelle Quantifizierung des finanziellen Nutzens via Vergleich **Stromkosten** „preisoptimierter Fahrplan“ vs. Referenz „frühestmöglich ohne Preisoptimierung“; KPIs **€/Tag** und **€/Liter**; nicht automatisiert.",
+        "Finanzieller Nutzen (flexibel vs. Referenz): Wird **manuell** berechnet als Vergleich der **Stromkosten** des preisoptimierten Fahrplans mit einem **generischen Referenzfall** („fährt zum frühestmöglichen Zeitpunkt ohne Preisoptimierung“). KPIs: **Stromkosten pro Tag** und **pro Liter**. Vergleich/Berechnung **nicht automatisiert**."
+      ]
+    },
+    {
+      "requirement_id": "analytics.energy_cost",
+      "stage_id": "analytics",
+      "status": "partially_fulfilled",
+      "rationale": "Energiekosten werden manuell als Intraday‑Arbeitspreis × Energieverbrauch berechnet; keine Leistungspreise/sonstige Effekte (laut Nutzer im Demo nicht vorhanden).",
+      "evidence_quotes": [
+        "Energiekosten werden **manuell** als Intraday‑Arbeitspreis × Energieverbrauch berechnet; **keine** Leistungspreise/sonstige Effekte (laut Nutzer im Demo nicht vorhanden).",
+        "Berücksichtigt wird **ausschließlich der Intraday‑Arbeitspreis**; **keine Leistungspreise** und **keine weiteren finanziellen Effekte**."
+      ]
+    },
+    {
+      "requirement_id": "analytics.production_volume",
+      "stage_id": "analytics",
+      "status": "partially_fulfilled",
+      "rationale": "Produktionsvolumen/Tag und Zielerfüllung (480 ml/24 h) werden manuell ausgewertet (Messbasis: Produktbehälter‑Füllstand).",
+      "evidence_quotes": [
+        "Produktionsvolumen/Tag und Zielerfüllung (480 ml/24 h) werden **manuell** ausgewertet (Messbasis: Produktbehälter‑Füllstand).",
+        "Produktionsmenge / Produktivität: KPIs **produziertes Volumen pro Tag** sowie **Produktionszielerfüllung** gegenüber **480 ml pro 24 h**. Messgrundlage: **kontinuierlicher Produktbehälter‑Füllstand**. Auswertung **manuell**."
+      ]
+    },
+    {
+      "requirement_id": "analytics.other_cost_factors",
+      "stage_id": "analytics",
+      "status": "not_applicable",
+      "rationale": "Weitere Kostenfaktoren (Wartung/Personal/Verschleiß/Wasser/Medien/Logistik/Emissionen/Kapital) gelten im Demo als konstant/irrelevant und werden nicht quantifiziert.",
+      "evidence_quotes": [
+        "Weitere Kostenfaktoren (Wartung/Personal/Verschleiß/Wasser/Medien/Logistik/Emissionen/Kapital) gelten im Demo als **konstant/irrelevant** und werden nicht quantifiziert (explizit verneint).",
+        "Weitere Kostenfaktoren (Wartung/Personal/Verschleiß/Wasser/Medien/Logistik/Emissionen/Kapital) gelten im Demo als **konstant/irrelevant** und werden nicht quantifiziert."
+      ]
+    },
+    {
+      "requirement_id": "analytics.ecological_benefit",
+      "stage_id": "analytics",
+      "status": "not_applicable",
+      "rationale": "CO₂‑Reduktion/ökologisches Reporting sind keine Ziele des Demos; keine ökologische Nutzenquantifizierung.",
+      "evidence_quotes": [
+        "CO₂‑Reduktion/ökologisches Reporting sind **keine Ziele** des Demos; keine ökologische Nutzenquantifizierung.",
+        "Ökologische Ziele/Reporting: **Nicht relevant** im Demo; **keine** ökologische Nutzenquantifizierung."
+      ]
+    },
+    {
+      "requirement_id": "analytics.compare_alternative_plans",
+      "stage_id": "analytics",
+      "status": "not_applicable",
+      "rationale": "Es wird kein Set alternativer Fahrpläne erzeugt; genau ein kostenoptimaler Fahrplan, daher kein KPI‑Vergleich zwischen Plänen.",
+      "evidence_quotes": [
+        "Es wird **kein** Set alternativer Fahrpläne erzeugt; **genau ein** kostenoptimaler Fahrplan, daher kein KPI‑Vergleich zwischen Plänen.",
+        "Alternative Fahrpläne/KPI‑Vergleich: Es wird **genau ein** kostenoptimaler Fahrplan erzeugt; **keine** alternativen Pläne und **kein** KPI‑Vergleich zur Operator‑Auswahl."
+      ]
+    },
+    {
+      "requirement_id": "human_machine_interface.flexibility_user_input",
+      "stage_id": "human_machine_interface",
+      "status": "not_fulfilled",
+      "rationale": "Es gibt ausdrücklich keine HMI; damit keine HMI‑Schnittstellen für Nutzereingaben zur Energieflexibilität.",
+      "evidence_quotes": [
+        "Es gibt derzeit ausdrücklich keine HMI/Bedienoberfläche (kein Panel, keine PC-/Web-UI).",
+        "human_machine_interface.flexibility_user_input — Nicht erfüllt.",
+        "Begründung/Evidenz: Es gibt ausdrücklich keine HMI; damit keine HMI‑Schnittstellen für Nutzereingaben zur Energieflexibilität."
+      ]
+    },
+    {
+      "requirement_id": "human_machine_interface.user_control_commands",
+      "stage_id": "human_machine_interface",
+      "status": "not_fulfilled",
+      "rationale": "Keine HMI vorhanden; Sollwerte/Schaltzustände können nur über die PLC‑Entwicklungsumgebung gesetzt werden, nicht über eine HMI.",
+      "evidence_quotes": [
+        "human_machine_interface.user_control_commands — Nicht erfüllt.",
+        "Begründung/Evidenz: Keine HMI vorhanden; Sollwerte/Schaltzustände können nur über die PLC‑Entwicklungsumgebung gesetzt werden, nicht über eine HMI.",
+        "SPS/PLC‑Sollwerte und Sensorwerte können während des Betriebs nur über die PLC‑Entwicklungsumgebung gelesen bzw. gesetzt werden (dies wird nicht als HMI gewertet)."
+      ]
+    },
+    {
+      "requirement_id": "human_machine_interface.configure_planning",
+      "stage_id": "human_machine_interface",
+      "status": "not_fulfilled",
+      "rationale": "Proaktiver Ansatz ist gegeben, aber keine HMI vorhanden, daher keine HMI‑Konfiguration von Planung (Horizont/Ziele/Parameter).",
+      "evidence_quotes": [
+        "human_machine_interface.configure_planning — Nicht erfüllt.",
+        "Begründung/Evidenz: Proaktiver Ansatz ist gegeben, aber keine HMI vorhanden, daher keine HMI‑Konfiguration von Planung (Horizont/Ziele/Parameter).",
+        "Es gibt derzeit ausdrücklich keine HMI/Bedienoberfläche (kein Panel, keine PC-/Web-UI)."
+      ]
+    },
+    {
+      "requirement_id": "human_machine_interface.adjust_operational_goals",
+      "stage_id": "human_machine_interface",
+      "status": "not_fulfilled",
+      "rationale": "Keine HMI vorhanden; damit keine HMI‑Funktion zum Anpassen von operativen Zielen (z. B. Produktionsziel).",
+      "evidence_quotes": [
+        "human_machine_interface.adjust_operational_goals — Nicht erfüllt.",
+        "Begründung/Evidenz: Keine HMI vorhanden; damit keine HMI‑Funktion zum Anpassen von operativen Zielen (z. B. Produktionsziel).",
+        "Es gibt derzeit ausdrücklich keine HMI/Bedienoberfläche (kein Panel, keine PC-/Web-UI)."
+      ]
+    },
+    {
+      "requirement_id": "human_machine_interface.adjust_model_parameters",
+      "stage_id": "human_machine_interface",
+      "status": "not_fulfilled",
+      "rationale": "Keine HMI vorhanden; damit keine HMI‑Funktion zum Anpassen von Planungsmodellparametern.",
+      "evidence_quotes": [
+        "human_machine_interface.adjust_model_parameters — Nicht erfüllt.",
+        "Begründung/Evidenz: Keine HMI vorhanden; damit keine HMI‑Funktion zum Anpassen von Planungsmodellparametern.",
+        "Es gibt derzeit ausdrücklich keine HMI/Bedienoberfläche (kein Panel, keine PC-/Web-UI)."
+      ]
+    },
+    {
+      "requirement_id": "human_machine_interface.trigger_planning",
+      "stage_id": "human_machine_interface",
+      "status": "not_fulfilled",
+      "rationale": "Keine HMI vorhanden; damit kein HMI‑Trigger für (Re‑)Planung.",
+      "evidence_quotes": [
+        "human_machine_interface.trigger_planning — Nicht erfüllt.",
+        "Begründung/Evidenz: Keine HMI vorhanden; damit kein HMI‑Trigger für (Re‑)Planung.",
+        "Es gibt derzeit ausdrücklich keine HMI/Bedienoberfläche (kein Panel, keine PC-/Web-UI)."
+      ]
+    },
+    {
+      "requirement_id": "human_machine_interface.save_information",
+      "stage_id": "human_machine_interface",
+      "status": "not_fulfilled",
+      "rationale": "Keine HMI vorhanden; damit kein Speichern/Export relevanter Informationen über eine HMI.",
+      "evidence_quotes": [
+        "human_machine_interface.save_information — Nicht erfüllt.",
+        "Begründung/Evidenz: Keine HMI vorhanden; damit kein Speichern/Export relevanter Informationen über eine HMI.",
+        "Es gibt derzeit ausdrücklich keine HMI/Bedienoberfläche (kein Panel, keine PC-/Web-UI)."
+      ]
+    },
+    {
+      "requirement_id": "human_machine_interface.display_measurements",
+      "stage_id": "human_machine_interface",
+      "status": "not_fulfilled",
+      "rationale": "Keine HMI vorhanden; Mess-/Sollwerte sind nur über die PLC‑Entwicklungsumgebung zugänglich.",
+      "evidence_quotes": [
+        "human_machine_interface.display_measurements — Nicht erfüllt.",
+        "Begründung/Evidenz: Keine HMI vorhanden; Mess-/Sollwerte sind nur über die PLC‑Entwicklungsumgebung zugänglich.",
+        "SPS/PLC‑Sollwerte und Sensorwerte können während des Betriebs nur über die PLC‑Entwicklungsumgebung gelesen bzw. gesetzt werden (dies wird nicht als HMI gewertet)."
+      ]
+    },
+    {
+      "requirement_id": "human_machine_interface.display_external_information",
+      "stage_id": "human_machine_interface",
+      "status": "not_fulfilled",
+      "rationale": "Keine HMI vorhanden; damit keine HMI‑Anzeige externer Informationen (z. B. Intraday‑Preise, Raumtemperatur).",
+      "evidence_quotes": [
+        "human_machine_interface.display_external_information — Nicht erfüllt.",
+        "Begründung/Evidenz: Keine HMI vorhanden; damit keine HMI‑Anzeige externer Informationen (z. B. Intraday‑Preise, Raumtemperatur).",
+        "Es gibt derzeit ausdrücklich keine HMI/Bedienoberfläche (kein Panel, keine PC-/Web-UI)."
+      ]
+    },
+    {
+      "requirement_id": "human_machine_interface.display_flexibility",
+      "stage_id": "human_machine_interface",
+      "status": "not_applicable",
+      "rationale": "Use Case ist proaktiv (preisgetriebene Lastverschiebung) und es gibt keine reaktiven Flexibility Calls im Scope.",
+      "evidence_quotes": [
+        "human_machine_interface.display_flexibility — Nicht anwendbar.",
+        "Begründung/Evidenz: Use Case ist proaktiv (preisgetriebene Lastverschiebung) und es gibt keine reaktiven Flexibility Calls im Scope."
+      ]
+    },
+    {
+      "requirement_id": "human_machine_interface.display_operating_plan",
+      "stage_id": "human_machine_interface",
+      "status": "not_fulfilled",
+      "rationale": "Keine HMI vorhanden; damit keine Anzeige des aktuellen Operating Plans (und es gibt ohnehin keine Alternativpläne im Demo).",
+      "evidence_quotes": [
+        "human_machine_interface.display_operating_plan — Nicht erfüllt.",
+        "Begründung/Evidenz: Keine HMI vorhanden; damit keine Anzeige des aktuellen Operating Plans (und es gibt ohnehin keine Alternativpläne im Demo).",
+        "Es gibt derzeit ausdrücklich keine HMI/Bedienoberfläche (kein Panel, keine PC-/Web-UI)."
+      ]
+    },
+    {
+      "requirement_id": "human_machine_interface.display_forecasts",
+      "stage_id": "human_machine_interface",
+      "status": "not_fulfilled",
+      "rationale": "Keine HMI vorhanden; damit keine Anzeige der verwendeten Forecasts (z. B. Intraday‑Preiszeitreihe, ggf. Raumtemperatur‑Kurve).",
+      "evidence_quotes": [
+        "human_machine_interface.display_forecasts — Nicht erfüllt.",
+        "Begründung/Evidenz: Keine HMI vorhanden; damit keine Anzeige der verwendeten Forecasts (z. B. Intraday‑Preiszeitreihe, ggf. Raumtemperatur‑Kurve).",
+        "Es gibt derzeit ausdrücklich keine HMI/Bedienoberfläche (kein Panel, keine PC-/Web-UI)."
+      ]
+    },
+    {
+      "requirement_id": "human_machine_interface.display_kpis",
+      "stage_id": "human_machine_interface",
+      "status": "not_fulfilled",
+      "rationale": "Keine HMI vorhanden; damit keine KPI‑Anzeige über HMI (KPIs werden im Demo manuell/offline berechnet, nicht über HMI dargestellt).",
+      "evidence_quotes": [
+        "human_machine_interface.display_kpis — Nicht erfüllt.",
+        "Begründung/Evidenz: Keine HMI vorhanden; damit keine KPI‑Anzeige über HMI (KPIs werden im Demo manuell/offline berechnet, nicht über HMI dargestellt).",
+        "Es gibt derzeit ausdrücklich keine HMI/Bedienoberfläche (kein Panel, keine PC-/Web-UI)."
+      ]
+    },
+    {
+      "requirement_id": "human_machine_interface.display_benefits_and_drawbacks",
+      "stage_id": "human_machine_interface",
+      "status": "not_fulfilled",
+      "rationale": "Im Ist‑Stand existiert keine HMI, daher keine Anzeige von Benefits/Drawbacks; zudem liegen zukünftige Anzeigepräferenzen außerhalb des Assessments.",
+      "evidence_quotes": [
+        "human_machine_interface.display_benefits_and_drawbacks — Nicht erfüllt.",
+        "Begründung/Evidenz: Nutzer stellt klar, dass zukünftige Anzeigepräferenzen außerhalb des Assessments liegen; im Ist‑Stand existiert keine HMI, daher keine Anzeige von Benefits/Drawbacks.",
+        "Scope-Klarstellung (Nutzerkorrektur): „HMI‑Funktionen und künftige Anzeigepräferenzen“ liegen ausdrücklich außerhalb des Status‑quo‑Assessments."
+      ]
+    },
+    {
+      "requirement_id": "communication.external_actor_exchange",
+      "stage_id": "communication",
+      "status": "not_applicable",
+      "rationale": "Für den Demo-Test gibt es keine externe Live‑Anbindung und keine relevanten externen Akteure; Preisdaten werden manuell beschafft und lokal als Datei genutzt.",
+      "evidence_quotes": [
+        "Für den reproduzierbaren Demo-Test **keine externen Akteure** eingebunden (kein Netzbetreiber, kein Aggregator, keine Marktplattform, kein Prediction-Service).",
+        "**Keine externe Live‑Anbindung**. Reale Börsen-/Intradaypreise werden **manuell beschafft** und **lokal als Datei** bereitgestellt.",
+        "**communication.external_actor_exchange — Nicht anwendbar.**"
+      ]
+    },
+    {
+      "requirement_id": "communication.market_bids",
+      "stage_id": "communication",
+      "status": "not_applicable",
+      "rationale": "Keine aktive Marktteilnahme/kein Trading im Demo; Intraday-Preise dienen nur als exogenes Eingangssignal.",
+      "evidence_quotes": [
+        "**Keine aktive Marktteilnahme/kein Trading** im Demo; Intraday-Preise dienen nur als exogenes Eingangssignal.",
+        "**communication.market_bids — Nicht anwendbar.**"
+      ]
+    },
+    {
+      "requirement_id": "communication.communicate_load_and_flexibility_forecasts",
+      "stage_id": "communication",
+      "status": "not_applicable",
+      "rationale": "Es gibt keinen externen Akteur, der Lastprognosen/Flexibilitätspotenziale verlangt; Übermittlung ist für den Demo-Use-Case nicht relevant.",
+      "evidence_quotes": [
+        "Es gibt **keinen externen Akteur**, der explizite Lastprognosen oder Flexibilitätspotenziale verlangt; Übermittlung ist **für den Demo-Use-Case nicht relevant**.",
+        "**communication.communicate_load_and_flexibility_forecasts — Nicht anwendbar.**"
+      ]
+    },
+    {
+      "requirement_id": "communication.receive_grid_operator_calls",
+      "stage_id": "communication",
+      "status": "not_applicable",
+      "rationale": "Es werden keine Netzdienstleistungen erbracht; entsprechend keine Flexibility Calls vom Netzbetreiber im Scope.",
+      "evidence_quotes": [
+        "Es werden **keine Netzdienstleistungen** erbracht; entsprechend keine Flexibility Calls vom Netzbetreiber im Scope.",
+        "**communication.receive_grid_operator_calls — Nicht anwendbar.**"
+      ]
+    },
+    {
+      "requirement_id": "communication.receive_aggregator_calls",
+      "stage_id": "communication",
+      "status": "not_applicable",
+      "rationale": "Kein Aggregator ist involviert; entsprechend keine Aggregator-Flexibility-Calls im Scope.",
+      "evidence_quotes": [
+        "**Kein Aggregator** ist involviert; entsprechend keine Aggregator-Flexibility-Calls im Scope.",
+        "**communication.receive_aggregator_calls — Nicht anwendbar.**"
+      ]
+    },
+    {
+      "requirement_id": "communication.internal_component_exchange",
+      "stage_id": "communication",
+      "status": "partially_fulfilled",
+      "rationale": "Interner Austausch existiert (PC↔PLC per OPC UA, weitere Inputs per Datei/manuell), ist aber nicht jederzeit zuverlässig bzw. ohne Verfügbarkeitsgarantie sichergestellt (Best‑Effort).",
+      "evidence_quotes": [
+        "**PC ↔ PLC/SPS** kommuniziert **per OPC UA** (Schreiben/Lesen von relevanten Daten/Sollwerten).",
+        "**Preise und andere Inputs** werden **dateibasiert** bzw. **manuell** übergeben.",
+        "Interner Austausch ist **Best‑Effort** organisiert, **ohne Verfügbarkeits-/Zuverlässigkeitsgarantie** („nicht jederzeit sichergestellt“).",
+        "**communication.internal_component_exchange — Teilweise erfüllt.**"
+      ]
+    },
+    {
+      "requirement_id": "data_storage.support_engineering_and_evaluation",
+      "stage_id": "data_storage",
+      "status": "partially_fulfilled",
+      "rationale": "Es existieren gespeicherte Artefakte (Preis-Testdatei, mehrstündige Messdatensätze, PLC-Code), jedoch kein kontinuierliches automatisches Logging und keine systematische, vollständige, versionsgeführte Ablage (\"kein Historian/keine Datenbank\", \"eher punktuell\").",
+      "evidence_quotes": [
+        "Kontinuierliches Logging/Storage (Gate-Frage): Nein. Es gibt kein kontinuierliches, automatisches Speichern von Betriebs-/Prozessdaten; kein Historian und keine Datenbank.",
+        "Vorhandene gespeicherte Daten/Artefakte (punktuell): Lokale Intraday-Preis-Testdatei (Zeitreihe) als Planungsinput.",
+        "Mehrstündige Messdatensätze (punktuell) mit Kopf-/Sumpftemperaturen, getrennten elektrischen Leistungen (Heizung vs. Hilfsaggregate), Produktbehälter-Füllstand sowie Schaltzuständen; genutzt für Modellanpassung/-validierung und manuelle Auswertung.",
+        "PLC-/SPS-Code ist gespeichert.",
+        "Keine systematische, vollständige und versionsgeführte Ablage der genannten Datenklassen etabliert."
+      ]
+    },
+    {
+      "requirement_id": "data_storage.planning_model_data",
+      "stage_id": "data_storage",
+      "status": "fulfilled",
+      "rationale": "Es gibt mehrstündige aufgezeichnete Datensätze zur Modellanpassung und -validierung (Temperaturen, Leistungen, Produktfüllstand, Schaltzustände).",
+      "evidence_quotes": [
+        "data_storage.planning_model_data — Erfüllt.",
+        "Es gibt mehrstündige aufgezeichnete Datensätze zur Modellanpassung und -validierung (Temperaturen, Leistungen, Produktfüllstand, Schaltzustände).",
+        "Mehrstündige Messdatensätze (punktuell) mit Kopf-/Sumpftemperaturen, getrennten elektrischen Leistungen (Heizung vs. Hilfsaggregate), Produktbehälter-Füllstand sowie Schaltzuständen; genutzt für Modellanpassung/-validierung und manuelle Auswertung."
+      ]
+    },
+    {
+      "requirement_id": "data_storage.operational_planning_data",
+      "stage_id": "data_storage",
+      "status": "partially_fulfilled",
+      "rationale": "Für die proaktive Planung sind relevante Daten vorhanden und gespeichert (lokale Preiszeitreihe, Produktionsziel, Planungshorizont, vorhandenes Modell); es fehlt aber die systematische vollständige Versionsführung.",
+      "evidence_quotes": [
+        "data_storage.operational_planning_data — Teilweise erfüllt.",
+        "Für die proaktive Planung sind relevante Daten vorhanden und gespeichert (lokale Preiszeitreihe, Produktionsziel, Planungshorizont, vorhandenes Modell); es fehlt aber die systematische vollständige Versionsführung (Nutzerkorrektur: daher nicht „nicht erfüllt“).",
+        "Vorhandene gespeicherte Daten/Artefakte (punktuell): Lokale Intraday-Preis-Testdatei (Zeitreihe) als Planungsinput.",
+        "Keine systematische, vollständige und versionsgeführte Ablage der genannten Datenklassen etabliert."
+      ]
+    },
+    {
+      "requirement_id": "data_storage.control_program_data",
+      "stage_id": "data_storage",
+      "status": "partially_fulfilled",
+      "rationale": "Für Engineering/Ausführung sind PLC-Code sowie mehrstündige Datensätze mit Prozesswerten/Leistungen/Schaltzuständen gespeichert; es fehlt kontinuierliche und vollständige Ablage.",
+      "evidence_quotes": [
+        "data_storage.control_program_data — Teilweise erfüllt.",
+        "Für Engineering/Ausführung sind PLC-Code sowie mehrstündige Datensätze mit Prozesswerten/Leistungen/Schaltzuständen gespeichert; es fehlt kontinuierliche und vollständige Ablage (Nutzerkorrektur: daher nicht „nicht erfüllt“).",
+        "Kontinuierliches Logging/Storage (Gate-Frage): Nein. Es gibt kein kontinuierliches, automatisches Speichern von Betriebs-/Prozessdaten; kein Historian und keine Datenbank.",
+        "PLC-/SPS-Code ist gespeichert.",
+        "Mehrstündige Messdatensätze (punktuell) mit Kopf-/Sumpftemperaturen, getrennten elektrischen Leistungen (Heizung vs. Hilfsaggregate), Produktbehälter-Füllstand sowie Schaltzuständen; genutzt für Modellanpassung/-validierung und manuelle Auswertung."
+      ]
+    },
+    {
+      "requirement_id": "data_storage.strategy_evaluation_data",
+      "stage_id": "data_storage",
+      "status": "partially_fulfilled",
+      "rationale": "Strategieevaluation ist manuell auf Basis gespeicherter Daten möglich (Leistungen, Produktfüllstand, Schaltzustände + Preisdatei), jedoch ohne systematische/robuste Datenhaltung (kein kontinuierliches Logging, keine vollständige/versionsgeführte Ablage).",
+      "evidence_quotes": [
+        "data_storage.strategy_evaluation_data — Teilweise erfüllt.",
+        "Strategieevaluation ist manuell auf Basis gespeicherter Daten möglich (Leistungen, Produktfüllstand, Schaltzustände + Preisdatei), jedoch ohne systematische/robuste Datenhaltung (kein kontinuierliches Logging, keine vollständige/versionsgeführte Ablage).",
+        "Kontinuierliches Logging/Storage (Gate-Frage): Nein. Es gibt kein kontinuierliches, automatisches Speichern von Betriebs-/Prozessdaten; kein Historian und keine Datenbank.",
+        "Vorhandene gespeicherte Daten/Artefakte (punktuell): Lokale Intraday-Preis-Testdatei (Zeitreihe) als Planungsinput.",
+        "Mehrstündige Messdatensätze (punktuell) mit Kopf-/Sumpftemperaturen, getrennten elektrischen Leistungen (Heizung vs. Hilfsaggregate), Produktbehälter-Füllstand sowie Schaltzuständen; genutzt für Modellanpassung/-validierung und manuelle Auswertung.",
+        "Keine systematische, vollständige und versionsgeführte Ablage der genannten Datenklassen etabliert."
+      ]
+    },
+    {
+      "requirement_id": "control.higher_level_sensor_access",
+      "stage_id": "control",
+      "status": "fulfilled",
+      "rationale": "Relevante Sensorwerte und Zustände der PLC können von einem übergeordneten System über den nativ auf der PLC gehosteten OPC‑UA‑Server gelesen werden.",
+      "evidence_quotes": [
+        "„Die relevanten Sensorwerte und Zustände der PLC können … über den nativ auf der PLC gehosteten OPC‑UA‑Server gelesen werden.“"
+      ]
+    },
+    {
+      "requirement_id": "control.send_signals_to_actuators",
+      "stage_id": "control",
+      "status": "fulfilled",
+      "rationale": "Alle relevanten Aktoren werden im laufenden Betrieb automatisch von der PLC angesteuert; energetisch relevante Stellgrößen sind Ein/Aus für Heizung und Hilfsaggregate (Pumpe/Mischer/Kühlung folgen gemeinsamer Hilfsaggregat-Variable).",
+      "evidence_quotes": [
+        "„Alle relevanten Aktoren werden im laufenden Betrieb automatisch von der PLC angesteuert.“",
+        "„Stellgrößen Heizung und Hilfsaggregate als Ein/Aus (Pumpe/Mischer/Kühlung folgen gemeinsamer Hilfsaggregat-Variable).“"
+      ]
+    },
+    {
+      "requirement_id": "control.receive_automatic_commands",
+      "stage_id": "control",
+      "status": "fulfilled",
+      "rationale": "Für die automatische Fahrplanausführung werden Ein/Aus‑Sollwerte per OPC UA in die PLC geschrieben und dort zeitbasiert abgearbeitet.",
+      "evidence_quotes": [
+        "„Ein/Aus‑Sollwerte werden „per OPC UA … in die PLC geschrieben und dort zeitbasiert abgearbeitet.“"
+      ]
+    },
+    {
+      "requirement_id": "control.predict_energy_from_state_and_setpoints",
+      "stage_id": "control",
+      "status": "fulfilled",
+      "rationale": "Energiebedarf ist im Demo zuverlässig aus Betriebszustand/Setpoints ableitbar (Ein/Aus‑Zustände → elektrische Leistung ausreichend zuverlässig; Modellgüte RMSE < 5%).",
+      "evidence_quotes": [
+        "„Energiebedarf ist zuverlässig aus Betriebszustand/Setpoints (Ein/Aus) ableitbar“",
+        "„Zuordnung Ein/Aus‑Zustände → elektrische Leistung ausreichend zuverlässig (RMSE < 5%).“"
+      ]
+    },
+    {
+      "requirement_id": "actuators.execute_control_signals",
+      "stage_id": "actuators",
+      "status": "fulfilled",
+      "rationale": "Heizung und Hilfsaggregate führen die von der Steuerung kommenden Signale aus; die PLC steuert die Aktoren automatisch gemäß Operating Plan (Sollwerte via OPC UA in die PLC, zeitbasierte Abarbeitung; Nutzerbestätigung: „Ja, das stimmt … ausschließlich binär Ein/Aus geschaltet.“).",
+      "evidence_quotes": [
+        "„Aktoren werden automatisch durch die SPS/PLC gemäß Fahrplan angesteuert; Sollwerte werden per OPC UA in die PLC geschrieben und dort zeitbasiert abgearbeitet“",
+        "„actuators.execute_control_signals — Erfüllt.“",
+        "„Ja, das stimmt … ausschließlich binär Ein/Aus geschaltet.“"
+      ]
+    },
+    {
+      "requirement_id": "actuators.use_case_suitability",
+      "stage_id": "actuators",
+      "status": "fulfilled",
+      "rationale": "Der Use Case ist preisgetriebene Lastverschiebung ohne Netzdienstleistungen/Trading (keine Hochpräzisionsanforderung). Dafür sind binäre Ein/Aus-Aktoren geeignet; zusätzlich bestätigt: keine kontinuierliche/stufenlose Stellbarkeit vorhanden.",
+      "evidence_quotes": [
+        "„actuators.use_case_suitability — Erfüllt.“",
+        "„Der Use Case ist preisgetriebene Lastverschiebung ohne Netzdienstleistungen/Trading (keine Hochpräzisionsanforderung). Dafür sind binäre Ein/Aus-Aktoren geeignet“",
+        "„keine stufenlose Stellmöglichkeit vorhanden, Heizung und Hilfsaggregate nur Ein/Aus.“"
+      ]
+    }
+  ],
+  "strategy_result": {
+    "selected_strategy_id": "benefit_strategy.variable_tariffs",
+    "case_mode": "demo",
+    "viability": "viable",
+    "focus_only_on_selected_strategy": true,
+    "productive_hard_requirements_apply": false,
+    "rationale": "Final ausgewählte Strategie (Fokusentscheidung) als Demo-Case: Intraday-Preissignal-getriebene Lastverschiebung („wie dynamischer Stromtarif“); vom Nutzer als feste Vorgabe („given“) bestätigt; im Demo plausibel/umsetzbar.",
+    "evidence_quotes": [
+      "Final ausgewählte Strategie (Fokusentscheidung): benefit_strategy.variable_tariffs — Demo-Case (nicht produktiv): Intraday-Preissignal-getriebene Lastverschiebung („wie dynamischer Stromtarif“).",
+      "Viabilität (Demo): Ja, als Demo plausibel/umsetzbar gemäß Nutzerfestlegung („given“)",
+      "Fixierung der Strategie: Vom Nutzer als feste Vorgabe („given“) für die Demo bestätigt; keine kritische Neubewertung/Alternativsuche gewünscht.",
+      "Geltende Hard Requirements (produktive Variante) & Einordnung im Demo: Hard Requirement wäre „variabler Tarifvertrag mit variablem Preisbestandteil (oder Bereitschaft dazu)“. Im Demo liegt kein realer Tarif/keine reale Beschaffung vor; stattdessen wird das Intraday-Preissignal als hypothetisches Tarifsignal genutzt."
+    ]
+  }
+}

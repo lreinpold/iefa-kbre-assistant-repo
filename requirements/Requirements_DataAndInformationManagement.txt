@@ -1,0 +1,5 @@
+Data and Information Management
+If the target operating concept requires automated data exchange, a suitable data and information management or integration component must automatically coordinate and route data between all relevant components so that required data is delivered to the correct consumers when needed. Manual or ad-hoc point-to-point transfers do not fulfill this requirement.
+Interoperability of data must be ensured. This means that data and information exchanged internally and externally must be semantically unambiguous.
+It must be assured that data and information is correctly distributed among various IT components. This means that data and information must be sent to the correct IT components at the correct time.
+It must be possible for the data and information management to access data and information in all energy flexibility related IT components.

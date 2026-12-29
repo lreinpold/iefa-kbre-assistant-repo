@@ -1,0 +1,318 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "assessment_comparison",
+  "case_id": "distillation_column_raw",
+  "session_id": "distcol_raw_live_20260919_001",
+  "catalog_id": "energy-flexibility-requirements",
+  "summary": {
+    "exact_match": false,
+    "expected_requirement_count": 120,
+    "observed_requirement_count": 120,
+    "matched_status_count": 103,
+    "status_accuracy": 0.8583333333333333,
+    "missing_requirement_count": 0,
+    "unexpected_requirement_count": 0,
+    "status_mismatch_count": 17,
+    "strategy_mismatch_count": 0,
+    "artifact_consistency_error_count": 0
+  },
+  "expected_status_distribution": {
+    "fulfilled": 9,
+    "partially_fulfilled": 3,
+    "not_fulfilled": 67,
+    "not_applicable": 41,
+    "unclear": 0
+  },
+  "observed_status_distribution": {
+    "fulfilled": 9,
+    "partially_fulfilled": 7,
+    "not_fulfilled": 60,
+    "not_applicable": 44,
+    "unclear": 0
+  },
+  "confusion_matrix": {
+    "fulfilled": {
+      "fulfilled": 8,
+      "partially_fulfilled": 1,
+      "not_fulfilled": 0,
+      "not_applicable": 0,
+      "unclear": 0
+    },
+    "partially_fulfilled": {
+      "fulfilled": 0,
+      "partially_fulfilled": 2,
+      "not_fulfilled": 1,
+      "not_applicable": 0,
+      "unclear": 0
+    },
+    "not_fulfilled": {
+      "fulfilled": 0,
+      "partially_fulfilled": 4,
+      "not_fulfilled": 56,
+      "not_applicable": 7,
+      "unclear": 0
+    },
+    "not_applicable": {
+      "fulfilled": 1,
+      "partially_fulfilled": 0,
+      "not_fulfilled": 3,
+      "not_applicable": 37,
+      "unclear": 0
+    },
+    "unclear": {
+      "fulfilled": 0,
+      "partially_fulfilled": 0,
+      "not_fulfilled": 0,
+      "not_applicable": 0,
+      "unclear": 0
+    }
+  },
+  "missing_requirement_ids": [],
+  "unexpected_requirement_ids": [],
+  "status_mismatches": [
+    {
+      "requirement_id": "actuators.use_case_suitability",
+      "stage_id": "actuators",
+      "expected_status": "fulfilled",
+      "observed_status": "partially_fulfilled",
+      "expected_rationale": "Der nicht hochpräzise Demo-Case ist explizit für binäre Ein/Aus-Aktorik ausgelegt.",
+      "observed_rationale": "Für Szenarien mit kontinuierlichen Intraday-Preisen sieht der Katalog potenziell kontinuierlich steuerbare Aktoren zur präzisen Leistungsanpassung vor. Da die Anlage rein binär (Ein/Aus) schaltet und keine stufenlose Leistungsregelung besitzt, ist die Anpassungsgenauigkeit hardwareseitig auf diskrete Betriebszustände begrenzt."
+    },
+    {
+      "requirement_id": "communication.external_actor_exchange",
+      "stage_id": "communication",
+      "expected_status": "not_fulfilled",
+      "observed_status": "partially_fulfilled",
+      "expected_rationale": "Der automatisierte Use Case hängt von aktuellen externen Intraday-Preisen ab; diese werden derzeit nur manuell beschafft und nicht automatisch maschinenlesbar abgerufen.",
+      "observed_rationale": "Der automatisierte Anwendungsfall hängt von externen Intraday-Strompreisen ab. Diese Daten können aktuell manuell für definierte Zeiträume bezogen werden, eine zyklische oder automatisierte maschinenlesbare Schnittstelle für den laufenden Abruf in der benötigten Frequenz und Verfügbarkeit ist jedoch nicht implementiert."
+    },
+    {
+      "requirement_id": "communication.internal_component_exchange",
+      "stage_id": "communication",
+      "expected_status": "not_fulfilled",
+      "observed_status": "partially_fulfilled",
+      "expected_rationale": "Interner Austausch funktioniert nur Best Effort; eine jederzeitige Verfügbarkeit ist nicht abgesichert.",
+      "observed_rationale": "Eine Verbindung zwischen dem zentralen PC und der SPS besteht und erlaubt die Nutzung von Werten über die Entwicklungsumgebung. Ein gesicherter, robuster Datenaustausch ist jedoch nicht jederzeit gewährleistet, da die Kommunikation nur auf Best-Effort-Basis abläuft."
+    },
+    {
+      "requirement_id": "control.receive_automatic_commands",
+      "stage_id": "control",
+      "expected_status": "not_fulfilled",
+      "observed_status": "partially_fulfilled",
+      "expected_rationale": "Das Steuerungsprogramm kann keine Fahrplan-Sollwerte empfangen; es lässt sich nur starten und stoppen.",
+      "observed_rationale": "Da ein vollautomatisierter Betrieb angestrebt wird, müssen Fahrplanbefehle und Sollwerte automatisiert empfangen werden können. Die Steuerung unterstützt derzeit lediglich externen Start und Stopp; ein dynamisches Übermitteln oder Schreiben von Sollwerten und Steuerbefehlen von außen in das laufende Programm ist nicht möglich."
+    },
+    {
+      "requirement_id": "data_and_information_management.component_access",
+      "stage_id": "data_and_information_management",
+      "expected_status": "partially_fulfilled",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Der zentrale PC erreicht die SPS-Werte und lokale Dateien, hat aber keinen direkten maschinenlesbaren Zugriff auf aktuelle Marktpreise.",
+      "observed_rationale": "Es existiert keine Datenmanagement-Instanz, die Zugriff auf Daten in allen energieflexibilitätsrelevanten IT-Komponenten hat (insbesondere fehlt der maschinenlesbare Zugriff auf externe Preisdaten)."
+    },
+    {
+      "requirement_id": "execution.automate_control_command_generation",
+      "stage_id": "execution",
+      "expected_status": "not_fulfilled",
+      "observed_status": "not_applicable",
+      "expected_rationale": "Eine automatisierte Befehlserzeugung existiert nicht.",
+      "observed_rationale": "Die Bedingung einer automatisierten Ausführung von Betriebsplänen oder Flexibilitätsabrufen ist im Status quo nicht gegeben, da Fahrpläne derzeit weder existieren noch ausgeführt werden."
+    },
+    {
+      "requirement_id": "execution.send_commands_to_control_system",
+      "stage_id": "execution",
+      "expected_status": "not_fulfilled",
+      "observed_status": "partially_fulfilled",
+      "expected_rationale": "Im laufenden Betrieb können keine Sollwerte an die SPS übertragen werden; Aktorwerte lassen sich nur über die Entwicklungsumgebung forcen.",
+      "observed_rationale": "Ein externer Start des SPS-Programms ist möglich und Aktorwerte können im Engineering-Tool forciert werden; eine dynamische oder automatisierte Befehls- und Werteübertragung in das laufende Steuerprogramm existiert jedoch nicht."
+    },
+    {
+      "requirement_id": "forecast.market_participation_load",
+      "stage_id": "forecast",
+      "expected_status": "not_applicable",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Der Demo umfasst weder Markt- oder Netzdienstleistungsteilnahme, Peak Load Shaving, Eigenerzeugung noch externe Akteure mit Lastprognosebedarf.",
+      "observed_rationale": "Für den Anwendungsfall der Teilnahme am kontinuierlichen Intraday-Strommarkt wird keine elektrische Lastprognose für die Ressource erstellt."
+    },
+    {
+      "requirement_id": "human_machine_interface.display_flexibility",
+      "stage_id": "human_machine_interface",
+      "expected_status": "not_applicable",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Die Anforderung dient reaktiven Flexibility Calls; der Demo-Case ist proaktiv und hat keine solchen Abrufe.",
+      "observed_rationale": "Eine Visualisierung aktueller oder prognostizierter Energieflexibilität ist mangels HMI nicht gegeben."
+    },
+    {
+      "requirement_id": "planning_model.energy_carrier_costs",
+      "stage_id": "planning_model",
+      "expected_status": "not_fulfilled",
+      "observed_status": "not_applicable",
+      "expected_rationale": "Es existiert kein Planungsmodell, in dem dieser Aspekt abgebildet sein könnte. Stromkosten gehen in keine Planung ein.",
+      "observed_rationale": "Außer Strom werden keine weiteren Energieträger (wie Gas oder Fernwärme) eingesetzt."
+    },
+    {
+      "requirement_id": "planning_model.process_quality_relationship",
+      "stage_id": "planning_model",
+      "expected_status": "not_fulfilled",
+      "observed_status": "not_applicable",
+      "expected_rationale": "Prozessqualitätsrelevante Größen sind vorhanden: Produkt fällt erst oberhalb von 90 °C Kopftemperatur an, und die schwankende Labortemperatur beeinflusst die Produktionsrate. Ein Planungsmodell, das diesen Zusammenhang mit dem Energieverbrauch abbildet, existiert nicht.",
+      "observed_rationale": "Prozessqualitätsindikatoren sind für die Kolonne im Testbetrieb nicht relevant."
+    },
+    {
+      "requirement_id": "planning_model.state_durations",
+      "stage_id": "planning_model",
+      "expected_status": "not_fulfilled",
+      "observed_status": "not_applicable",
+      "expected_rationale": "Es existiert kein Planungsmodell, in dem dieser Aspekt abgebildet sein könnte. Die bekannte Aufheizdauer von 30 Minuten ist reines Erfahrungswissen.",
+      "observed_rationale": "Es existieren für die Betriebszustände im Testbetrieb keine einzuhaltenden minimalen oder maximalen Verweildauern."
+    },
+    {
+      "requirement_id": "sensors.incoming_material_flow_measurement",
+      "stage_id": "sensors",
+      "expected_status": "not_applicable",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Es bestehen keine prozessualen Zulaufabhängigkeiten oder verarbeitungsbedingten Rohstofffluss-Constraints.",
+      "observed_rationale": "Der Zulauf des Rohwassers in das System wird nicht kontinuierlich erfasst."
+    },
+    {
+      "requirement_id": "sensors.other_physical_quantity_measurement",
+      "stage_id": "sensors",
+      "expected_status": "not_applicable",
+      "observed_status": "fulfilled",
+      "expected_rationale": "Kühl- und Kondensatorbedingungen gelten konstant; weitere relevante physikalische Einflussgrößen sind für den Testfall nicht definiert.",
+      "observed_rationale": "Relevante physikalische Einflussgrößen auf die Energieumwandlung werden über Temperatur- und Leistungsmessungen abgedeckt."
+    },
+    {
+      "requirement_id": "simulation.development_testing",
+      "stage_id": "simulation",
+      "expected_status": "not_fulfilled",
+      "observed_status": "not_applicable",
+      "expected_rationale": "Es existiert kein Simulationsmodell, das für Entwicklung oder Test genutzt werden könnte.",
+      "observed_rationale": "Die Nutzung von Simulationsmodellen zum Vortesten von Planungsmodellen und Ausführungskomponenten während des Engineerings ist für das Demonstrationsszenario nicht vorgesehen."
+    },
+    {
+      "requirement_id": "simulation.predeployment_feasibility",
+      "stage_id": "simulation",
+      "expected_status": "not_fulfilled",
+      "observed_status": "not_applicable",
+      "expected_rationale": "Das Anlagenverhalten ist nur über streuende Erfahrungswerte bekannt und wird von keinem Planungsmodell exakt abgebildet; eine simulative Machbarkeitsprüfung von Fahrplänen vor der Ausführung existiert nicht.",
+      "observed_rationale": "Eine Vorab-Evaluierung von Fahrplänen in einer Simulationsumgebung ist für den Demonstrationsbetrieb nicht erforderlich und nicht vorgesehen; die Erprobung erfolgt direkt an der realen Anlage."
+    },
+    {
+      "requirement_id": "simulation.process_understanding",
+      "stage_id": "simulation",
+      "expected_status": "not_fulfilled",
+      "observed_status": "not_applicable",
+      "expected_rationale": "Die genannten Zahlenwerte sind Erfahrungswerte mit unverstandener Streuung; Simulationen werden zum Prozessverständnis nicht eingesetzt.",
+      "observed_rationale": "Der Einsatz von Simulationen zur Ursachenforschung von Prozessstreuungen oder Energieverlusten ist für den Testbetrieb explizit nicht geplant."
+    }
+  ],
+  "strategy_mismatches": [],
+  "artifact_consistency_errors": [],
+  "stage_results": {
+    "sensors": {
+      "expected": 16,
+      "observed": 16,
+      "matched": 14,
+      "status_mismatched": 2,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "operational_planning": {
+      "expected": 10,
+      "observed": 10,
+      "matched": 10,
+      "status_mismatched": 0,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "planning_model": {
+      "expected": 25,
+      "observed": 25,
+      "matched": 22,
+      "status_mismatched": 3,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "execution": {
+      "expected": 6,
+      "observed": 6,
+      "matched": 4,
+      "status_mismatched": 2,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "forecast": {
+      "expected": 10,
+      "observed": 10,
+      "matched": 9,
+      "status_mismatched": 1,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "simulation": {
+      "expected": 3,
+      "observed": 3,
+      "matched": 0,
+      "status_mismatched": 3,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "data_and_information_management": {
+      "expected": 4,
+      "observed": 4,
+      "matched": 3,
+      "status_mismatched": 1,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "analytics": {
+      "expected": 15,
+      "observed": 15,
+      "matched": 15,
+      "status_mismatched": 0,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "human_machine_interface": {
+      "expected": 14,
+      "observed": 14,
+      "matched": 13,
+      "status_mismatched": 1,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "communication": {
+      "expected": 6,
+      "observed": 6,
+      "matched": 4,
+      "status_mismatched": 2,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "data_storage": {
+      "expected": 5,
+      "observed": 5,
+      "matched": 5,
+      "status_mismatched": 0,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "control": {
+      "expected": 4,
+      "observed": 4,
+      "matched": 3,
+      "status_mismatched": 1,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "actuators": {
+      "expected": 2,
+      "observed": 2,
+      "matched": 1,
+      "status_mismatched": 1,
+      "missing": 0,
+      "unexpected": 0
+    }
+  }
+}

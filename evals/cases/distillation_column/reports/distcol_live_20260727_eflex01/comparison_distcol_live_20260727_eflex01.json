@@ -1,0 +1,270 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "assessment_comparison",
+  "case_id": "distillation_column",
+  "session_id": "distcol_live_20260727_eflex01",
+  "catalog_id": "energy-flexibility-requirements",
+  "summary": {
+    "exact_match": false,
+    "expected_requirement_count": 120,
+    "observed_requirement_count": 120,
+    "matched_status_count": 109,
+    "status_accuracy": 0.9083333333333333,
+    "missing_requirement_count": 0,
+    "unexpected_requirement_count": 0,
+    "status_mismatch_count": 11,
+    "strategy_mismatch_count": 0,
+    "artifact_consistency_error_count": 0
+  },
+  "expected_status_distribution": {
+    "fulfilled": 35,
+    "partially_fulfilled": 19,
+    "not_fulfilled": 21,
+    "not_applicable": 45,
+    "unclear": 0
+  },
+  "observed_status_distribution": {
+    "fulfilled": 33,
+    "partially_fulfilled": 20,
+    "not_fulfilled": 20,
+    "not_applicable": 45,
+    "unclear": 2
+  },
+  "confusion_matrix": {
+    "fulfilled": {
+      "fulfilled": 31,
+      "partially_fulfilled": 2,
+      "not_fulfilled": 0,
+      "not_applicable": 1,
+      "unclear": 1
+    },
+    "partially_fulfilled": {
+      "fulfilled": 1,
+      "partially_fulfilled": 17,
+      "not_fulfilled": 1,
+      "not_applicable": 0,
+      "unclear": 0
+    },
+    "not_fulfilled": {
+      "fulfilled": 0,
+      "partially_fulfilled": 1,
+      "not_fulfilled": 18,
+      "not_applicable": 1,
+      "unclear": 1
+    },
+    "not_applicable": {
+      "fulfilled": 1,
+      "partially_fulfilled": 0,
+      "not_fulfilled": 1,
+      "not_applicable": 43,
+      "unclear": 0
+    },
+    "unclear": {
+      "fulfilled": 0,
+      "partially_fulfilled": 0,
+      "not_fulfilled": 0,
+      "not_applicable": 0,
+      "unclear": 0
+    }
+  },
+  "missing_requirement_ids": [],
+  "unexpected_requirement_ids": [],
+  "status_mismatches": [
+    {
+      "requirement_id": "analytics.real_time",
+      "stage_id": "analytics",
+      "expected_status": "not_fulfilled",
+      "observed_status": "not_applicable",
+      "expected_rationale": "Die vorhandenen manuellen Offline-Analysen sind keine Echtzeit-Analytics.",
+      "observed_rationale": "Echtzeit-Analytics wurde für den Demo-Use-Case als nicht erforderlich eingeordnet, da kein High-Precision-Use-Case vorliegt (diskrete Ein/Aus-Fahrweise; keine Netzdienstleistungen/Profilnachfahren)."
+    },
+    {
+      "requirement_id": "control.higher_level_sensor_access",
+      "stage_id": "control",
+      "expected_status": "fulfilled",
+      "observed_status": "partially_fulfilled",
+      "expected_rationale": "Höhere IT-Komponenten können relevante SPS-Sensorwerte per OPC UA lesen.",
+      "observed_rationale": "Über den nativen OPC‑UA‑Server der PLC sind alle PLC-angebundenen relevanten Sensorwerte/Zustände (u. a. Kopf-/Bodentemperatur, Behälter- und Schaltzustände) für IT-Systeme auslesbar. Nicht abgedeckt ist die Labor‑Raumtemperatur, da sie nicht an die PLC angebunden ist und manuell abgelesen werden muss."
+    },
+    {
+      "requirement_id": "data_storage.planning_model_data",
+      "stage_id": "data_storage",
+      "expected_status": "partially_fulfilled",
+      "observed_status": "fulfilled",
+      "expected_rationale": "Mehrstündige Kampagnendatensätze sind vorhanden, aber es gibt weder kontinuierliches Logging noch Historian oder Datenbank für eine fortlaufende, wiederholbare Nutzung.",
+      "observed_rationale": "Für Entwicklung/Evaluierung des Planning Models werden Daten gezielt erhoben und gespeichert (Modellfit/Simulation; Zusammenhang Energieeinsatz ↔ Nutzen/Produktion wird damit datenbasiert gestützt)."
+    },
+    {
+      "requirement_id": "execution.automate_control_command_generation",
+      "stage_id": "execution",
+      "expected_status": "fulfilled",
+      "observed_status": "unclear",
+      "expected_rationale": "Sollwerte werden automatisiert, zeitgerecht und direkt per OPC UA an die SPS übertragen.",
+      "observed_rationale": "Während der Laufzeit werden Sollwerte automatisch zu den Ausführungszeiten geschrieben; unklar ist jedoch, ob der initiale Upload/Aktivierung des Fahrplans (nach Optimierung) automatisch oder manuell gestartet wird."
+    },
+    {
+      "requirement_id": "execution.replan_or_internal_flex_call",
+      "stage_id": "execution",
+      "expected_status": "not_fulfilled",
+      "observed_status": "partially_fulfilled",
+      "expected_rationale": "Es gibt weder automatische Abweichungserkennung mit ausgelöstem Replanning noch interne Flexibilitätsaufrufe.",
+      "observed_rationale": "Es existiert ein (manueller) Reaktionspfad über manuelle Neuoptimierung bei manuell erkannter Abweichung, jedoch fehlen die zentralen Elemente eines robusten Execution-Loops."
+    },
+    {
+      "requirement_id": "human_machine_interface.display_benefits_and_drawbacks",
+      "stage_id": "human_machine_interface",
+      "expected_status": "not_fulfilled",
+      "observed_status": "unclear",
+      "expected_rationale": "Es existiert kein HMI. Die SPS-Entwicklungsumgebung ist kein Ersatz für die geforderte Bedien- oder Anzeigeoberfläche.",
+      "observed_rationale": "Vom Nutzer ausdrücklich nicht festgelegt; liegt außerhalb des Status‑quo‑Assessments und bleibt daher unklar."
+    },
+    {
+      "requirement_id": "human_machine_interface.display_flexibility",
+      "stage_id": "human_machine_interface",
+      "expected_status": "not_applicable",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Die Anforderung dient reaktiven Flexibility Calls; der Demo-Case ist proaktiv und hat keine solchen Abrufe.",
+      "observed_rationale": "Keine HMI vorhanden."
+    },
+    {
+      "requirement_id": "operational_planning.ensure_energy_targets",
+      "stage_id": "operational_planning",
+      "expected_status": "not_applicable",
+      "observed_status": "fulfilled",
+      "expected_rationale": "Für den Testfall existieren keine separaten Last-, Energieverbrauchs- oder Erzeugungsziele.",
+      "observed_rationale": "Zusätzliche Energie-Konversionsziele (z. B. Peak Shaving, Energieeinsparung, feste Lastgrenzen) sind nicht gesetzt; damit existiert im konkreten Setup kein zusätzlicher Zielerfüllungsbedarf."
+    },
+    {
+      "requirement_id": "planning_model.transition_conditions",
+      "stage_id": "planning_model",
+      "expected_status": "fulfilled",
+      "observed_status": "not_applicable",
+      "expected_rationale": "Die feste Sequenz ist abgebildet; weitere Übergangsbedingungen existieren im abgegrenzten Testfall nicht.",
+      "observed_rationale": "Laut Nutzer gibt es keine (weiteren) Übergangsbedingungen; >90\f°C ist Produktionsbedingung, kein Zustandsübergang."
+    },
+    {
+      "requirement_id": "sensors.material_storage_fill_level",
+      "stage_id": "sensors",
+      "expected_status": "fulfilled",
+      "observed_status": "partially_fulfilled",
+      "expected_rationale": "Der separate Produktbehälter ist der einzige dedizierte Materialspeicher und wird kontinuierlich quantitativ gemessen.",
+      "observed_rationale": "Produktbehälter mit kontinuierlichem Füllstand; Bodenbehälter nur Niedrigstandsensor (binär)."
+    },
+    {
+      "requirement_id": "simulation.development_testing",
+      "stage_id": "simulation",
+      "expected_status": "partially_fulfilled",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Die Simulation diente der Entwicklung des Planungsmodells, testet aber keine Execution-Komponenten, Kommunikation, Replanung oder Fehlerfälle.",
+      "observed_rationale": "Simulationsmodelle wurden nicht genutzt, um Planungsmodell und Ausführungskomponenten systematisch zu testen (weder MILP‑Planer gegen Simulation noch SiL für Execution/Kommunikation/Neuplanung/Fehlerfälle)."
+    }
+  ],
+  "strategy_mismatches": [],
+  "artifact_consistency_errors": [],
+  "stage_results": {
+    "sensors": {
+      "expected": 16,
+      "observed": 16,
+      "matched": 15,
+      "status_mismatched": 1,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "operational_planning": {
+      "expected": 10,
+      "observed": 10,
+      "matched": 9,
+      "status_mismatched": 1,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "planning_model": {
+      "expected": 25,
+      "observed": 25,
+      "matched": 24,
+      "status_mismatched": 1,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "execution": {
+      "expected": 6,
+      "observed": 6,
+      "matched": 4,
+      "status_mismatched": 2,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "forecast": {
+      "expected": 10,
+      "observed": 10,
+      "matched": 10,
+      "status_mismatched": 0,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "simulation": {
+      "expected": 3,
+      "observed": 3,
+      "matched": 2,
+      "status_mismatched": 1,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "data_and_information_management": {
+      "expected": 4,
+      "observed": 4,
+      "matched": 4,
+      "status_mismatched": 0,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "analytics": {
+      "expected": 15,
+      "observed": 15,
+      "matched": 14,
+      "status_mismatched": 1,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "human_machine_interface": {
+      "expected": 14,
+      "observed": 14,
+      "matched": 12,
+      "status_mismatched": 2,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "communication": {
+      "expected": 6,
+      "observed": 6,
+      "matched": 6,
+      "status_mismatched": 0,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "data_storage": {
+      "expected": 5,
+      "observed": 5,
+      "matched": 4,
+      "status_mismatched": 1,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "control": {
+      "expected": 4,
+      "observed": 4,
+      "matched": 3,
+      "status_mismatched": 1,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "actuators": {
+      "expected": 2,
+      "observed": 2,
+      "matched": 2,
+      "status_mismatched": 0,
+      "missing": 0,
+      "unexpected": 0
+    }
+  }
+}

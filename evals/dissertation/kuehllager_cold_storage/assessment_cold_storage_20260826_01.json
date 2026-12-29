@@ -1,0 +1,1133 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "assessment_artifact",
+  "session_id": "cold_storage_20260826_01",
+  "case_id": "cold_storage",
+  "catalog_id": "energy-flexibility-requirements",
+  "generation": {
+    "method": "llm_post_hoc",
+    "model": "gemini-3.5-flash",
+    "note": "Transcribed after the interactive run exclusively from the persisted stage summaries; the catalog supplied IDs and schema."
+  },
+  "inputs": [
+    {
+      "kind": "requirement_catalog",
+      "path": "evals/requirements_catalog.json",
+      "sha256": "c38468148c091bb8cfaa0a590e3f3c985266d4d83563c4a0a593e877ca4043ac"
+    },
+    {
+      "kind": "session_log",
+      "path": "logs_v2/session_cold_storage_20260826_01.jsonl",
+      "sha256": "a6e45903cc1b58c5421638e0da395a4bbe49cbd7406d098b6ca59f9084af0840"
+    },
+    {
+      "kind": "state",
+      "path": "logs_v2/state_cold_storage_20260826_01.json",
+      "sha256": "d3bdd8be8b6d06274dcfa50af9726805184b5bd48886b65d89bc9561448f321e"
+    },
+    {
+      "kind": "system_description",
+      "path": "docs/cold_storage_desc.txt",
+      "sha256": "512537fe6f543038654b3821c192ad41d241c212048bcdebdfde337ac9f8d437"
+    }
+  ],
+  "assessments": [
+    {
+      "requirement_id": "sensors.material_storage_fill_level",
+      "stage_id": "sensors",
+      "status": "not_applicable",
+      "rationale": "Es sind keine externen Materialspeicher für die Kälteanlage vorhanden.",
+      "evidence_quotes": [
+        "Bestätigt in Stage *subsystems* und der aktuellen Sensors-Evaluation."
+      ]
+    },
+    {
+      "requirement_id": "sensors.process_inherent_storage_state",
+      "stage_id": "sensors",
+      "status": "fulfilled",
+      "rationale": "Die Lufttemperaturen im Kühl- und Tiefkühlraum (relevante Zustandsgrößen der physikalisch integrierten thermischen Trägheit) werden kontinuierlich quantitativ erfasst.",
+      "evidence_quotes": [
+        "Die Temperaturen beider Räume werden als konkrete Werte gemessen und mindestens alle 15 Minuten protokolliert."
+      ]
+    },
+    {
+      "requirement_id": "sensors.energy_storage_state_of_charge",
+      "stage_id": "sensors",
+      "status": "not_applicable",
+      "rationale": "Es sind keine externen Energiespeicher (z. B. elektrochemische oder thermische Speicher) am System vorhanden.",
+      "evidence_quotes": [
+        "Systembeschreibung aus Stage *subsystems*."
+      ]
+    },
+    {
+      "requirement_id": "sensors.storage_energy_flows",
+      "stage_id": "sensors",
+      "status": "not_applicable",
+      "rationale": "Da keine externen Energiespeicher existieren, ist dieses Requirement nicht zutreffend.",
+      "evidence_quotes": [
+        "Systembeschreibung aus Stage *subsystems*."
+      ]
+    },
+    {
+      "requirement_id": "sensors.energy_generation_measurement",
+      "stage_id": "sensors",
+      "status": "fulfilled",
+      "rationale": "Die Erzeugungsleistung der standorteigenen PV-Anlage wird kontinuierlich messtechnisch erfasst.",
+      "evidence_quotes": [
+        "Die tatsächliche PV-Erzeugung wird ebenfalls gemessen und mindestens alle 15 Minuten protokolliert."
+      ]
+    },
+    {
+      "requirement_id": "sensors.energy_consumption_measurement",
+      "stage_id": "sensors",
+      "status": "fulfilled",
+      "rationale": "Der elektrische Energiebedarf der Kältemaschinen wird kontinuierlich messtechnisch erfasst.",
+      "evidence_quotes": [
+        "Der Stromverbrauch der Kältemaschinen wird gemessen und mindestens alle 15 Minuten protokolliert."
+      ]
+    },
+    {
+      "requirement_id": "sensors.waste_flow_measurement",
+      "stage_id": "sensors",
+      "status": "not_applicable",
+      "rationale": "Es existieren keine kapazitätsbegrenzten Abfall- oder Nebenproduktströme, die eine Messung erfordern würden.",
+      "evidence_quotes": [
+        "Es gibt keine relevanten kapazitätsbegrenzten Abfall-, Nebenprodukt-, Kondensat- oder Entsorgungsströme"
+      ]
+    },
+    {
+      "requirement_id": "sensors.incoming_material_flow_measurement",
+      "stage_id": "sensors",
+      "status": "not_applicable",
+      "rationale": "Es handelt sich um eine reine Kälteanlage zur Lagerung; prozessuale Einschränkungen bezüglich eingehender Rohstoffe, die eine Messung erfordern, liegen nicht vor.",
+      "evidence_quotes": [
+        "Systembeschreibung; Warenströme werden nicht messtechnisch erfasst."
+      ]
+    },
+    {
+      "requirement_id": "sensors.product_flow_measurement",
+      "stage_id": "sensors",
+      "status": "not_applicable",
+      "rationale": "Das System dient der Lagerung und erzeugt keine materiellen Produkte, deren Fluss gemessen werden müsste.",
+      "evidence_quotes": [
+        "Systembeschreibung."
+      ]
+    },
+    {
+      "requirement_id": "sensors.actuator_position_tracking",
+      "stage_id": "sensors",
+      "status": "fulfilled",
+      "rationale": "Die vom PLC geschalteten Verdichterzustände sowie die Temperatursollwerte sind als Variablen in der Steuerung verfügbar und werden protokolliert.",
+      "evidence_quotes": [
+        "Die relevanten Aktorzustände und Stellgrößen werden gemessen und protokolliert; dazu gehören die Temperatur-Sollwerte und die vom PLC geschalteten Verdichterzustände."
+      ]
+    },
+    {
+      "requirement_id": "sensors.process_variable_measurement",
+      "stage_id": "sensors",
+      "status": "not_applicable",
+      "rationale": "Über die separat bewerteten Raumtemperaturen hinaus sind keine weiteren Prozessvariablen (wie z. B. Kältemitteldrücke) für den Anwendungsfall erforderlich.",
+      "evidence_quotes": [
+        "Kältemitteldrücke werden nicht gemessen und sind für diesen Fall nicht erforderlich."
+      ]
+    },
+    {
+      "requirement_id": "sensors.state_variable_measurement",
+      "stage_id": "sensors",
+      "status": "not_applicable",
+      "rationale": "Die relevanten thermischen Zustandsgrößen (Raumtemperaturen) werden exklusiv im Rahmen der prozessintegrierten Speicher bewertet (sensors.process_inherent_storage_state). Weitere Zustandsvariablen sind nicht relevant.",
+      "evidence_quotes": [
+        "Systembeschreibung."
+      ]
+    },
+    {
+      "requirement_id": "sensors.grid_state_measurement",
+      "stage_id": "sensors",
+      "status": "not_applicable",
+      "rationale": "Es werden keine Netzdienstleistungen erbracht. Eine Messung des Netzzustands ist nicht vorgesehen.",
+      "evidence_quotes": [
+        "Bestätigt in Stage *benefit_strategy*."
+      ]
+    },
+    {
+      "requirement_id": "sensors.other_physical_quantity_measurement",
+      "stage_id": "sensors",
+      "status": "not_applicable",
+      "rationale": "Es existieren keine weiteren physikalischen Größen außerhalb der bereits erfassten, die für den Betrieb relevant sind.",
+      "evidence_quotes": [
+        "Gesamtergebnis der Erhebung."
+      ]
+    },
+    {
+      "requirement_id": "sensors.material_quality_measurement",
+      "stage_id": "sensors",
+      "status": "not_applicable",
+      "rationale": "Es werden im Lagerbetrieb keine Rohstoffe oder Zwischenprodukte verarbeitet, deren Qualitäten gemessen werden müssten.",
+      "evidence_quotes": [
+        "Systembeschreibung."
+      ]
+    },
+    {
+      "requirement_id": "sensors.ambient_condition_measurement",
+      "stage_id": "sensors",
+      "status": "fulfilled",
+      "rationale": "Die Außentemperatur als relevante meteorologische Umgebungsbedingung wird kontinuierlich gemessen.",
+      "evidence_quotes": [
+        "die Außentemperatur wird gemessen und mindestens alle 15 Minuten protokolliert."
+      ]
+    },
+    {
+      "requirement_id": "operational_planning.create_operating_plan",
+      "stage_id": "operational_planning",
+      "status": "fulfilled",
+      "rationale": "Das MILP-Modell erstellt proaktiv zeitaufgelöste Sollwertvorgaben für die thermischen Zonen.",
+      "evidence_quotes": [
+        "Die Pläne legen zeitaufgelöste Temperatur-Sollwerte fest."
+      ]
+    },
+    {
+      "requirement_id": "operational_planning.respect_market_mechanisms",
+      "stage_id": "operational_planning",
+      "status": "not_applicable",
+      "rationale": "Da keine aktive Teilnahme an regulierten Energiemärkten mit Gebotsabgaben stattfindet, sondern lediglich ein variabler Lieferantentarif genutzt wird, entfällt dieses Requirement.",
+      "evidence_quotes": [
+        "Bestätigt in Stage benefit_strategy (Nutzung variabler Tarif, kein Energiehandel)."
+      ]
+    },
+    {
+      "requirement_id": "operational_planning.ensure_production_targets",
+      "stage_id": "operational_planning",
+      "status": "not_applicable",
+      "rationale": "Im reinen Kühllagerbetrieb existieren keine dynamischen Produktionsziele oder einzuhaltende Abkühldauern.",
+      "evidence_quotes": [
+        "Solche zusätzlichen Produktionsziele oder festen Zeitfenster für das Herunterkühlen von Waren gibt es nicht."
+      ]
+    },
+    {
+      "requirement_id": "operational_planning.ensure_energy_targets",
+      "stage_id": "operational_planning",
+      "status": "fulfilled",
+      "rationale": "Die Einhaltung der maximal zulässigen Last (200-kW-Limit) ist als harte Randbedingung im Modell integriert.",
+      "evidence_quotes": [
+        "Das 200-kW-Limit ist im Plan eine harte Randbedingung."
+      ]
+    },
+    {
+      "requirement_id": "operational_planning.keep_variables_within_limits",
+      "stage_id": "operational_planning",
+      "status": "fulfilled",
+      "rationale": "Die zulässigen Temperaturbänder zur Einhaltung der Produktqualität sind als harte Grenzen hinterlegt.",
+      "evidence_quotes": [
+        "Beide Temperaturbänder sind im Plan harte Randbedingungen und müssen über den gesamten Planungshorizont eingehalten werden."
+      ]
+    },
+    {
+      "requirement_id": "operational_planning.optimize_target_quantity",
+      "stage_id": "operational_planning",
+      "status": "fulfilled",
+      "rationale": "Es wird ein mathematischer Algorithmus verwendet, um die Strombezugskosten des Systems gezielt zu minimieren.",
+      "evidence_quotes": [
+        "Ein MILP erstellt vorausschauende Betriebspläne... Stromkostenminimierung ist das primäre Optimierungsziel."
+      ]
+    },
+    {
+      "requirement_id": "operational_planning.suitable_planning_logic",
+      "stage_id": "operational_planning",
+      "status": "fulfilled",
+      "rationale": "Die Erstellung der Pläne basiert auf einer etablierten, mathematischen Optimierungslogik (MILP).",
+      "evidence_quotes": [
+        "Ein MILP erstellt vorausschauende Betriebspläne für die Kälteanlage."
+      ]
+    },
+    {
+      "requirement_id": "operational_planning.multi_objective_weighting",
+      "stage_id": "operational_planning",
+      "status": "fulfilled",
+      "rationale": "Mehrere, teils konkurrierende Ziele (Kosten, Eigenverbrauch, Lastspitzen) werden mathematisch über eine hierarchische Priorisierung abgewogen.",
+      "evidence_quotes": [
+        "Die Ziele sind hierarchisch priorisiert: Stromkostenminimierung ist das primäre Optimierungsziel, PV-Eigenverbrauch und eine weitere Verringerung der Netzbezugsspitze sind sekundär."
+      ]
+    },
+    {
+      "requirement_id": "operational_planning.replanning",
+      "stage_id": "operational_planning",
+      "status": "fulfilled",
+      "rationale": "Abweichungen werden periodisch alle 15 Minuten auf Basis des aktuellen Systemzustands und neuer Prognosen über eine automatische Neuplanung korrigiert.",
+      "evidence_quotes": [
+        "Das MILP plant automatisch alle 15 Minuten mit dem aktuellen Anlagenzustand und aktualisierten Prognosen neu."
+      ]
+    },
+    {
+      "requirement_id": "operational_planning.alternative_plans",
+      "stage_id": "operational_planning",
+      "status": "not_applicable",
+      "rationale": "Die Erstellung alternativer Betriebspläne ist anlagenseitig explizit nicht erwünscht, da genau ein optimaler Fahrplan als ausreichend und betrieblich zielführend bewertet wird.",
+      "evidence_quotes": [
+        "Genau ein optimaler Fahrplan ist für uns ausreichend und so gewollt. Eine Auswahl zwischen Alternativplänen ist nicht erforderlich."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.process_quality_relationship",
+      "stage_id": "planning_model",
+      "status": "fulfilled",
+      "rationale": "Das thermische Zwei-Massen-Modell koppelt die Lufttemperaturen (Qualitätsindikatoren) mathematisch über den Kältebedarf an die elektrische Leistungsaufnahme.",
+      "evidence_quotes": [
+        "Das thermische Zwei-Massen-Modell verknüpft die Raumtemperaturen und die thermische Trägheit mit dem Kältebedarf; der Stromverbrauch is direkt an diesen Kältebedarf gekoppelt."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.production_rate_relationship",
+      "stage_id": "planning_model",
+      "status": "not_applicable",
+      "rationale": "Das Fokussystem stellt Kälteleistung bereit und ist kein Produktionssystem zur Erzeugung materieller Güter.",
+      "evidence_quotes": [
+        "Systemdefinition aus Stage subsystems"
+      ]
+    },
+    {
+      "requirement_id": "planning_model.energy_generation_relationship",
+      "stage_id": "planning_model",
+      "status": "not_applicable",
+      "rationale": "Die Kälteanlage verbraucht elektrische Energie und erzeugt selbst keine Energie (die PV-Anlage ist eine externe Erzeugungseinheit).",
+      "evidence_quotes": [
+        "Systemdefinition aus Stage subsystems"
+      ]
+    },
+    {
+      "requirement_id": "planning_model.external_factors",
+      "stage_id": "planning_model",
+      "status": "partially_fulfilled",
+      "rationale": "Das Modell berücksichtigt den Einfluss der Außentemperatur und die thermische Warenmasse, vernachlässigt jedoch andere hochdynamische externe Störgrößen (Türöffnungen, physikalische Warenbewegungen).",
+      "evidence_quotes": [
+        "Der bekannte kleine Einfluss der Außentemperatur ist abgebildet, ebenso die thermische Masse der eingelagerten Waren als zweite Masse. Eigenschaften und Bewegungen ein- und ausgelagerter Waren sowie Türöffnungen werden dagegen nicht explizit modelliert."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.discrete_operational_states",
+      "stage_id": "planning_model",
+      "status": "not_applicable",
+      "rationale": "Das Planungsmodell nutzt ein vereinfachtes, kontinuierliches Steuerungs- und Optimierungskonzept über Sollwerte und verzichtet auf die binäre Modellierung diskreter Verdichterzustände.",
+      "evidence_quotes": [
+        "Das MILP enthält jedoch keine diskreten Betriebszustände..."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.state_sequences",
+      "stage_id": "planning_model",
+      "status": "not_applicable",
+      "rationale": "Da keine diskreten Betriebszustände modelliert werden, entfallen zulässige Sequenzdefinitionen.",
+      "evidence_quotes": [
+        "Das MILP enthält jedoch keine diskreten Betriebszustände..."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.transition_conditions",
+      "stage_id": "planning_model",
+      "status": "not_applicable",
+      "rationale": "Da keine diskreten Betriebszustände abgebildet sind, sind keine mathematischen Bedingungen für Zustandsübergänge erforderlich.",
+      "evidence_quotes": [
+        "Das MILP enthält jedoch keine diskreten Betriebszustände..."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.state_durations",
+      "stage_id": "planning_model",
+      "status": "not_applicable",
+      "rationale": "Zeiteinschränkungen für diskrete Zustände entfallen. Die Mindestlaufzeiten der Betriebsphasen (1h) werden stattdessen über kontinuierliche Zeitschranken für Sollwertänderungen abgebildet.",
+      "evidence_quotes": [
+        "Das MILP enthält jedoch keine diskreten Betriebszustände; Mindestdauern von je einer Stunde für Kühl- und Aufwärmphasen sind ohne solche Zustände abgebildet..."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.thermal_dynamics",
+      "stage_id": "planning_model",
+      "status": "fulfilled",
+      "rationale": "Die zeitlichen Temperaturverläufe von Luft und gelagerter Ware werden über das Zwei-Massen-Modell über den gesamten Zeithorizont berechnet.",
+      "evidence_quotes": [
+        "Das Zwei-Massen-Modell bildet die zeitlichen Temperaturverläufe von Raumluft und Warenmasse über den gesamten 24-Stunden-Planungshorizont ab."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.storage_state",
+      "stage_id": "planning_model",
+      "status": "not_applicable",
+      "rationale": "Es existieren keine dedizierten externen Material- oder Energiespeicher (z. B. Batterien oder Eisspeicher) am Standort. Die thermische Trägheit wird als systemintegrierter Puffer abgebildet.",
+      "evidence_quotes": [
+        "Systembeschreibung aus Stage subsystems"
+      ]
+    },
+    {
+      "requirement_id": "planning_model.logistic_dependencies",
+      "stage_id": "planning_model",
+      "status": "not_applicable",
+      "rationale": "Es bestehen keine logistischen oder prozessualen Material- oder Medienkopplungen mit vor- oder nachgelagerten Systemen am Standort.",
+      "evidence_quotes": [
+        "Bestätigt in Stage constraints"
+      ]
+    },
+    {
+      "requirement_id": "planning_model.greenhouse_gas_emissions",
+      "stage_id": "planning_model",
+      "status": "not_applicable",
+      "rationale": "Die Reduzierung von CO₂-Emissionen ist für den Betreiber kein Optimierungsziel; eine Modellierung findet nicht statt.",
+      "evidence_quotes": [
+        "Treibhausgasemissionen oder CO₂-Einsparungen sind für diesen Anwendungsfall kein Optimierungsfaktor und werden im Modell nicht abgebildet."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.production_volume",
+      "stage_id": "planning_model",
+      "status": "not_applicable",
+      "rationale": "Die Anlage dient der Kältebereitstellung für die Lagerhaltung und produziert keine physischen Güter.",
+      "evidence_quotes": [
+        "Systembeschreibung aus Stage subsystems"
+      ]
+    },
+    {
+      "requirement_id": "planning_model.operational_boundaries",
+      "stage_id": "planning_model",
+      "status": "fulfilled",
+      "rationale": "Relevante Grenzen des Systems (Temperaturbänder, maximale Anschlussleistung des Standorts, verfahrenstechnische Systemkopplung) sind vollständig im Modell hinterlegt.",
+      "evidence_quotes": [
+        "Das Modell enthält die für uns relevanten Betriebsgrenzen: Temperaturbänder, 200-kW-Grenze, gemeinsamen Betrieb beider Kreise und die Mindestphasendauern."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.relevant_variable_costs",
+      "stage_id": "planning_model",
+      "status": "fulfilled",
+      "rationale": "Alle im Rahmen der Lastverschiebung variablen und betrieblich relevanten Kosten (viertelstündliche Stromkosten) sind abgebildet.",
+      "evidence_quotes": [
+        "Das Modell berücksichtigt die viertelstündlichen Strompreise aus der aktuellen Tarifpreiskurve des Lieferanten."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.capital_costs",
+      "stage_id": "planning_model",
+      "status": "not_applicable",
+      "rationale": "Investitions- und Abschreibungskosten spielen für die operative, kurzfristige 24-Stunden-Fahrplanoptimierung vereinbarungsgemäß keine Rolle.",
+      "evidence_quotes": [
+        "Systemdefinition (Betriebsoptimierung, kein Investitionsszenario)"
+      ]
+    },
+    {
+      "requirement_id": "planning_model.logistics_costs",
+      "stage_id": "planning_model",
+      "status": "not_applicable",
+      "rationale": "Logistische Kosten (z. B. für Entsorgung oder innerbetriebliche Transporte) fallen durch den energie-flexiblen Betrieb nicht an.",
+      "evidence_quotes": [
+        "Personal-, Logistik-, Medien- und Emissionskosten werden nicht berücksichtigt."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.flexibility_revenue",
+      "stage_id": "planning_model",
+      "status": "not_applicable",
+      "rationale": "Eine Vermarktung von Flexibilität über Systemdienstleistungen (z. B. Regelleistung) ist vertraglich und prozessual ausgeschlossen.",
+      "evidence_quotes": [
+        "Bestätigt in Stage benefit_strategy"
+      ]
+    },
+    {
+      "requirement_id": "planning_model.capacity_charges",
+      "stage_id": "planning_model",
+      "status": "not_applicable",
+      "rationale": "Leistungspreise bzw. spitzenlastabhängige Netznutzungsentgelte sind für das Geschäftsmodell finanziell nicht relevant.",
+      "evidence_quotes": [
+        "Bestätigt in Stage benefit_strategy"
+      ]
+    },
+    {
+      "requirement_id": "planning_model.salary_costs",
+      "stage_id": "planning_model",
+      "status": "not_applicable",
+      "rationale": "Die Personaleinsatzplanung ist unabhängig vom energie-flexiblen, vollautomatischen Betrieb der Kälteanlage.",
+      "evidence_quotes": [
+        "Personal-, Logistik-, Medien- und Emissionskosten werden nicht berücksichtigt."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.emission_costs",
+      "stage_id": "planning_model",
+      "status": "not_applicable",
+      "rationale": "Das System unterliegt keinem CO₂-Emissionshandel; monetäre Emissionskosten existieren für den Betreiber nicht.",
+      "evidence_quotes": [
+        "Personal-, Logistik-, Medien- und Emissionskosten werden nicht berücksichtigt."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.production_media_costs",
+      "stage_id": "planning_model",
+      "status": "not_applicable",
+      "rationale": "Für den flexiblen Betrieb der Kälteanlage sind keine weiteren kostenrelevanten Hilfsmedien (wie Druckluft oder Stickstoff) erforderlich.",
+      "evidence_quotes": [
+        "Personal-, Logistik-, Medien- und Emissionskosten werden nicht berücksichtigt."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.material_costs",
+      "stage_id": "planning_model",
+      "status": "not_applicable",
+      "rationale": "Es werden keine Roh- oder Zwischenmaterialien verarbeitet, deren Kosten im Planungszeitraum variieren könnten.",
+      "evidence_quotes": [
+        "Systembeschreibung aus Stage subsystems"
+      ]
+    },
+    {
+      "requirement_id": "planning_model.energy_carrier_costs",
+      "stage_id": "planning_model",
+      "status": "fulfilled",
+      "rationale": "Das Modell bildet die Kosten des primären Energieträgers (elektrischer Strom) zeitvariabel (15-Minuten-Raster) ab.",
+      "evidence_quotes": [
+        "Das Modell berücksichtigt die viertelstündlichen Strompreise aus der aktuellen Tarifpreiskurve des Lieferanten."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.maintenance_costs",
+      "stage_id": "planning_model",
+      "status": "partially_fulfilled",
+      "rationale": "Der mechatronische Verschleiß durch erhöhte Schalthäufigkeit wird heuristisch über einen mathematischen Strafterm für Sollwertänderungen angenähert. Er basiert jedoch nicht auf realen, monetär bewerteten Instandhaltungskosten oder Wartungsintervallen.",
+      "evidence_quotes": [
+        "Zusätzlich wird häufiges Schalten mit einem groben pauschalen Strafterm belegt. Dieser ist nicht aus realen Wartungskosten abgeleitet und bildet Instandhaltungs- und Lebensdauereffekte nur näherungsweise ab..."
+      ]
+    },
+    {
+      "requirement_id": "execution.replan_or_internal_flex_call",
+      "stage_id": "execution",
+      "status": "not_fulfilled",
+      "rationale": "Das System erkennt Plan-Ist-Abweichungen nicht automatisch; Abweichungen im Betrieb triggern keine ereignisbasierte Neuplanung und führen nicht zu internen Flexibility Calls.",
+      "evidence_quotes": [
+        "Plan-Ist-Abweichungen werden nicht automatisch erkannt und lösen daher keine ereignisgesteuerte Neuplanung aus."
+      ]
+    },
+    {
+      "requirement_id": "execution.distribute_reactive_flex_calls",
+      "stage_id": "execution",
+      "status": "not_applicable",
+      "rationale": "Das Gesamtsystem nutzt einen rein proaktiven fahrplanbasierten Optimierungsansatz (keine reaktive Vermarktung oder Reaktion auf externe/interne Lastabwurfsignale).",
+      "evidence_quotes": [
+        "Bestätigt in Stage *benefit_strategy* (Optimierung auf Strompreissignale 36h im Voraus)."
+      ]
+    },
+    {
+      "requirement_id": "execution.generate_accurate_control_commands",
+      "stage_id": "execution",
+      "status": "fulfilled",
+      "rationale": "Die Temperatur-Sollwerte werden als kontinuierliche Steuerbefehle direkt aus der MPC-Funktion erzeugt, um die Fahrplanziele präzise im realen System abzubilden.",
+      "evidence_quotes": [
+        "Die cloudbasierte MPC-Funktion liegt zwischen MILP und lokaler PLC. Sie überträgt die Temperatur-Sollwerte automatisch..."
+      ]
+    },
+    {
+      "requirement_id": "execution.automate_control_command_generation",
+      "stage_id": "execution",
+      "status": "fulfilled",
+      "rationale": "Die Erstellung und Übergabe der Sollwert-Befehle erfolgt vollständig automatisiert im Hintergrund ohne Bedienerinteraktion.",
+      "evidence_quotes": [
+        "...eine manuelle Eingabe ist nicht nötig."
+      ]
+    },
+    {
+      "requirement_id": "execution.send_commands_to_control_system",
+      "stage_id": "execution",
+      "status": "fulfilled",
+      "rationale": "Die Steuerbefehle werden direkt an die Steuerungsebene (lokale SPS) übertragen.",
+      "evidence_quotes": [
+        "Sie überträgt die Temperatur-Sollwerte automatisch [...] an die PLC..."
+      ]
+    },
+    {
+      "requirement_id": "execution.send_commands_at_appropriate_times",
+      "stage_id": "execution",
+      "status": "fulfilled",
+      "rationale": "Die Ausführungsschnittstelle stellt sicher, dass die Steuerbefehle exakt zu den im Fahrplan definierten Zeiten übermittelt werden.",
+      "evidence_quotes": [
+        "Sie überträgt die Temperatur-Sollwerte automatisch zu den vorgesehenen Ausführungszeitpunkten an die PLC..."
+      ]
+    },
+    {
+      "requirement_id": "forecast.market_participation_load",
+      "stage_id": "forecast",
+      "status": "not_applicable",
+      "rationale": "Das System nimmt nicht aktiv an regulierten Energie- oder Regelleistungsmärkten teil, sondern optimiert den Betrieb passiv auf Basis eines variablen Lieferantentarifs.",
+      "evidence_quotes": [
+        "Bestätigt in Stage *benefit_strategy*."
+      ]
+    },
+    {
+      "requirement_id": "forecast.self_generation_load",
+      "stage_id": "forecast",
+      "status": "partially_fulfilled",
+      "rationale": "Für den Anwendungsfall der PV-Eigenverbrauchsmaximierung existiert keine eigenständige Lastprognose. Die Last wird stattdessen implizit über den MILP-Fahrplan berechnet, weicht jedoch aufgrund von Prozessunsicherheiten (Warenbewegung, Türöffnungen) um ca. ±30 % ab.",
+      "evidence_quotes": [
+        "Es gibt keine separate elektrische Lastprognose. Der vom MILP erzeugte Stromverbrauchsfahrplan dient zugleich als Lastprognose [...] und ist wegen der Kältebedarfsunsicherheit ungefähr auf ±30 % genau."
+      ]
+    },
+    {
+      "requirement_id": "forecast.peak_load_shaving_load",
+      "stage_id": "forecast",
+      "status": "not_applicable",
+      "rationale": "Das Peak Load Shaving bezieht sich hier auf die Einhaltung eines statischen, organisatorischen Limits (200 kW) im MILP-Modell und nicht auf ein dynamisches Peak-Shaving-Szenario, das eine dedizierte Lastprognose erfordert.",
+      "evidence_quotes": [
+        "Bestätigt in den Stages *benefit_strategy* und *operational_planning*."
+      ]
+    },
+    {
+      "requirement_id": "forecast.external_actor_load",
+      "stage_id": "forecast",
+      "status": "not_applicable",
+      "rationale": "Es kooperiert kein externer Akteur mit dem System, der eine Lastprognose anfordert.",
+      "evidence_quotes": [
+        "Bestätigt in Stage *benefit_strategy*."
+      ]
+    },
+    {
+      "requirement_id": "forecast.variable_renewable_generation",
+      "stage_id": "forecast",
+      "status": "fulfilled",
+      "rationale": "Für die PV-Anlage am Standort liegen automatische Erzeugungsprognosen für 48 Stunden vor.",
+      "evidence_quotes": [
+        "PV-Erzeugungsprognosen sind 48 Stunden im Voraus verfügbar und werden automatisch über eine Wetter-API eines kommerziellen Anbieters aktualisiert."
+      ]
+    },
+    {
+      "requirement_id": "forecast.energy_and_market_prices",
+      "stage_id": "forecast",
+      "status": "fulfilled",
+      "rationale": "Die zeitlich hochaufgelösten Strompreise des variablen Tarifs liegen 36 Stunden im Voraus vor.",
+      "evidence_quotes": [
+        "Preissignale des variablen Stromtarifs [...], die euch als 15-Minuten-Werte für die kommenden 36 Stunden im Voraus vorliegen."
+      ]
+    },
+    {
+      "requirement_id": "forecast.downstream_production_volume",
+      "stage_id": "forecast",
+      "status": "not_applicable",
+      "rationale": "Es bestehen keine nachgelagerten Ressourcen oder prozessualen Abhängigkeiten bei dieser Kälteanlage.",
+      "evidence_quotes": [
+        "Bestätigt in Stage *constraints*."
+      ]
+    },
+    {
+      "requirement_id": "forecast.upstream_material_flow",
+      "stage_id": "forecast",
+      "status": "not_applicable",
+      "rationale": "Es existieren keine vorgelagerten logistischen Kopplungen, die Materialflussprognosen erfordern.",
+      "evidence_quotes": [
+        "Bestätigt in Stage *constraints*."
+      ]
+    },
+    {
+      "requirement_id": "forecast.ambient_and_weather_conditions",
+      "stage_id": "forecast",
+      "status": "fulfilled",
+      "rationale": "Außentemperaturprognosen als relevanter meteorologischer Einflussfaktor werden automatisch über eine API bezogen.",
+      "evidence_quotes": [
+        "Außentemperaturprognosen sind ebenfalls 48 Stunden im Voraus verfügbar und werden automatisch über die Wetter-API eines kommerziellen Anbieters aktualisiert."
+      ]
+    },
+    {
+      "requirement_id": "forecast.incoming_material_quality",
+      "stage_id": "forecast",
+      "status": "not_applicable",
+      "rationale": "Es werden keine Rohstoffe oder Eingangsmaterialien verarbeitet, deren physikalische Qualitäten variieren und prognostiziert werden müssten.",
+      "evidence_quotes": [
+        "Bestätigt in Stage *subsystems* und *constraints*."
+      ]
+    },
+    {
+      "requirement_id": "simulation.predeployment_feasibility",
+      "stage_id": "simulation",
+      "status": "not_applicable",
+      "rationale": "Es besteht prozessual und organisatorisch keine Notwendigkeit, operative Fahrpläne vor der Ausführung simulativ zu validieren.",
+      "evidence_quotes": [
+        "Eine Simulation jedes einzelnen operativen Fahrplans vor der Ausführung ist nicht vorgesehen."
+      ]
+    },
+    {
+      "requirement_id": "simulation.development_testing",
+      "stage_id": "simulation",
+      "status": "not_fulfilled",
+      "rationale": "Es existiert aktuell kein Simulationsmodell, um neue Betriebsstrategien und Planungsmodelle vor dem Rollout im Rahmen des Engineerings zu erproben, obwohl dieser Bedarf vom Anwender ausdrücklich bestätigt wurde.",
+      "evidence_quotes": [
+        "Wir nutzen derzeit weder ein eigenes Simulationsmodell noch einen digitalen Zwilling... Ein Simulationsmodell wäre nützlich, um Betriebsstrategien vor der Einführung zu testen..."
+      ]
+    },
+    {
+      "requirement_id": "simulation.process_understanding",
+      "stage_id": "simulation",
+      "status": "not_fulfilled",
+      "rationale": "Die Verlustmechanismen und das vollständige Ressourcenverhalten sind unzureichend verstanden, und es wird mangels eines Modells keine Simulation zur Verbesserung des quantitativen Prozessverständnisses eingesetzt.",
+      "evidence_quotes": [
+        "Die Hauptverlustmechanismen und das vollständige Ressourcenverhalten sind dafür noch nicht ausreichend verstanden."
+      ]
+    },
+    {
+      "requirement_id": "data_and_information_management.managed_data_exchange",
+      "stage_id": "data_and_information_management",
+      "status": "fulfilled",
+      "rationale": "Ein automatisierter Datenaustausch ist vorhanden. Die zentrale Cloud-Architektur fungiert als Integrationskomponente, die Datenströme, Optimierungen und die Kommunikation mit der SPS ohne manuelle Punkt-zu-Punkt-Transfers koordiniert.",
+      "evidence_quotes": [
+        "Die zentrale Cloud mit Historian speichert Daten und Fahrpläne, führt MILP und MPC aus und tauscht Daten mit der lokalen PLC aus; eine separate Komponente zur Datenharmonisierung gibt es nicht."
+      ]
+    },
+    {
+      "requirement_id": "data_and_information_management.semantic_interoperability",
+      "stage_id": "data_and_information_management",
+      "status": "fulfilled",
+      "rationale": "Die semantische Eindeutigkeit der ausgetauschten Daten ist über alle Schnittstellen hinweg durch eine projektspezifische Abstimmung sichergestellt.",
+      "evidence_quotes": [
+        "Einheiten und Bedeutungen sind zwischen allen verbundenen Komponenten eindeutig projektspezifisch abgestimmt."
+      ]
+    },
+    {
+      "requirement_id": "data_and_information_management.correct_distribution",
+      "stage_id": "data_and_information_management",
+      "status": "fulfilled",
+      "rationale": "Es ist prozessual und technisch sichergestellt, dass die Daten den empfangenden IT-Komponenten zum korrekten Zeitpunkt zur Verfügung stehen.",
+      "evidence_quotes": [
+        "Alle angeschlossenen Komponenten haben rechtzeitig Zugriff auf die für sie relevanten Mess-, Prognose- und Tarifdaten."
+      ]
+    },
+    {
+      "requirement_id": "data_and_information_management.component_access",
+      "stage_id": "data_and_information_management",
+      "status": "fulfilled",
+      "rationale": "Das zentrale cloudbasierte Datenmanagement kann auf alle für die Energieflexibilität relevanten IT-Komponenten und Datenquellen zugreifen.",
+      "evidence_quotes": [
+        "Der Nutzer bestätigte dies mit ‘Ja’ auf die Frage, ob das zentrale System auf alle relevanten IT-Komponenten (SPS, Prognosen, Tarife) zugreifen kann."
+      ]
+    },
+    {
+      "requirement_id": "analytics.plan_actual_execution_accuracy",
+      "stage_id": "analytics",
+      "status": "partially_fulfilled",
+      "rationale": "Ein Soll-Ist-Vergleich zur Bewertung der Genauigkeit von Betriebsplänen wird durchgeführt, dieser Prozess läuft jedoch im gewünschten automatisierten Zielbetriebsmodell rein manuell ab. Eine systemseitige, automatisierte Bewertung der Ausführungsgenauigkeit fehlt.",
+      "evidence_quotes": [
+        "Ja, aber nur manuell: einmal täglich um 08:00 werden die Zeitreihen für Stromverbrauch, PV-Erzeugung und Speichertemperaturen nebeneinandergestellt."
+      ]
+    },
+    {
+      "requirement_id": "analytics.real_time",
+      "stage_id": "analytics",
+      "status": "not_fulfilled",
+      "rationale": "Der manuelle Soll-Ist-Abgleich erfolgt zeitverzögert nur einmal am Tag und somit nicht in Echtzeit.",
+      "evidence_quotes": [
+        "...einmal täglich um 08:00 werden die Zeitreihen [...] nebeneinandergestellt."
+      ]
+    },
+    {
+      "requirement_id": "analytics.energy_plan_actual",
+      "stage_id": "analytics",
+      "status": "partially_fulfilled",
+      "rationale": "Die geplanten und gemessenen Zeitreihen des Stromverbrauchs werden im Rahmen des täglichen manuellen Abgleichs verglichen. Eine automatisierte, systemintegrierte Durchführung dieses Vergleichs existiert nicht.",
+      "evidence_quotes": [
+        "Dabei werden die geplanten und gemessenen Zeitreihen für Stromverbrauch [...] direkt nebeneinandergestellt."
+      ]
+    },
+    {
+      "requirement_id": "analytics.generation_plan_actual",
+      "stage_id": "analytics",
+      "status": "partially_fulfilled",
+      "rationale": "Ein Vergleich von geplanter und gemessener PV-Erzeugung findet im Zuge des manuellen täglichen Abgleichs statt. Eine automatisierte Berechnung der Abweichungen fehlt.",
+      "evidence_quotes": [
+        "Dabei werden die geplanten und gemessenen Zeitreihen für [...] PV-Erzeugung [...] direkt nebeneinandergestellt."
+      ]
+    },
+    {
+      "requirement_id": "analytics.production_plan_actual",
+      "stage_id": "analytics",
+      "status": "not_applicable",
+      "rationale": "Die gewerbliche Kälteanlage dient der Lagerhaltung und weist kein physisches Produktionsvolumen auf.",
+      "evidence_quotes": [
+        "Systembeschreibung (Kühl- und Tiefkühlraum)."
+      ]
+    },
+    {
+      "requirement_id": "analytics.quality_plan_actual",
+      "stage_id": "analytics",
+      "status": "partially_fulfilled",
+      "rationale": "Die Raumtemperaturen (Prozessqualitätsindikatoren) werden im Zuge des täglichen manuellen Abgleichs verglichen. Eine systemseitige, automatisierte Analyse dieser Qualitätsabweichungen ist nicht vorhanden.",
+      "evidence_quotes": [
+        "Dabei werden die geplanten und gemessenen Zeitreihen für [...] die Temperaturen beider Räume direkt nebeneinandergestellt."
+      ]
+    },
+    {
+      "requirement_id": "analytics.deviation_detection",
+      "stage_id": "analytics",
+      "status": "partially_fulfilled",
+      "rationale": "Abweichungen werden beim Sichten der Zeitreihen einmal täglich manuell erfasst. Eine automatisierte Berechnung oder Erkennung von Plan-Ist-Abweichungen während des laufenden Betriebs fehlt.",
+      "evidence_quotes": [
+        "Abweichungen werden nicht automatisch berechnet oder erkannt..."
+      ]
+    },
+    {
+      "requirement_id": "analytics.operator_notification",
+      "stage_id": "analytics",
+      "status": "not_fulfilled",
+      "rationale": "Da Abweichungen nicht automatisch detektiert werden, erfolgt im Abweichungsfall keine Benachrichtigung oder Alarmierung des Bedieners.",
+      "evidence_quotes": [
+        "...Ereignisse und Benachrichtigungen gibt es dazu nicht."
+      ]
+    },
+    {
+      "requirement_id": "analytics.quantify_benefits_and_drawbacks",
+      "stage_id": "analytics",
+      "status": "not_fulfilled",
+      "rationale": "Weder der finanzielle Nutzen (die Einsparung) noch die durch den flexiblen Betrieb potenziell induzierten Zusatzkosten (Nachteile) werden quantitativ ausgewertet.",
+      "evidence_quotes": [
+        "Finanzielle Vorteile gegenüber einem konventionellen Betrieb werden nicht quantifiziert",
+        "Reale Wartungs-, Lebensdauer- oder andere Kostenindikatoren werden [...] nicht separat quantifiziert."
+      ]
+    },
+    {
+      "requirement_id": "analytics.financial_benefit",
+      "stage_id": "analytics",
+      "status": "not_fulfilled",
+      "rationale": "Es erfolgt keine Berechnung oder Gegenüberstellung der Kosten des flexiblen Betriebs mit einem konventionellen Referenzszenario, um finanzielle Vorteile zu beziffern.",
+      "evidence_quotes": [
+        "Finanzielle Vorteile gegenüber einem konventionellen Betrieb werden nicht quantifiziert."
+      ]
+    },
+    {
+      "requirement_id": "analytics.energy_cost",
+      "stage_id": "analytics",
+      "status": "fulfilled",
+      "rationale": "Das System ermittelt die Stromkosten des flexiblen Betriebs im 15-Minuten-Raster automatisch aus dem gemessenen Verbrauch und dem variablen Tarif.",
+      "evidence_quotes": [
+        "Das Dashboard berechnet die Stromkosten automatisch alle 15 Minuten aus gemessenem Verbrauch und Tarifpreiskurve und zeigt Tages- sowie rollierende 24-Stunden-Werte."
+      ]
+    },
+    {
+      "requirement_id": "analytics.production_volume",
+      "stage_id": "analytics",
+      "status": "not_applicable",
+      "rationale": "Da das System der reinen Lagerung dient, existiert kein messbares Produktionsvolumen.",
+      "evidence_quotes": [
+        "Systembeschreibung (Kühl- und Tiefkühlraum)."
+      ]
+    },
+    {
+      "requirement_id": "analytics.other_cost_factors",
+      "stage_id": "analytics",
+      "status": "not_fulfilled",
+      "rationale": "Verschleißbedingte Zusatzkosten oder veränderte Wartungsintervalle werden analytisch nicht quantifiziert oder in einer Kostenbetrachtung berücksichtigt.",
+      "evidence_quotes": [
+        "Reale Wartungs-, Lebensdauer- oder andere Kostenindikatoren werden für den flexiblen Betrieb nicht separat quantifiziert."
+      ]
+    },
+    {
+      "requirement_id": "analytics.ecological_benefit",
+      "stage_id": "analytics",
+      "status": "not_applicable",
+      "rationale": "Ökologische Ziele oder ein Nachhaltigkeits-Reporting sind für diesen Anwendungsfall nicht relevant.",
+      "evidence_quotes": [
+        "Ökologische Ziele oder Nachhaltigkeits-Reporting sind für diesen Anwendungsfall nicht relevant, und ökologische Vorteile werden nicht quantifiziert."
+      ]
+    },
+    {
+      "requirement_id": "analytics.compare_alternative_plans",
+      "stage_id": "analytics",
+      "status": "not_applicable",
+      "rationale": "Da im Betrieb nur ein einziger optimierter Fahrplan erzeugt wird, ist ein Vergleich alternativer Pläne nicht anwendbar.",
+      "evidence_quotes": [
+        "Bestätigt in Stage *operational_planning* („Genau ein optimaler Fahrplan ist für uns ausreichend...“)."
+      ]
+    },
+    {
+      "requirement_id": "human_machine_interface.flexibility_user_input",
+      "stage_id": "human_machine_interface",
+      "status": "not_fulfilled",
+      "rationale": "Es existiert keine interaktive Benutzeroberfläche zur Eingabe von Informationen oder Parametern bezüglich des energie-flexiblen Betriebs.",
+      "evidence_quotes": [
+        "...eine weitere HMI oder Bedienoberfläche für den energie-flexiblen Betrieb gibt es nicht."
+      ]
+    },
+    {
+      "requirement_id": "human_machine_interface.user_control_commands",
+      "stage_id": "human_machine_interface",
+      "status": "not_fulfilled",
+      "rationale": "Das Senden von Steuerbefehlen (wie die Anpassung von Temperatursollwerten) über die Oberfläche ist nicht möglich.",
+      "evidence_quotes": [
+        "Es gibt ein rein lesendes Dashboard zur Überwachung..."
+      ]
+    },
+    {
+      "requirement_id": "human_machine_interface.configure_planning",
+      "stage_id": "human_machine_interface",
+      "status": "not_fulfilled",
+      "rationale": "Eine Konfiguration der vorausschauenden Betriebsplanung (Planungshorizont, Gewichte, Modellparameter) ist über die Benutzeroberfläche ausgeschlossen.",
+      "evidence_quotes": [
+        "Das vorhandene Dashboard ist rein lesend konzipiert."
+      ]
+    },
+    {
+      "requirement_id": "human_machine_interface.adjust_operational_goals",
+      "stage_id": "human_machine_interface",
+      "status": "not_fulfilled",
+      "rationale": "Die Anpassung operativer Ziele (z. B. Verschiebung der Prioritäten zwischen Kostenminimierung und PV-Eigenverbrauch) kann nicht über die Benutzeroberfläche vorgenommen werden.",
+      "evidence_quotes": [
+        "Das vorhandene Dashboard is rein lesend konzipiert."
+      ]
+    },
+    {
+      "requirement_id": "human_machine_interface.adjust_model_parameters",
+      "stage_id": "human_machine_interface",
+      "status": "not_fulfilled",
+      "rationale": "Parameter des Planungsmodells (wie Temperaturbandgrenzen oder Anlagenverfügbarkeiten) können nicht über die Oberfläche modifiziert werden.",
+      "evidence_quotes": [
+        "Das vorhandene Dashboard is rein lesend konzipiert."
+      ]
+    },
+    {
+      "requirement_id": "human_machine_interface.trigger_planning",
+      "stage_id": "human_machine_interface",
+      "status": "not_fulfilled",
+      "rationale": "Es gibt kein Bedienelement, um die operative Planung oder ein ad-hoc Re-Planning manuell anzustoßen.",
+      "evidence_quotes": [
+        "Das vorhandene Dashboard is rein lesend konzipiert."
+      ]
+    },
+    {
+      "requirement_id": "human_machine_interface.save_information",
+      "stage_id": "human_machine_interface",
+      "status": "fulfilled",
+      "rationale": "Das Dashboard stellt Exportfunktionen für relevante Informationen bereit.",
+      "evidence_quotes": [
+        "Zeitreihen können als CSV und Dashboard-Berichte als PDF exportiert werden."
+      ]
+    },
+    {
+      "requirement_id": "human_machine_interface.display_measurements",
+      "stage_id": "human_machine_interface",
+      "status": "partially_fulfilled",
+      "rationale": "Die kontinuierlichen Messwerte für den Stromverbrauch und die Raumlufttemperaturen werden angezeigt. Es fehlt jedoch der kontinuierliche Live-Messwert der PV-Erzeugungsleistung.",
+      "evidence_quotes": [
+        "Stromverbrauch und die gemessenen Temperaturen beider Räume werden angezeigt. Die tatsächliche PV-Erzeugungsleistung wird dort nicht dargestellt..."
+      ]
+    },
+    {
+      "requirement_id": "human_machine_interface.display_external_information",
+      "stage_id": "human_machine_interface",
+      "status": "fulfilled",
+      "rationale": "Relevante externe Daten wie die variable Stromtarifpreiskurve und die prognostizierte Außentemperatur werden auf der Benutzeroberfläche visualisiert.",
+      "evidence_quotes": [
+        "Die Tarifpreiskurve und die Außentemperaturprognose werden angezeigt..."
+      ]
+    },
+    {
+      "requirement_id": "human_machine_interface.display_flexibility",
+      "stage_id": "human_machine_interface",
+      "status": "not_applicable",
+      "rationale": "Das System wird im Rahmen des Anwendungsfalls rein proaktiv betrieben. Die Anzeige aktueller oder prognostizierter Energieflexibilität zur Reaktion auf externe Aufrufe (reaktiver Ansatz) ist nicht zutreffend.",
+      "evidence_quotes": [
+        "Bestätigt in Stage *benefit_strategy*."
+      ]
+    },
+    {
+      "requirement_id": "human_machine_interface.display_operating_plan",
+      "stage_id": "human_machine_interface",
+      "status": "fulfilled",
+      "rationale": "Der aktuell gültige zeitaufgelöste Sollwertfahrplan für die thermischen Zonen wird auf dem Dashboard dargestellt. Alternativpläne sind organisatorisch nicht erwünscht.",
+      "evidence_quotes": [
+        "Der jeweils aktuelle Betriebsplan mit den geplanten Temperatur-Sollwerten wird angezeigt."
+      ]
+    },
+    {
+      "requirement_id": "human_machine_interface.display_forecasts",
+      "stage_id": "human_machine_interface",
+      "status": "fulfilled",
+      "rationale": "Die für die Betriebsstrategie genutzten PV-Erzeugungs- und Außentemperaturprognosen werden angezeigt.",
+      "evidence_quotes": [
+        "...angezeigt wird nur die PV-Erzeugungsprognose",
+        "...die Außentemperaturprognose werden angezeigt."
+      ]
+    },
+    {
+      "requirement_id": "human_machine_interface.display_kpis",
+      "stage_id": "human_machine_interface",
+      "status": "partially_fulfilled",
+      "rationale": "Mit der Spitzenlastbewertung (Einhaltung der 200-kW-Grenze) wird eine wichtige energieflexible Kennzahl visualisiert. Eine Anzeige des PV-Eigenverbrauchsanteils fehlt jedoch.",
+      "evidence_quotes": [
+        "Die Spitzenlastbewertung zur 200-kW-Grenze wird angezeigt. Der PV-Eigenverbrauchsanteil [...] wird nicht dargestellt."
+      ]
+    },
+    {
+      "requirement_id": "human_machine_interface.display_benefits_and_drawbacks",
+      "stage_id": "human_machine_interface",
+      "status": "not_applicable",
+      "rationale": "Eine Gegenüberstellung von finanziellen oder betrieblichen Vorteilen und Nachteilen gegenüber einem Referenzszenario ist für die laufende Bedienung auf dem Dashboard nicht vorgesehen und vom Betreiber ausdrücklich nicht gewünscht.",
+      "evidence_quotes": [
+        "Eine Gegenüberstellung finanzieller Vorteile gegenüber einem Standardbetrieb ist für die laufende Bedienung nicht vorgesehen."
+      ]
+    },
+    {
+      "requirement_id": "communication.external_actor_exchange",
+      "stage_id": "communication",
+      "status": "fulfilled",
+      "rationale": "Alle für den Anwendungsfall benötigten externen Preissignale und Prognosen werden vollautomatisiert und maschinenlesbar über Schnittstellen aktualisiert.",
+      "evidence_quotes": [
+        "Außentemperatur- und PV-Prognosen kommen ebenfalls automatisiert von kommerziellen Prognoseanbietern über Wetter-APIs"
+      ]
+    },
+    {
+      "requirement_id": "communication.market_bids",
+      "stage_id": "communication",
+      "status": "not_applicable",
+      "rationale": "Das System nimmt nicht aktiv an regulierten Energie- oder Regelleistungsmärkten mit Gebotsabgaben teil, sondern nutzt passiv den variablen Tarif des Stromlieferanten.",
+      "evidence_quotes": [
+        "weder an Energiemärkten teilnehmt"
+      ]
+    },
+    {
+      "requirement_id": "communication.communicate_load_and_flexibility_forecasts",
+      "stage_id": "communication",
+      "status": "not_applicable",
+      "rationale": "Es existiert keine regulatorische oder vertragliche Anforderung von externen Parteien zur Bereitstellung expliziter Lastprognosen oder Flexibilitätspotenziale.",
+      "evidence_quotes": [
+        "müsst ihr auch keine ... Lastprognosen an externe Partner übermitteln"
+      ]
+    },
+    {
+      "requirement_id": "communication.receive_grid_operator_calls",
+      "stage_id": "communication",
+      "status": "not_applicable",
+      "rationale": "Es werden keine Netzdienstleistungen zur Reaktion auf Flexibilitätsabrufe von Netzbetreibern erbracht.",
+      "evidence_quotes": [
+        "keine Netzdienstleistungen erbringt"
+      ]
+    },
+    {
+      "requirement_id": "communication.receive_aggregator_calls",
+      "stage_id": "communication",
+      "status": "not_applicable",
+      "rationale": "Es ist kein Aggregator oder ähnlicher externer Dienstleister in den flexiblen Betrieb der Kälteanlage eingebunden.",
+      "evidence_quotes": [
+        "weder mit einem Aggregatoren zusammenarbeitet"
+      ]
+    },
+    {
+      "requirement_id": "communication.internal_component_exchange",
+      "stage_id": "communication",
+      "status": "fulfilled",
+      "rationale": "Der Datenaustausch zwischen den internen IT/OT-Komponenten ist über OPC UA und Cloud-Schnittstellen durchgängig, stabil und zeitgerecht sichergestellt.",
+      "evidence_quotes": [
+        "Die interne Kommunikation über OPC UA und die Cloud-Komponenten ist stabil und stellt den rechtzeitigen Datenaustausch sicher"
+      ]
+    },
+    {
+      "requirement_id": "data_storage.support_engineering_and_evaluation",
+      "stage_id": "data_storage",
+      "status": "fulfilled",
+      "rationale": "Das System speichert die notwendigen Betriebs-, Prognose- und Tarifdaten kontinuierlich, um sowohl das Engineering der Kältesteuerung als auch die energetische und wirtschaftliche Bewertung der Flexibilitätsstrategie zu unterstützen.",
+      "evidence_quotes": [
+        "Kontinuierliches Logging aller relevanten Kälte- und PV-Daten im 15-Minuten-Raster im cloudbasierten Historian."
+      ]
+    },
+    {
+      "requirement_id": "data_storage.planning_model_data",
+      "stage_id": "data_storage",
+      "status": "fulfilled",
+      "rationale": "Zur Bewertung und potenziellen Überarbeitung des thermischen Modells werden Stromverbrauch, Raumtemperaturen und Modellparameter konsistent und persistent erfasst.",
+      "evidence_quotes": [
+        "„Stromverbrauch und Raumtemperaturen werden gemeinsam historisiert; außerdem werden die Modellparameter gespeichert.“"
+      ]
+    },
+    {
+      "requirement_id": "data_storage.operational_planning_data",
+      "stage_id": "data_storage",
+      "status": "fulfilled",
+      "rationale": "Alle für den Betrieb des MILP-Modells erforderlichen zeitvariablen Eingangsdaten und Parameter werden dauerhaft im Historian gesichert.",
+      "evidence_quotes": [
+        "„Tarifpreiskurven, Außentemperatur- und PV-Prognosen sowie Modellparameter werden gespeichert.“"
+      ]
+    },
+    {
+      "requirement_id": "data_storage.control_program_data",
+      "stage_id": "data_storage",
+      "status": "partially_fulfilled",
+      "rationale": "Prozesswerte, Sollwerte und Stellgrößen der Steuerungsebene werden im Historian erfasst. Es fehlen jedoch prozessrelevante Störungsdaten (keine separate Aufzeichnung) sowie die PLC-Schaltbedingungen im Historian (diese verbleiben rein im Engineering-Repository).",
+      "evidence_quotes": [
+        "„Gespeichert werden Temperatur-Sollwerte, Stellgrößen, Aktorzustände und die gemessenen Abtauereignisse; Türöffnungen werden nicht gemessen, und Störungen werden nicht separat gespeichert. PLC-Schaltbedingungen [...] liegen nicht im Historian...“"
+      ]
+    },
+    {
+      "requirement_id": "data_storage.strategy_evaluation_data",
+      "stage_id": "data_storage",
+      "status": "fulfilled",
+      "rationale": "Die physikalischen und finanziellen Rohdaten (Energieverbrauch, PV-Erzeugung, Raumtemperaturen als Qualitätsindikatoren und variable Stromtarife), die zur Evaluierung der Kälteverschiebungsstrategie nötig sind, werden vollständig gespeichert.",
+      "evidence_quotes": [
+        "„Die zugrunde liegenden Verbrauchs-, PV-, Temperatur- und Tarifdaten werden gespeichert.“"
+      ]
+    },
+    {
+      "requirement_id": "control.higher_level_sensor_access",
+      "stage_id": "control",
+      "status": "fulfilled",
+      "rationale": "Der Lesezugriff auf die Feld- und Messdaten ist über OPC UA eingerichtet. Für die PV-Anlage werden die Erzeugungsdaten ebenfalls automatisch bereitgestellt.",
+      "evidence_quotes": [
+        "Die Feld- und Sensordaten werden über OPC UA von der lokalen PLC an die zentrale Cloud übertragen und stehen dort lesend zur Verfügung.",
+        "Die tatsächliche PV-Erzeugung wird zwar automatisch gemessen und bereitgestellt..."
+      ]
+    },
+    {
+      "requirement_id": "control.send_signals_to_actuators",
+      "stage_id": "control",
+      "status": "fulfilled",
+      "rationale": "Die SPS steuert alle relevanten Aktoren der Kälteanlage autonom an. Für die PV-Anlage ist im Rahmen der Betriebsstrategie keine Aktoransteuerung vorgesehen oder erforderlich.",
+      "evidence_quotes": [
+        "Alle relevanten Aktoren werden automatisch von der lokalen PLC betrieben. Sie setzt die Temperatur-Sollwerte autonom um...",
+        "...unser Flexibilitätssystem sendet keine Sollwerte oder Steuerbefehle an die PV-Anlage."
+      ]
+    },
+    {
+      "requirement_id": "control.receive_automatic_commands",
+      "stage_id": "control",
+      "status": "fulfilled",
+      "rationale": "Die Kälteanlagensteuerung empfängt und verarbeitet die optimierten Sollwerte vollautomatisch. Die PV-Anlage wird nicht aktiv über Fahrpläne geregelt, weshalb das Requirement für diese Ressource entfällt.",
+      "evidence_quotes": [
+        "Die PLC empfängt die Temperatur-Sollwerte automatisch aus der Cloud und verarbeitet sie direkt..."
+      ]
+    },
+    {
+      "requirement_id": "control.predict_energy_from_state_and_setpoints",
+      "stage_id": "control",
+      "status": "partially_fulfilled",
+      "rationale": "Die Kälteanlage reagiert zwar verlässlich auf Sollwertänderungen, der exakte Stromverbrauch lässt sich systembedingt (Zweipunktregelung der Verdichter) aus den Sollwerten jedoch nur mit begrenzter Genauigkeit ableiten oder vorhersagen. Eine prädiktive Laststeuerung auf Basis von PV-Sollwerten ist nicht anwendbar, da die PV-Anlage nicht geregelt wird.",
+      "evidence_quotes": [
+        "Über die Temperatur-Sollwerte lässt sich der Stromverbrauch zuverlässig beeinflussen, aber nicht hochpräzise; die Verdichterleistung kann aus den Sollwerten nur mit begrenzter Genauigkeit abgeschätzt werden."
+      ]
+    },
+    {
+      "requirement_id": "actuators.execute_control_signals",
+      "stage_id": "actuators",
+      "status": "fulfilled",
+      "rationale": "Die Aktoren der Kälteanlage reagieren verlässlich auf die von der übergeordneten Steuerungsebene (SPS) gesendeten Signale, um die Raumtemperaturen und den Energiebedarf anzupassen.",
+      "evidence_quotes": [
+        "Ja, die SPS-Signale werden zuverlässig umgesetzt."
+      ]
+    },
+    {
+      "requirement_id": "actuators.use_case_suitability",
+      "stage_id": "actuators",
+      "status": "not_applicable",
+      "rationale": "Das System ist nicht für Hochpräzisions-Anwendungen (wie Netzdienstleistungen oder Intraday-Handel) vorgesehen. Die vorhandenen diskret gesteuerten Aktoren (Ein/Aus-Betrieb der Verdichter) sind für die gewählte Nutzenstrategie (Kostenminimierung über variable Tarife und Eigenverbrauchsoptimierung) vollkommen ausreichend.",
+      "evidence_quotes": [
+        "Die Aktoren sind jedoch nicht stufenlos regelbar [...] hochpräzise Fahrpläne sind daher nicht umsetzbar"
+      ]
+    }
+  ],
+  "strategy_result": {
+    "selected_strategy_id": "benefit_strategy.variable_tariffs",
+    "case_mode": "productive",
+    "viability": "viable",
+    "focus_only_on_selected_strategy": true,
+    "productive_hard_requirements_apply": true,
+    "rationale": "Der Stromlieferant bietet einen variablen Tarif mit 15-Minuten-Preissignalen (36h im Voraus verfügbar) an, dessen Nutzung durch den Anwender beabsichtigt ist. Zudem ist eine PV-Anlage (50 kWp) mit Netzeinspeisung aktiv und es existiert eine harte, organisatorisch vorgegebene Lastgrenze von 200 kW für das System.",
+    "evidence_quotes": [
+      "ID der ausgewählten Hauptstrategie: benefit_strategy.variable_tariffs (in Kombination mit benefit_strategy.peak_load_shaving und benefit_strategy.self_consumption).",
+      "Anwendungsfall: Produktivfall (Umsetzung im realen Betrieb innerhalb weniger Monate geplant).",
+      "Viabilität: Vollständig viabel. Alle harten Anforderungen der gewählten Teilstrategien sind erfüllt."
+    ]
+  }
+}

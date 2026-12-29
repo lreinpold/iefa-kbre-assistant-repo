@@ -1,0 +1,4 @@
+interface:
+  display_name: "Run and Evaluate User-Agent Test"
+  short_description: "Run, formalize, and compare grounded tests"
+  default_prompt: "Use $user-agent-runner to run a grounded live test, formalize its Stage Summary results, and compare them with Gold Expected."

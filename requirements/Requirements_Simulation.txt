@@ -1,0 +1,4 @@
+Simulation
+If the feasibility of operating plans needs to be evaluated before deployment (e.g., if the behavior of resources is not accurately considered by operational planning or if different paths of action are available), simulations should be used to evaluate different paths of action.
+During the development of flexible operation strategies, simulation models of resources should be used to test planning models and execution components.
+If the main causes of energy losses or relevant resource behavior are not fully understood, simulations should be used to improve understanding of processes and resource behavior. This supports the development of, e.g., planning models.

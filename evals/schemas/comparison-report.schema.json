@@ -1,0 +1,298 @@
+{
+  "$defs": {
+    "ComparisonSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "exact_match": {
+          "title": "Exact Match",
+          "type": "boolean"
+        },
+        "expected_requirement_count": {
+          "minimum": 0,
+          "title": "Expected Requirement Count",
+          "type": "integer"
+        },
+        "observed_requirement_count": {
+          "minimum": 0,
+          "title": "Observed Requirement Count",
+          "type": "integer"
+        },
+        "matched_status_count": {
+          "minimum": 0,
+          "title": "Matched Status Count",
+          "type": "integer"
+        },
+        "status_accuracy": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Status Accuracy",
+          "type": "number"
+        },
+        "missing_requirement_count": {
+          "minimum": 0,
+          "title": "Missing Requirement Count",
+          "type": "integer"
+        },
+        "unexpected_requirement_count": {
+          "minimum": 0,
+          "title": "Unexpected Requirement Count",
+          "type": "integer"
+        },
+        "status_mismatch_count": {
+          "minimum": 0,
+          "title": "Status Mismatch Count",
+          "type": "integer"
+        },
+        "strategy_mismatch_count": {
+          "minimum": 0,
+          "title": "Strategy Mismatch Count",
+          "type": "integer"
+        },
+        "artifact_consistency_error_count": {
+          "minimum": 0,
+          "title": "Artifact Consistency Error Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "exact_match",
+        "expected_requirement_count",
+        "observed_requirement_count",
+        "matched_status_count",
+        "status_accuracy",
+        "missing_requirement_count",
+        "unexpected_requirement_count",
+        "status_mismatch_count",
+        "strategy_mismatch_count",
+        "artifact_consistency_error_count"
+      ],
+      "title": "ComparisonSummary",
+      "type": "object"
+    },
+    "StatusMismatch": {
+      "additionalProperties": false,
+      "properties": {
+        "requirement_id": {
+          "title": "Requirement Id",
+          "type": "string"
+        },
+        "stage_id": {
+          "title": "Stage Id",
+          "type": "string"
+        },
+        "expected_status": {
+          "enum": [
+            "fulfilled",
+            "partially_fulfilled",
+            "not_fulfilled",
+            "not_applicable",
+            "unclear"
+          ],
+          "title": "Expected Status",
+          "type": "string"
+        },
+        "observed_status": {
+          "enum": [
+            "fulfilled",
+            "partially_fulfilled",
+            "not_fulfilled",
+            "not_applicable",
+            "unclear"
+          ],
+          "title": "Observed Status",
+          "type": "string"
+        },
+        "expected_rationale": {
+          "title": "Expected Rationale",
+          "type": "string"
+        },
+        "observed_rationale": {
+          "title": "Observed Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "requirement_id",
+        "stage_id",
+        "expected_status",
+        "observed_status",
+        "expected_rationale",
+        "observed_rationale"
+      ],
+      "title": "StatusMismatch",
+      "type": "object"
+    },
+    "StrategyMismatch": {
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "title": "Field",
+          "type": "string"
+        },
+        "expected": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "boolean"
+            }
+          ],
+          "title": "Expected"
+        },
+        "observed": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "boolean"
+            }
+          ],
+          "title": "Observed"
+        }
+      },
+      "required": [
+        "field",
+        "expected",
+        "observed"
+      ],
+      "title": "StrategyMismatch",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "artifact_type": {
+      "const": "assessment_comparison",
+      "title": "Artifact Type",
+      "type": "string"
+    },
+    "case_id": {
+      "title": "Case Id",
+      "type": "string"
+    },
+    "session_id": {
+      "title": "Session Id",
+      "type": "string"
+    },
+    "catalog_id": {
+      "title": "Catalog Id",
+      "type": "string"
+    },
+    "summary": {
+      "$ref": "#/$defs/ComparisonSummary"
+    },
+    "expected_status_distribution": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "propertyNames": {
+        "enum": [
+          "fulfilled",
+          "partially_fulfilled",
+          "not_fulfilled",
+          "not_applicable",
+          "unclear"
+        ]
+      },
+      "title": "Expected Status Distribution",
+      "type": "object"
+    },
+    "observed_status_distribution": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "propertyNames": {
+        "enum": [
+          "fulfilled",
+          "partially_fulfilled",
+          "not_fulfilled",
+          "not_applicable",
+          "unclear"
+        ]
+      },
+      "title": "Observed Status Distribution",
+      "type": "object"
+    },
+    "confusion_matrix": {
+      "additionalProperties": {
+        "additionalProperties": {
+          "type": "integer"
+        },
+        "type": "object"
+      },
+      "title": "Confusion Matrix",
+      "type": "object"
+    },
+    "missing_requirement_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Missing Requirement Ids",
+      "type": "array"
+    },
+    "unexpected_requirement_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Unexpected Requirement Ids",
+      "type": "array"
+    },
+    "status_mismatches": {
+      "items": {
+        "$ref": "#/$defs/StatusMismatch"
+      },
+      "title": "Status Mismatches",
+      "type": "array"
+    },
+    "strategy_mismatches": {
+      "items": {
+        "$ref": "#/$defs/StrategyMismatch"
+      },
+      "title": "Strategy Mismatches",
+      "type": "array"
+    },
+    "artifact_consistency_errors": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Artifact Consistency Errors",
+      "type": "array"
+    },
+    "stage_results": {
+      "additionalProperties": {
+        "additionalProperties": {
+          "type": "integer"
+        },
+        "type": "object"
+      },
+      "title": "Stage Results",
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema_version",
+    "artifact_type",
+    "case_id",
+    "session_id",
+    "catalog_id",
+    "summary",
+    "expected_status_distribution",
+    "observed_status_distribution",
+    "confusion_matrix",
+    "missing_requirement_ids",
+    "unexpected_requirement_ids",
+    "status_mismatches",
+    "strategy_mismatches",
+    "artifact_consistency_errors",
+    "stage_results"
+  ],
+  "title": "ComparisonReport",
+  "type": "object"
+}

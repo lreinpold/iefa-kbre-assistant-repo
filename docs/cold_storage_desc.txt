@@ -1,0 +1,69 @@
+COLD-STORAGE SYSTEM: PLANT DESCRIPTION
+
+1. PLANT AND PROCESS
+
+We have a commercial cold-storage system consisting of a chilled room, which must be operated between 2 and 7 °C, and a freezer room, which must be operated between -24 and -19 °C. The chilled room and the freezer room each have their own refrigeration circuit, but the two circuits are thermally coupled and cannot be operated separately. They must always operate together and cannot be operated independently. The waste heat of the freezer circuit is taken up by the chilled-room refrigeration circuit. The thermal inertia of both rooms is used to operate the system energy-flexibly and is the only storage resource. There is no battery storage. There are no upstream or downstream process steps that affect operation. The cold-storage system operates continuously. There are no scheduled idle or shutdown periods. There are no organisational restrictions on the loading or unloading of goods.
+
+The on-site photovoltaic system has an installed capacity of approximately 50 kW, produces approximately 50 MWh per year, and therefore has an annual average generation of approximately 5.7 kW. Grid import and grid export both occur. Grid export of surplus photovoltaic electricity is allowed. Average grid import is approximately 130 kW.
+
+2. OBJECTIVES, CONSTRAINTS, AND SCOPE
+
+The objective hierarchy has two levels. The peak-demand limit of 200 kW is organizationally specified to avoid peak loads. The plant is technically capable of exceeding 200 kW but must not do so. Staying at or below this limit and maintaining both room temperatures within their respective temperature bands are hard constraints. No capacity charges or peak-demand charges are relevant to the demo; the 200 kW limit is purely organizational. No other site consumers contribute materially to the grid-import peak considered for this cold-storage system.
+
+There are no energy consumption targets and no energy generation targets for the cold-storage system. The 200 kW peak-demand limit is the only energy-conversion target that the operating plan must observe. Apart from this limit, the system consumes as much energy as is required to keep both rooms within their temperature bands.
+
+Within these constraints, electricity-cost minimisation is the primary economic optimisation objective. Electricity is purchased from a single supplier that offers a variable tariff with a time-varying price component, and the operator intends to use this tariff. The tariff price time series of the supplier is the price signal against which the system optimises. Maximising on-site photovoltaic self-consumption and reducing the grid-import peak are secondary objectives. Operational energy savings are expected to be marginal, below five percent, and are not a separate objective. Energy trading on the intraday or day-ahead market is not intended, neither now nor in the future. Grid services are not relevant. The use of an aggregator remains possible but is not part of the current use case.
+
+The implementation is intended to be completed within a few months. The intended target operating concept is fully automated. Manual data transfer, control-command entry, schedule execution, and KPI calculation are neither required nor desired. Human involvement is limited to supervisory activities such as approving a schedule, triggering re-optimization when needed, and reviewing automatically generated schedules, KPIs, and reports. Any manual operational or evaluation steps described below are current implementation gaps rather than desired features of the target concept.
+
+3. PROCESS BEHAVIOUR AND UNCERTAINTIES
+
+Higher ambient temperature has a small, known effect on refrigeration demand and electricity consumption. This effect is explicitly represented in the MILP. No other environmental influences are relevant. Defrosting causes a temporary thermal load and subsequent recovery demand and is also explicitly represented in the MILP.
+
+The temperature, quantity, packaging, and moisture of incoming and outgoing goods have a substantial effect on refrigeration demand and constitute the largest source of uncertainty. These goods-related properties, as well as door openings and loading and unloading events, are not measured, cannot realistically be measured or predicted for this use case, and are not explicitly represented in the MILP. Door openings are a relevant disturbance for the thermal behaviour of both rooms, and measuring them would not be economically justifiable for this use case. Refrigeration demand can be predicted with an accuracy of approximately plus or minus 30 percent. Electricity consumption is directly coupled to refrigeration demand and has similar predictability.
+
+4. MEASUREMENT
+
+The temperatures in both rooms, the ambient temperature, defrosting events, the electricity consumption of the refrigeration machines, actual photovoltaic generation, actuator states, and manipulated variables are measured. The measured data are logged at least every 15 minutes in a central, cloud-hosted historian. Grid import and export are not measured directly, but they can be calculated from measured photovoltaic generation and measured plant electricity consumption.
+
+The temperature of the stored goods, which forms the second mass of the thermal storage in the planning model, is not measured. Refrigerant pressures, condensation and evaporation temperatures, superheat, separate fan power, cooling capacity, cooling energy, and rejected heat are not measured and are not required for the demo case. There are no relevant capacity-constrained waste, by-product, condensate, or disposal flows.
+
+5. FORECASTS AND EXTERNAL DATA SOURCES
+
+Ambient-temperature forecasts and photovoltaic-generation forecasts are available 48 hours ahead and are updated automatically. Both forecasts are obtained from commercial forecast providers through a weather API and are reliably available.
+
+At every planning run, the currently available tariff price curve is retrieved automatically from the electricity supplier. The curve contains 15-minute price values for the following 36 hours, is treated as precise, and is updated over time. The tariff price curve is obtained from the supplier through a REST API. This service has an assumed availability of 99.5 percent. After a failed request, the system makes up to three retry attempts and then falls back to the most recently available valid price curve.
+
+There are no other participating external actors and no external requirements to provide load forecasts or flexibility forecasts.
+
+6. OPERATIONAL PLANNING AND PLANNING MODEL
+
+A rolling-horizon MILP optimization automatically re-plans every 15 minutes. Each optimization run plans the following 24 hours using the current state of the system, refreshed photovoltaic-generation forecasts, and the current tariff price curve. The resulting electricity-consumption schedule serves as the load forecast; no separate electrical-load forecast is generated because the use case is proactive. The optimizer generates one operating schedule and does not produce alternative schedules.
+
+The MILP includes a thermal two-mass model representing the thermal inertia of the room air and the stored goods. The operation of the chilled room depends on the operation of the freezer room, because the two refrigeration circuits are thermally coupled and the chilled-room circuit takes up the waste heat of the freezer circuit. The MILP represents this dependency and the resulting constraint that both rooms can only be operated together. It does not require or include discrete operating states. Cooling phases and warm-up phases must each last for at least one hour, and these minimum phase durations are represented in the planning model without introducing discrete operating states. It does not consider revenue from photovoltaic grid export, personnel costs, emission costs, or separate lifetime costs. Maintenance costs are not represented as a separate cost factor. Frequent switching of refrigeration operation is penalized in the planning model by a coarse flat-rate penalty term. This penalty term is not derived from actual maintenance costs and therefore covers maintenance and lifetime effects only roughly. Within the one-hour minimum phase durations, flexible operation is not expected to cause a significant additional lifetime reduction.
+
+7. EXECUTION AND CONTROL
+
+The optimization outputs temperature setpoints only. The cloud-based MPC function is placed between the MILP optimizer and the local plant-control layer. The MPC function does not automatically detect plan-versus-actual deviations. The temperature setpoints are automatically written to the PLC at their intended execution time. The optimization does not issue direct commands to compressors, fans, and defrosting equipment.
+
+The local plant-control layer is PLC-based and autonomously realizes the temperature setpoints by operating the underlying equipment. It uses two-point control and switches the compressors on and off; the actuators are not continuously controllable. Electricity consumption can be influenced reliably through the temperature setpoints, but high-precision operating schedules cannot be implemented. The compressor power can be estimated from the temperature setpoints only with limited accuracy. The PLC code is accessible. The local control layer retains an independent local default and safety mechanism that responds when temperature limits are not maintained.
+
+8. DATA FLOW AND COMMUNICATION
+
+Field data flow from the local PLC-based control layer to the central cloud-hosted historian through OPC UA. The cloud stores the data and schedules, runs the MILP planning and MPC functions, and sends only temperature setpoints back to the local PLC-based control layer. There is no separate component for data harmonization. No standardized OPC UA information models, Companion Specifications, ISA-95, ISA-88, or Asset Administration Shell are used; OPC UA tags, units, and meanings are coordinated specifically for this project. Data units and meanings are unambiguously coordinated across the connected components. All connected components have timely access to the relevant data, and internal communication is stable, although individual connection failures remain possible.
+
+9. DATA STORAGE
+
+Forecasts, price curves, model parameters, temperature setpoints, and manipulated variables are stored. Every planning run has a unique run identifier that links the applicable model version, input and forecast snapshots, price curve, and resulting schedule and setpoints. Disturbances and evaluation results are not stored separately. PLC switching conditions and PLC code versions are not stored in the historian; the current PLC code and its version are maintained in the engineering repository.
+
+10. ANALYTICS AND EVALUATION
+
+Manual plan-versus-actual comparisons are performed once per day at 08:00 for electricity consumption, photovoltaic generation, and storage temperatures by placing the corresponding time series side by side. There is no automatic calculation of deviations, event generation, or notification. The dashboard automatically recalculates electricity-cost and peak-demand evaluations every 15 minutes from measured electricity consumption and the tariff price curve and provides daily and rolling 24-hour values. Financial benefits relative to conventional operation are not quantified. Ecological indicators and other cost indicators are not evaluated.
+
+11. USER INTERFACE
+
+There is a read-only dashboard that displays operating schedules, measured room temperatures, electricity consumption, the ambient-temperature forecast, the photovoltaic-generation forecast, the tariff price curve, electricity-cost evaluations, and peak-demand evaluations. There is no other HMI or user interface for the energy-flexible operation. Users cannot configure the planning, change goals or model parameters, manually trigger re-planning, or send control commands. CSV exports of time series and PDF exports of dashboard reports are available. There is no automatically calculated temperature-compliance KPI; temperature histories and their limits are displayed directly. The photovoltaic self-consumption share is not displayed either. Financial benefits and drawbacks are not displayed. Manual editing of schedules is not supported.
+
+12. SIMULATION AND PROCESS UNDERSTANDING
+
+There is neither a dedicated simulation model nor a digital twin. The main energy-loss mechanisms and the complete resource behavior are not yet understood quantitatively well enough to rule out additional process analysis or simulation as potentially useful. Simulation models of the refrigeration system would be useful for testing operating strategies before they are deployed and for improving the quantitative understanding of the process.

@@ -1,0 +1,8 @@
+The following is a list of questions, that need to be answered by the user, if we are to gather sufficient information to assess the status quo of data and information management in the investigated system. Data and information management refers to routing, access, and interoperability of data between relevant components. Some questions include some notes in brackets to you, the assistant, in order to be able to grasp the purpose of the question. These notes need not be conveyed to the user:
+
+Questions regarding the status quo of data and information management in the investigated system:
+     (System-wide) Does the target operating concept require automated data exchange? If yes, do you have a suitable data/information management or integration component that automatically coordinates and routes data between all relevant components so that each required consumer receives the needed data when needed? Please distinguish this from manual or ad-hoc point-to-point transfers.
+     (System-wide) Can your data and information management access data and information in all energy-flexibility-related IT components?
+     (System-wide) Is interoperability ensured, i.e., is the meaning of exchanged data semantically unambiguous across components and interfaces?
+     (System-wide) Is it ensured that data and information is correctly distributed among IT components (sent to the correct components at the correct time)?
+     (System-wide; optional detail) Do you use any widely used standards to support semantic interoperability (e.g., OPC UA information models / OPC UA Companion Specifications, ISA-95 / IEC 62264, ISA-88, Asset Administration Shell)?

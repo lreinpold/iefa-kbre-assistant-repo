@@ -1,0 +1,652 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "assessment_comparison",
+  "case_id": "distillation_column",
+  "session_id": "distill_sim_20260804",
+  "catalog_id": "energy-flexibility-requirements",
+  "summary": {
+    "exact_match": false,
+    "expected_requirement_count": 120,
+    "observed_requirement_count": 120,
+    "matched_status_count": 62,
+    "status_accuracy": 0.5166666666666667,
+    "missing_requirement_count": 0,
+    "unexpected_requirement_count": 0,
+    "status_mismatch_count": 58,
+    "strategy_mismatch_count": 1,
+    "artifact_consistency_error_count": 0
+  },
+  "expected_status_distribution": {
+    "fulfilled": 35,
+    "partially_fulfilled": 19,
+    "not_fulfilled": 21,
+    "not_applicable": 45,
+    "unclear": 0
+  },
+  "observed_status_distribution": {
+    "fulfilled": 6,
+    "partially_fulfilled": 7,
+    "not_fulfilled": 71,
+    "not_applicable": 36,
+    "unclear": 0
+  },
+  "confusion_matrix": {
+    "fulfilled": {
+      "fulfilled": 6,
+      "partially_fulfilled": 4,
+      "not_fulfilled": 24,
+      "not_applicable": 1,
+      "unclear": 0
+    },
+    "partially_fulfilled": {
+      "fulfilled": 0,
+      "partially_fulfilled": 2,
+      "not_fulfilled": 16,
+      "not_applicable": 1,
+      "unclear": 0
+    },
+    "not_fulfilled": {
+      "fulfilled": 0,
+      "partially_fulfilled": 1,
+      "not_fulfilled": 20,
+      "not_applicable": 0,
+      "unclear": 0
+    },
+    "not_applicable": {
+      "fulfilled": 0,
+      "partially_fulfilled": 0,
+      "not_fulfilled": 11,
+      "not_applicable": 34,
+      "unclear": 0
+    },
+    "unclear": {
+      "fulfilled": 0,
+      "partially_fulfilled": 0,
+      "not_fulfilled": 0,
+      "not_applicable": 0,
+      "unclear": 0
+    }
+  },
+  "missing_requirement_ids": [],
+  "unexpected_requirement_ids": [],
+  "status_mismatches": [
+    {
+      "requirement_id": "actuators.execute_control_signals",
+      "stage_id": "actuators",
+      "expected_status": "fulfilled",
+      "observed_status": "partially_fulfilled",
+      "expected_rationale": "Die SPS führt die empfangenen Schaltwerte an den realen Aktoren aus.",
+      "observed_rationale": "Die Aktoren setzen die Signale der SPS zwar automatisch um. Da das SPS-Programm im Ist-Zustand jedoch keine automatisierten fahrplanbasierten Steuerbefehle von außen empfangen kann und Anpassungen im laufenden Betrieb manuell erfolgen müssen („lässt sich im laufenden Betrieb nur manuell über das Forcen in der SPS-Entwicklungsumgebung... verändern“), ist eine automatisierte Ausrichtung der Aktoren zur Einhaltung eines übergeordneten Betriebsplans (Operating Plan) noch nicht vollständig umgesetzt."
+    },
+    {
+      "requirement_id": "analytics.energy_cost",
+      "stage_id": "analytics",
+      "expected_status": "partially_fulfilled",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Die Stromkosten des flexiblen Fahrplans werden manuell berechnet, aber nicht automatisch erzeugt oder fortlaufend ausgewertet.",
+      "observed_rationale": "Die reinen Energiekosten werden derzeit noch nicht quantifiziert oder erfasst."
+    },
+    {
+      "requirement_id": "analytics.energy_plan_actual",
+      "stage_id": "analytics",
+      "expected_status": "partially_fulfilled",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Plan-Ist-Vergleiche für Energieverbrauch und Produktionsvolumen werden bei Ad-hoc-Auswertungen manuell durchgeführt und zur Beurteilung der Ausführungsgenauigkeit genutzt; ein automatisierter oder regelmäßiger Workflow fehlt.",
+      "observed_rationale": "Ein geplanter vs. gemessener Abgleich des Energieverbrauchs ist im Ist-Zustand nicht implementiert."
+    },
+    {
+      "requirement_id": "analytics.financial_benefit",
+      "stage_id": "analytics",
+      "expected_status": "partially_fulfilled",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Flexible und generische Referenz werden manuell über Stromkosten pro Tag/Liter verglichen; Automatisierung und Regelmäßigkeit fehlen.",
+      "observed_rationale": "Die finanziellen Vorteile des flexiblen Betriebs werden im Ist-Zustand nicht ermittelt, sind aber für das künftige Soll-Konzept fest eingeplant."
+    },
+    {
+      "requirement_id": "analytics.plan_actual_execution_accuracy",
+      "stage_id": "analytics",
+      "expected_status": "partially_fulfilled",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Plan-Ist-Vergleiche für Energieverbrauch und Produktionsvolumen werden bei Ad-hoc-Auswertungen manuell durchgeführt und zur Beurteilung der Ausführungsgenauigkeit genutzt; ein automatisierter oder regelmäßiger Workflow fehlt.",
+      "observed_rationale": "Im aktuellen Zustand existiert kein fahrplanbasierter Soll-Ist-Vergleich, da noch keine Fahrpläne vorliegen."
+    },
+    {
+      "requirement_id": "analytics.production_plan_actual",
+      "stage_id": "analytics",
+      "expected_status": "partially_fulfilled",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Plan-Ist-Vergleiche für Energieverbrauch und Produktionsvolumen werden bei Ad-hoc-Auswertungen manuell durchgeführt und zur Beurteilung der Ausführungsgenauigkeit genutzt; ein automatisierter oder regelmäßiger Workflow fehlt.",
+      "observed_rationale": "Ein fahrplanbasierter Abgleich des Produktionsvolumens wird aktuell mangels Fahrplänen und Mengensensorik nicht durchgeführt."
+    },
+    {
+      "requirement_id": "analytics.production_volume",
+      "stage_id": "analytics",
+      "expected_status": "partially_fulfilled",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Das Produktionsvolumen ist messbar und als KPI definiert, wird aber nicht automatisch oder regelmäßig ausgewertet.",
+      "observed_rationale": "Eine messtechnische Erfassung und Quantifizierung des realisierten Produktionsvolumens findet im aktuellen Betrieb nicht statt."
+    },
+    {
+      "requirement_id": "analytics.quality_plan_actual",
+      "stage_id": "analytics",
+      "expected_status": "not_applicable",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Im Leitungswasser-Demo sind keine Prozessqualitäts-KPIs relevant.",
+      "observed_rationale": "Prozessqualitätsindikatoren werden planerisch nicht abgeglichen."
+    },
+    {
+      "requirement_id": "analytics.quantify_benefits_and_drawbacks",
+      "stage_id": "analytics",
+      "expected_status": "partially_fulfilled",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Kostenvergleich und KPIs sind definiert und manuell berechenbar, aber weder automatisch noch regelmäßig berichtet.",
+      "observed_rationale": "Vor- und Nachteile des flexiblen Betriebs werden im Ist-Zustand noch nicht quantifiziert."
+    },
+    {
+      "requirement_id": "communication.external_actor_exchange",
+      "stage_id": "communication",
+      "expected_status": "not_fulfilled",
+      "observed_status": "partially_fulfilled",
+      "expected_rationale": "Der automatisierte Use Case hängt von aktuellen externen Intraday-Preisen ab; diese werden derzeit nur manuell beschafft und nicht automatisch maschinenlesbar abgerufen.",
+      "observed_rationale": "Der automatisierte Import der externen Intraday-Strompreise ist im Zielkonzept fest eingeplant („im Zielkonzept sollen die Preisdaten automatisch und maschinenlesbar beim System ankommen“). Eine konkrete technische Ausgestaltung existiert jedoch noch nicht, und aktuell erfolgt der Import rein manuell."
+    },
+    {
+      "requirement_id": "control.higher_level_sensor_access",
+      "stage_id": "control",
+      "expected_status": "fulfilled",
+      "observed_status": "partially_fulfilled",
+      "expected_rationale": "Höhere IT-Komponenten können relevante SPS-Sensorwerte per OPC UA lesen.",
+      "observed_rationale": "Die technische Infrastruktur (OPC-UA-Server der SPS) ist vorhanden („Die SPS bringt von Haus aus einen OPC-UA-Server mit“), muss jedoch für den Zugriff übergeordneter IT-Komponenten im Betrieb noch aktiv eingerichtet und angebunden werden („Genutzt wird die Schnittstelle bei uns nicht“)."
+    },
+    {
+      "requirement_id": "control.receive_automatic_commands",
+      "stage_id": "control",
+      "expected_status": "fulfilled",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Die SPS empfängt Fahrplan-Sollwerte automatisch über OPC UA.",
+      "observed_rationale": "Das aktuelle Steuerungsprogramm lässt im laufenden Betrieb noch keinen automatisierten, externen Schreibzugriff auf Variablen (Heizung Ein/Aus) zu („Nein, das unterstützt das Programm nicht... Werte ins laufende Programm zu schreiben geht nicht“). Dies muss im SPS-Code noch implementiert werden."
+    },
+    {
+      "requirement_id": "data_and_information_management.correct_distribution",
+      "stage_id": "data_and_information_management",
+      "expected_status": "partially_fulfilled",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Zeit- und zielgerichtete Übertragung ist implementiert, jedoch nicht gegen Verspätung, Duplikate oder Fehlzuordnung abgesichert.",
+      "observed_rationale": "Die zeitgerechte Verteilung der Betriebsdaten ist weder planerisch noch technisch abgesichert. Der Nutzer führt aus: „Dafür gibt es bei uns bisher nichts Festgelegtes, weder zeitliche Trigger noch Ablaufroutinen. Der interne Datenaustausch läuft auf Best-Effort-Basis...“"
+    },
+    {
+      "requirement_id": "data_storage.control_program_data",
+      "stage_id": "data_storage",
+      "expected_status": "partially_fulfilled",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Mehrstündige Kampagnendatensätze sind vorhanden, aber es gibt weder kontinuierliches Logging noch Historian oder Datenbank für eine fortlaufende, wiederholbare Nutzung.",
+      "observed_rationale": "Prozesswerte, Stellgrößen, Schaltbedingungen und manuelle Sollwertänderungen werden nicht archiviert, was das softwareseitige Engineering und die spätere Fehleranalyse von Steuerungsprogrammen verhindert („die Werte sehen wir nur live über die SPS-Entwicklungsumgebung“)."
+    },
+    {
+      "requirement_id": "data_storage.operational_planning_data",
+      "stage_id": "data_storage",
+      "expected_status": "partially_fulfilled",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Mehrstündige Kampagnendatensätze sind vorhanden, aber es gibt weder kontinuierliches Logging noch Historian oder Datenbank für eine fortlaufende, wiederholbare Nutzung.",
+      "observed_rationale": "Parameter der Betriebsplanung sowie externe Eingangsvariablen (wie die Intraday-Börsenstrompreise) werden im Ist-Zustand nicht persistent gespeichert, sondern nur temporär live verarbeitet bzw. manuell erfasst."
+    },
+    {
+      "requirement_id": "data_storage.planning_model_data",
+      "stage_id": "data_storage",
+      "expected_status": "partially_fulfilled",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Mehrstündige Kampagnendatensätze sind vorhanden, aber es gibt weder kontinuierliches Logging noch Historian oder Datenbank für eine fortlaufende, wiederholbare Nutzung.",
+      "observed_rationale": "Daten zur Charakterisierung der Beziehung zwischen Energiebedarf und Nutzen (wie z. B. Temperaturverläufe über die Aufheizdauer) werden im aktuellen System nicht kontinuierlich aufgezeichnet und stehen somit nicht für Modell-Updates oder -Evaluierungen zur Verfügung."
+    },
+    {
+      "requirement_id": "data_storage.strategy_evaluation_data",
+      "stage_id": "data_storage",
+      "expected_status": "partially_fulfilled",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Mehrstündige Kampagnendatensätze sind vorhanden, aber es gibt weder kontinuierliches Logging noch Historian oder Datenbank für eine fortlaufende, wiederholbare Nutzung.",
+      "observed_rationale": "Für die nachgelagerte Bewertung der Betriebsstrategie (wie z. B. Stromkosten pro Liter Destillat, reale Tagesproduktionsmengen) fehlt jegliche Speichermöglichkeit der energetischen und stofflichen Systemgrößen."
+    },
+    {
+      "requirement_id": "data_storage.support_engineering_and_evaluation",
+      "stage_id": "data_storage",
+      "expected_status": "partially_fulfilled",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Mehrstündige Kampagnendatensätze sind vorhanden, aber es gibt weder kontinuierliches Logging noch Historian oder Datenbank für eine fortlaufende, wiederholbare Nutzung.",
+      "observed_rationale": "Da überhaupt keine Datenhaltung existiert, können weder das Engineering noch die spätere Bewertung von flexiblen Betriebsstrategien datenbasiert unterstützt werden. Der Nutzer bestätigt: „Betriebsdaten zeichnen wir nicht auf. Es gibt weder eine Datenbank noch ein Historian-System“."
+    },
+    {
+      "requirement_id": "execution.automate_control_command_generation",
+      "stage_id": "execution",
+      "expected_status": "fulfilled",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Sollwerte werden automatisiert, zeitgerecht und direkt per OPC UA an die SPS übertragen.",
+      "observed_rationale": "Eine automatisierte Generierung von Steuerbefehlen auf Basis von Fahrplänen ist im aktuellen Zustand nicht implementiert, da das Gesamtsystem noch aufgebaut wird."
+    },
+    {
+      "requirement_id": "execution.generate_accurate_control_commands",
+      "stage_id": "execution",
+      "expected_status": "fulfilled",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Die fahrplanmäßigen binären Befehle werden vollständig erzeugt und durch die SPS ausgeführt; die fehlende Soll-Ist-Überwachung wird separat im Abweichungs-Handling bewertet.",
+      "observed_rationale": "Da derzeit keine Fahrpläne berechnet werden, erfolgt im Ist-Zustand auch keine Generierung von entsprechenden Steuerbefehlen für die physische Kolonne."
+    },
+    {
+      "requirement_id": "execution.send_commands_at_appropriate_times",
+      "stage_id": "execution",
+      "expected_status": "fulfilled",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Sollwerte werden automatisiert, zeitgerecht und direkt per OPC UA an die SPS übertragen.",
+      "observed_rationale": "Eine zeitlich präzise, automatisierte Übermittlung von Fahrplanbefehlen existiert im aktuellen Ist-Zustand noch nicht."
+    },
+    {
+      "requirement_id": "execution.send_commands_to_control_system",
+      "stage_id": "execution",
+      "expected_status": "fulfilled",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Sollwerte werden automatisiert, zeitgerecht und direkt per OPC UA an die SPS übertragen.",
+      "observed_rationale": "Es werden im aktuellen Betrieb keine fahrplanbasierten Steuerbefehle an die SPS der Anlage übermittelt. Zudem lässt die SPS-Software aktuell technisch noch kein Beschreiben von außen zu."
+    },
+    {
+      "requirement_id": "forecast.ambient_and_weather_conditions",
+      "stage_id": "forecast",
+      "expected_status": "partially_fulfilled",
+      "observed_status": "not_applicable",
+      "expected_rationale": "Eine Tageskurve der Labortemperatur wird aus Morgenmessung und Erfahrungswerten geschätzt, ist aber manuell, rudimentär und sehr ungenau.",
+      "observed_rationale": "Die Anlage steht in einer temperaturbeständigen Laborumgebung; die Planung arbeitet mit konstanten 20 °C."
+    },
+    {
+      "requirement_id": "forecast.energy_and_market_prices",
+      "stage_id": "forecast",
+      "expected_status": "fulfilled",
+      "observed_status": "partially_fulfilled",
+      "expected_rationale": "Die Preiszeitreihe zeigt aktuelle Intraday-Marktpreise für die zukünftigen Lieferperioden des verfügbaren 24-Stunden-Horizonts und gilt damit als Forecast.",
+      "observed_rationale": "Für die Optimierung an variablen Stromtarifen werden zeitlich aufgelöste Strompreisdaten benötigt. Diese Daten sind zwar prinzipiell verfügbar, der Abruf erfolgt im Ist-Zustand jedoch rein manuell („Die Intraday-Preise holen wir uns bisher von Hand beim Börsenbetreiber“). Ein automatisierter Datenimport (z. B. via API) für den vollautomatischen Zielbetrieb ist noch nicht implementiert."
+    },
+    {
+      "requirement_id": "operational_planning.create_operating_plan",
+      "stage_id": "operational_planning",
+      "expected_status": "fulfilled",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Das MILP erzeugt einen zeitlich definierten Fahrplan mit Zuständen und binären Stellgrößen.",
+      "observed_rationale": "Im aktuellen Zustand existiert kein Betriebs- oder Fahrplan („Aktuell erstellen wir keine Betriebspläne“). Für den Zielzustand ist jedoch ein proaktiver Fahrplan fest eingeplant."
+    },
+    {
+      "requirement_id": "operational_planning.ensure_production_targets",
+      "stage_id": "operational_planning",
+      "expected_status": "fulfilled",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Das Tagesproduktionsziel ist eine explizite Nebenbedingung des Fahrplans.",
+      "observed_rationale": "Da derzeit kein Fahrplan existiert, kann das Produktionsziel von 480 ml/24h planerisch noch nicht abgesichert werden."
+    },
+    {
+      "requirement_id": "operational_planning.keep_variables_within_limits",
+      "stage_id": "operational_planning",
+      "expected_status": "fulfilled",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Füllstände und Temperaturen werden über den gesamten Planungshorizont innerhalb expliziter Grenzen gehalten.",
+      "observed_rationale": "Da aktuell kein Fahrplan berechnet wird, findet auch keine planerische Überwachung und Einhaltung der rechnerischen Behälterfüllstände statt."
+    },
+    {
+      "requirement_id": "operational_planning.optimize_target_quantity",
+      "stage_id": "operational_planning",
+      "expected_status": "fulfilled",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Ein MILP minimiert Stromkosten unter den definierten Nebenbedingungen.",
+      "observed_rationale": "Ein Optimierungsalgorithmus zur Minimierung der Strombezugskosten existiert im aktuellen System noch nicht („es gibt bisher weder ein Optimierungsmodell noch eine Regellogik bei uns“)."
+    },
+    {
+      "requirement_id": "operational_planning.replanning",
+      "stage_id": "operational_planning",
+      "expected_status": "partially_fulfilled",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Neuplanung ist möglich, wird aber nur manuell und mit erheblichem Aufwand angestoßen; automatische Abweichungserkennung fehlt.",
+      "observed_rationale": "Da noch keine Fahrpläne vorliegen, ist eine automatisierte Neuplanung oder Anpassung bei Abweichungen im Ist-Zustand nicht möglich. Eine vollautomatische Ausführung ist für den Zielzustand definiert."
+    },
+    {
+      "requirement_id": "operational_planning.suitable_planning_logic",
+      "stage_id": "operational_planning",
+      "expected_status": "fulfilled",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Ein MILP minimiert Stromkosten unter den definierten Nebenbedingungen.",
+      "observed_rationale": "Die mathematische oder regelbasierte Logik zur automatischen Generierung des Fahrplans is noch nicht definiert oder implementiert („Auf eine konkrete Methode haben wir uns noch nicht festgelegt“)."
+    },
+    {
+      "requirement_id": "planning_model.capacity_charges",
+      "stage_id": "planning_model",
+      "expected_status": "not_applicable",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Diese Kosten- beziehungsweise Erlösart ist im abgegrenzten Demo konstant, irrelevant oder nicht vorhanden.",
+      "observed_rationale": "Lastspitzen- oder Leistungspreisentgelte sind für die Laboranlage nicht relevant und werden planerisch nicht modelliert."
+    },
+    {
+      "requirement_id": "planning_model.capital_costs",
+      "stage_id": "planning_model",
+      "expected_status": "not_applicable",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Diese Kosten- beziehungsweise Erlösart ist im abgegrenzten Demo konstant, irrelevant oder nicht vorhanden.",
+      "observed_rationale": "Investitions- und Kapitalkosten werden im operativen Planungshorizont des Demo-Cases nicht betrachtet."
+    },
+    {
+      "requirement_id": "planning_model.discrete_operational_states",
+      "stage_id": "planning_model",
+      "expected_status": "fulfilled",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Diskrete Zustände und ihre feste zulässige Sequenz sind explizit modelliert.",
+      "observed_rationale": "Die diskreten Zustände der Anlage (Ein/Aus-Betrieb, Aufheizphase) sind mangels eines Planungsmodells nicht mathematisch hinterlegt."
+    },
+    {
+      "requirement_id": "planning_model.emission_costs",
+      "stage_id": "planning_model",
+      "expected_status": "not_applicable",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Diese Kosten- beziehungsweise Erlösart ist im abgegrenzten Demo konstant, irrelevant oder nicht vorhanden.",
+      "observed_rationale": "CO2- oder Emissionszertifikatskosten werden im Modell nicht abgebildet."
+    },
+    {
+      "requirement_id": "planning_model.energy_carrier_costs",
+      "stage_id": "planning_model",
+      "expected_status": "fulfilled",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Mit den zeitvariablen Stromkosten wird der einzige im Demo relevante variable Kostenfaktor berücksichtigt.",
+      "observed_rationale": "Die zeitlich variablen Stromkosten der kontinuierlichen Intraday-Börse sollen im Zielzustand das primäre Preissignal darstellen, werden jedoch mangels Modells im aktuellen Zustand nicht berücksichtigt."
+    },
+    {
+      "requirement_id": "planning_model.external_factors",
+      "stage_id": "planning_model",
+      "expected_status": "fulfilled",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Startwasser- und Labortemperatur werden als Modelleingaben berücksichtigt; bei variabler Umgebung wird die rudimentäre Tageskurve als Input übergeben.",
+      "observed_rationale": "Der Einfluss externer Faktoren (wie der Labor-Umgebungstemperatur auf die thermischen Verluste der Kolonne) wird mangels eines Planungsmodells planerisch nicht berücksichtigt."
+    },
+    {
+      "requirement_id": "planning_model.greenhouse_gas_emissions",
+      "stage_id": "planning_model",
+      "expected_status": "not_applicable",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Treibhausgasreduktion ist kein Ziel des Demo-Cases.",
+      "observed_rationale": "Eine überwachung oder Minimierung von Treibhausgasen ist mangels Modells nicht implementiert (zudem für den reinen Kosten-Demo-Case primär nicht im Fokus)."
+    },
+    {
+      "requirement_id": "planning_model.logistics_costs",
+      "stage_id": "planning_model",
+      "expected_status": "not_applicable",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Diese Kosten- beziehungsweise Erlösart ist im abgegrenzten Demo konstant, irrelevant oder nicht vorhanden.",
+      "observed_rationale": "Da im System keine Abfälle oder Entsorgungsströme anfallen, sind Logistikkosten im Modell nicht abgebildet."
+    },
+    {
+      "requirement_id": "planning_model.maintenance_costs",
+      "stage_id": "planning_model",
+      "expected_status": "not_applicable",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Diese Kosten- beziehungsweise Erlösart ist im abgegrenzten Demo konstant, irrelevant oder nicht vorhanden.",
+      "observed_rationale": "Erhöhte Wartungs- oder Instandhaltungskosten durch häufigeres An- und Abfahren der Heizung werden planerisch im Ist-Zustand nicht berücksichtigt."
+    },
+    {
+      "requirement_id": "planning_model.material_costs",
+      "stage_id": "planning_model",
+      "expected_status": "not_applicable",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Diese Kosten- beziehungsweise Erlösart ist im abgegrenzten Demo konstant, irrelevant oder nicht vorhanden.",
+      "observed_rationale": "Rohstoffkosten (Leitungswasser) sind konstant und fließen nicht in die flexible Planung ein."
+    },
+    {
+      "requirement_id": "planning_model.operational_boundaries",
+      "stage_id": "planning_model",
+      "expected_status": "fulfilled",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Betriebsgrenzen für Füllstände und Temperaturen sind im Modell enthalten.",
+      "observed_rationale": "Physikalische Betriebsgrenzen (wie die maximalen Behälterkapazitäten von 1,5 l bzw. 1,0 l) werden planerisch nicht überwacht."
+    },
+    {
+      "requirement_id": "planning_model.process_quality_relationship",
+      "stage_id": "planning_model",
+      "expected_status": "not_applicable",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Im Leitungswasser-Demo sind keine Prozessqualitätskennzahlen relevant.",
+      "observed_rationale": "Ein Planungsmodell zur Abbildung der Beziehung zwischen Qualitätsindikatoren und dem Energiebedarf ist nicht vorhanden („Nein, wir haben weder ein Planungsmodell in der Entwicklung...“)."
+    },
+    {
+      "requirement_id": "planning_model.production_media_costs",
+      "stage_id": "planning_model",
+      "expected_status": "not_applicable",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Diese Kosten- beziehungsweise Erlösart ist im abgegrenzten Demo konstant, irrelevant oder nicht vorhanden.",
+      "observed_rationale": "Kosten für zusätzliche Betriebsmedien (wie z. B. Druckluft) sind für die Anlage nicht relevant und werden nicht abgebildet."
+    },
+    {
+      "requirement_id": "planning_model.production_rate_relationship",
+      "stage_id": "planning_model",
+      "expected_status": "fulfilled",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Das Modell bildet die Produktionsrate in Abhängigkeit von Temperatur und Heizleistung ab.",
+      "observed_rationale": "Der verfahrenstechnische Zusammenhang zwischen der Destillat-Produktionsrate (ca. 60 ml/h) und der Leistungsaufnahme (ca. 200 W) wird mangels eines Planungsmodells im Ist-Zustand nicht rechnerisch abgebildet."
+    },
+    {
+      "requirement_id": "planning_model.production_volume",
+      "stage_id": "planning_model",
+      "expected_status": "fulfilled",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Das Produktionsvolumen wird über den Planungshorizont akkumuliert.",
+      "observed_rationale": "Die Absicherung der Mindestproduktionsmenge von 480 ml Destillat pro 24 Stunden wird im Ist-Zustand planerisch nicht kontrolliert."
+    },
+    {
+      "requirement_id": "planning_model.relevant_variable_costs",
+      "stage_id": "planning_model",
+      "expected_status": "fulfilled",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Mit den zeitvariablen Stromkosten wird der einzige im Demo relevante variable Kostenfaktor berücksichtigt.",
+      "observed_rationale": "Eine flexible, kostenoptimierte Betriebsplanung unter Berücksichtigung variabler Kostenfaktoren existiert mangels Modells nicht."
+    },
+    {
+      "requirement_id": "planning_model.salary_costs",
+      "stage_id": "planning_model",
+      "expected_status": "not_applicable",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Diese Kosten- beziehungsweise Erlösart ist im abgegrenzten Demo konstant, irrelevant oder nicht vorhanden.",
+      "observed_rationale": "Personalkosten oder Schichtzulagen ändern sich durch den flexiblen Laborbetrieb nicht und werden planerisch nicht erfasst."
+    },
+    {
+      "requirement_id": "planning_model.state_durations",
+      "stage_id": "planning_model",
+      "expected_status": "fulfilled",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Die relevante Aufheizdauer von 30 Minuten ist berücksichtigt; weitere Min-/Max-Dauern bestehen nicht.",
+      "observed_rationale": "Zeitliche Mindest- oder Maximallimits für Betriebszustände werden mangels Modells planerisch nicht berücksichtigt."
+    },
+    {
+      "requirement_id": "planning_model.state_sequences",
+      "stage_id": "planning_model",
+      "expected_status": "fulfilled",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Diskrete Zustände und ihre feste zulässige Sequenz sind explizit modelliert.",
+      "observed_rationale": "Zulässige Abfolgen der Betriebszustände (z. B. dass dem Betrieb zwingend eine Aufheizphase vorausgehen muss) sind planerisch nicht definiert."
+    },
+    {
+      "requirement_id": "planning_model.storage_state",
+      "stage_id": "planning_model",
+      "expected_status": "fulfilled",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Beide Behälterfüllstände sind explizite Modellzustände.",
+      "observed_rationale": "Die Füllstände des integrierten Sumpfbehälters und des externen Produktbehälters (1,0 l) werden mangels eines Planungsmodells nicht bilanziert."
+    },
+    {
+      "requirement_id": "planning_model.thermal_dynamics",
+      "stage_id": "planning_model",
+      "expected_status": "fulfilled",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Die temperaturabhängige thermische Dynamik ist Bestandteil des Modells.",
+      "observed_rationale": "Die thermische Trägheit (exponentielle Abkühlung, Aufheizkurve) ist für den Betrieb hochgradig relevant, wird jedoch im Ist-Zustand nicht modelliert."
+    },
+    {
+      "requirement_id": "planning_model.transition_conditions",
+      "stage_id": "planning_model",
+      "expected_status": "fulfilled",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Die feste Sequenz ist abgebildet; weitere Übergangsbedingungen existieren im abgegrenzten Testfall nicht.",
+      "observed_rationale": "Logische oder physikalische Bedingungen für Zustandsübergänge (z. B. Erreichen der Kopftemperatur von 90 °C vor dem Übergang in den Produktfluss) sind nicht im Modell hinterlegt."
+    },
+    {
+      "requirement_id": "sensors.ambient_condition_measurement",
+      "stage_id": "sensors",
+      "expected_status": "partially_fulfilled",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Die Labortemperatur wird manuell gemessen, ist aber nicht in SPS/OPC UA und damit nicht in den angestrebten automatisierten Datenfluss integriert.",
+      "observed_rationale": "Die Laborumgebungstemperatur, welche die thermischen Verluste der Kolonne beeinflusst, wird nicht sensorisch gemessen, sondern statisch mit 20 °C angenommen."
+    },
+    {
+      "requirement_id": "sensors.energy_consumption_measurement",
+      "stage_id": "sensors",
+      "expected_status": "fulfilled",
+      "observed_status": "partially_fulfilled",
+      "expected_rationale": "Die elektrische Leistung wird für Heizung und Hilfsaggregate getrennt gemessen. Fehlende kontinuierliche Speicherung ist eine Data-Storage-Lücke und keine Sensorlücke.",
+      "observed_rationale": "Die Leistungsaufnahme von Heizung und Nebenaggregaten wird zwar messtechnisch separat erfasst, ist aber nicht in die SPS/Steuerung eingebunden und steht für automatisierte flexible Operationen nicht direkt datentechnisch zur Verfügung."
+    },
+    {
+      "requirement_id": "sensors.material_storage_fill_level",
+      "stage_id": "sensors",
+      "expected_status": "fulfilled",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Der separate Produktbehälter ist der einzige dedizierte Materialspeicher und wird kontinuierlich quantitativ gemessen.",
+      "observed_rationale": "Der Füllstand des externen Produktbehälters wird nicht kontinuierlich gemessen, sondern rechnerisch über Zu- und Abflüsse bilanziert."
+    },
+    {
+      "requirement_id": "sensors.product_flow_measurement",
+      "stage_id": "sensors",
+      "expected_status": "fulfilled",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Die erzeugte Produktmenge wird über den kontinuierlichen Produktbehälter-Füllstand erfasst.",
+      "observed_rationale": "Der erzeugte Destillatfluss wird nicht messtechnisch erfasst; die Planung basiert auf der rechnerischen Annahme von ca. 60 ml/h im heißen Betriebszustand."
+    },
+    {
+      "requirement_id": "simulation.development_testing",
+      "stage_id": "simulation",
+      "expected_status": "partially_fulfilled",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Die Simulation diente der Entwicklung des Planungsmodells, testet aber keine Execution-Komponenten, Kommunikation, Replanung oder Fehlerfälle.",
+      "observed_rationale": "Der Nutzer nutzt keine Simulationen („Nein, Simulationen setzen wir für die Kolonne nicht ein“), weshalb auch kein Testen von Planungsmodellen oder Ausführungskomponenten gegen ein Simulationsmodell während der Entwicklung stattfindet."
+    },
+    {
+      "requirement_id": "simulation.process_understanding",
+      "stage_id": "simulation",
+      "expected_status": "fulfilled",
+      "observed_status": "not_applicable",
+      "expected_rationale": "Das Simulationsmodell wurde zum Verständnis der thermischen Dynamik genutzt.",
+      "observed_rationale": "Das physikalische Verhalten und die Energieverluste des Systems sind bereits vollständig verstanden und deterministisch beschreibbar (vgl. Constraints: „Prozess-Vorhersagbarkeit: Sehr hoch“), weshalb keine Simulationen zur Erhöhung des Prozessverständnisses benötigt werden."
+    }
+  ],
+  "strategy_mismatches": [
+    {
+      "field": "selected_strategy_id",
+      "expected": "benefit_strategy.intraday_trading",
+      "observed": "benefit_strategy.variable_tariffs"
+    }
+  ],
+  "artifact_consistency_errors": [],
+  "stage_results": {
+    "sensors": {
+      "expected": 16,
+      "observed": 16,
+      "matched": 12,
+      "status_mismatched": 4,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "operational_planning": {
+      "expected": 10,
+      "observed": 10,
+      "matched": 4,
+      "status_mismatched": 6,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "planning_model": {
+      "expected": 25,
+      "observed": 25,
+      "matched": 3,
+      "status_mismatched": 22,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "execution": {
+      "expected": 6,
+      "observed": 6,
+      "matched": 2,
+      "status_mismatched": 4,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "forecast": {
+      "expected": 10,
+      "observed": 10,
+      "matched": 8,
+      "status_mismatched": 2,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "simulation": {
+      "expected": 3,
+      "observed": 3,
+      "matched": 1,
+      "status_mismatched": 2,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "data_and_information_management": {
+      "expected": 4,
+      "observed": 4,
+      "matched": 3,
+      "status_mismatched": 1,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "analytics": {
+      "expected": 15,
+      "observed": 15,
+      "matched": 7,
+      "status_mismatched": 8,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "human_machine_interface": {
+      "expected": 14,
+      "observed": 14,
+      "matched": 14,
+      "status_mismatched": 0,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "communication": {
+      "expected": 6,
+      "observed": 6,
+      "matched": 5,
+      "status_mismatched": 1,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "data_storage": {
+      "expected": 5,
+      "observed": 5,
+      "matched": 0,
+      "status_mismatched": 5,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "control": {
+      "expected": 4,
+      "observed": 4,
+      "matched": 2,
+      "status_mismatched": 2,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "actuators": {
+      "expected": 2,
+      "observed": 2,
+      "matched": 1,
+      "status_mismatched": 1,
+      "missing": 0,
+      "unexpected": 0
+    }
+  }
+}

@@ -1,0 +1,15 @@
+Human Machine Interface
+The HMI provides interfaces for user input regarding energy flexible operation.
+The HMI accepts control commands from users. Control commands are, e.g., adjustments of the set points or operating states of resources.
+In proactive approaches, the HMI enables users to configure the operational planning. Configuration includes setting planning horizon, setting goals, and adjusting parameters of planning models.
+In proactive approaches, the HMI enables users to adjust operational goals such as production targets, energy related targets, or weights of different goals against each other.
+In proactive approaches, the HMI enables users to adjust planning model parameters, such as estimations of external information, operational boundaries, material properties, availability of resources or other factors.
+In proactive approaches, the HMI enables users to trigger the operational planning. This must be possible during operation as a re-planning or proactively.
+The HMI enables users to save relevant information in the desired format.
+The HMI displays measurements of relevant quantities. Relevant quantities depend on the use case and can be the state of storage resource, the energy consumption over time, or other factors.
+The HMI displays relevant external information, such as ambient conditions, flexibility calls from other parties, energy prices, or other factors, if the use case depends on such external information.
+The HMI displays the current and potentially the forecast energy flexibility. This is important to enable responsible parties to react appropriately to flexibility calls, which is relevant in reactive approaches.
+The HMI displays the current operating plan and possibly its alternatives. This is applicable in proactive approaches.
+If forecasts are applied in the use case, the HMI displays the forecast information. All forecast information is potentially relevant to be displayed in the HMI, depending on the needs and preferences of the responsible party.
+The HMI displays KPIs of energy flexible operation. KPIs depend on the use case and can be energy related, production volume related, or other factors.
+The HMI should display the benefits and drawbacks of energy flexible operation relevant to the responsible party. Important benefits to display are financial benefits and (if ecological targets and/or ecological reporting are relevant) ecological benefits. Drawbacks should be displayed to obtain a realistic evaluation of energy flexible operation.

@@ -1,0 +1,8 @@
+Communication
+The required data exchange links depend on which IT/OT components are required for the specific use case, and which external actors are involved.
+If an automated use case depends on data from external sources, current data must be retrievable automatically in machine-readable form at the update frequency and availability required by the use case. Manual downloads or static local files are insufficient.
+In use cases actively participating in energy or balancing markets, it must be possible to place and accept bids at applicable market portals (e.g., Day Ahead, Intraday, Grid Services, Peer-to-peer, etc.).
+If grid operators, aggregators or other external actors require explicit forecasts of load and/or flexibility potentials, it must be possible to communicate load forecasts and flexibility potentials to the relevant external actors.
+If grid services are to be provided, it must be possible to receive flexibility calls from grid operators.
+If an aggregator or similar service provider is involved in the use case, it must be possible to receive flexibility calls from aggregators or similar service providers.
+It must be assured at all times, that data can be exchanged between internal IT/OT components such as planning components, execution components, control programs, databases, analytics, and HMIs.

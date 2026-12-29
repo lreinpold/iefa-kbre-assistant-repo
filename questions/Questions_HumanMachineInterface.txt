@@ -1,0 +1,19 @@
+The following is a list of questions, that need to be answered by the user, if we are to gather sufficient information to assess the status quo of the human machine interface (HMI) in the investigated system. Some questions include some notes in brackets to you, the assistant, in order to be able to grasp the purpose of the question. These notes need not be conveyed to the user:
+
+Questions regarding the status quo of the HMI in the investigated system (system-wide):
+     Is there a Human Machine Interface (HMI) or a similar user interface available for the operation of the investigated system? (If no - skip remainder of the questions -> all is answered as no)
+     Does the HMI allow users to send control commands (e.g., adjustments of set points or operating states of resources)?
+     (Only relevant for proactive approaches) Can users configure operational planning via the HMI (e.g., planning horizon, goals, planning model parameters)?
+     (Only relevant for proactive approaches) Can users adjust operational goals (e.g., production targets, energy targets, weights between goals) via the HMI?
+     (Only relevant for proactive approaches) Can users adjust planning model parameters via the HMI (e.g., external information estimates, operational boundaries, material properties, resource availability)?
+     (Only relevant for proactive approaches) Can users trigger operational planning via the HMI (proactively or as replanning during operation)?
+     Can users save/export relevant information in the desired format (e.g., reports, CSV, PDFs)?
+
+Questions regarding displayed information (system-wide):
+     Does the HMI display measurements of relevant quantities for energy flexible operation (e.g., energy consumption over time, storage states)?
+     (Only relevant if external information is relevant for the use case) Does the HMI display relevant external information (e.g., energy prices, ambient conditions, flexibility calls)?
+     (Only relevant for reactive approaches) Does the HMI display the current and/or forecast energy flexibility (to support reactions to flexibility calls)?
+     (Only relevant for proactive approaches) Does the HMI display the current operating plan and (if applicable) alternative operating plans?
+     (Only relevant if forecasts are applied) Does the HMI display forecast information used in the operational strategy?
+     Does the HMI display relevant KPIs of energy flexible operation (e.g., energy-related KPIs, production volume related KPIs)?
+     Does the HMI display benefits and drawbacks of energy flexible operation relevant for your use case (e.g., financial benefits; and, if ecological targets/reporting are relevant, ecological benefits; plus potential drawbacks)?

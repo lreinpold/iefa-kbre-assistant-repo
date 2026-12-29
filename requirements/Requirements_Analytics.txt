@@ -1,0 +1,16 @@
+Analytics
+In proactive approaches, analytics assesses how accurately operating plans can be executed by comparing operating plans to actual measurements.
+In proactive approaches, and in particular in high-precision use cases, the analytics must be conducted in real time.
+In proactive approaches, the planned energy consumption of resources must be compared to the measured energy consumption to assess how accurately operating plans can be executed.
+In proactive approaches and in use cases with self-generation, the planned energy generation of resources must be compared to the measured energy generation to assess how accurately generation can be predicted and how accurately operating plans can be executed.
+In proactive approaches, the planned production volume of resources must be compared to the measured production volume to assess how accurately operating plans can be executed.
+In proactive approaches, the planned process quality indicators of resources must be compared to the measured process quality indicators to assess how accurately operating plans can be executed.
+In proactive approaches, deviations between operating plans and actual measurements must be detected, to potentially trigger a reaction during operation and to identify deficiencies in the operating strategy and enable long-term performance tracking.
+In proactive approaches, if deviations between the operating plan and actual measurements are detected by analytics, a notification must be sent to the operator.
+Analytics quantifies the benefits and drawbacks of energy flexible operation to communicate them to the responsible parties.
+The analytics must quantify the financial benefits of energy-flexible operation in comparison to conventional operation. Suitable metrics for this are the cost per unit produced or the cost per time, depending on the analyzed resources.
+The analytics must quantify the cost of energy incurred during energy-flexible operation. This includes energy rates and, if applicable, capacity charges as well as other financial implications of energy-flexible operations.
+The analytics must quantify the production volume achieved in energy-flexible operation, to assure that energy flexible operation does not negatively impact productivity and to be able to calculate production volume specific energy cost and consumption.
+If other cost factors are affected by energy-flexible operation, the analytics should quantify these cost factors (e.g., maintenance cost or salaries). These cost factors must be considered in the quantification of the benefits of energy-flexible operations.
+If ecological targets and/or ecological reporting are relevant for the use case, the analytics should quantify the ecological benefits of energy-flexible operation in comparison to conventional operation. Suitable metrics for this may be the greenhouse gas emissions per unit produced (or per time) or the energy consumed per unit produced (or per time), depending on the analyzed resources.
+In proactive approaches, if several alternative operating plans are created, the analytics must compare alternative operating plans regarding the relevant KPIs to provide a solid decision basis for plant operators.

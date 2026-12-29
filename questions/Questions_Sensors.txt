@@ -1,0 +1,16 @@
+The following is a list of questions, that need to be answered by the user, if we are to gather sufficient information to assess the status quo of the production system. Some questions include some notes in brackets to you, the assistant, in order to be able to grasp the purpose of the question. These notes need not be conveyed to the user:
+
+Questions regarding the status quo of sensors in the investigated system: 
+     Is the energy flow into and out of the investigated system currently measured?
+     (Only relevant if storage systems have been identified) Is the state of charge of the storage system(s) currently measured? If not, could it technically be measured?
+     (Only relevant if storage systems have been identified and state of charge is not directly measurable) Do you measure energy flowing into and out of the storage system(s) to estimate state of charge?
+     Are any material buffer capacities relevant? Classify each buffer exactly once: is it a dedicated storage unit external to the investigated process/resource (material storage), or is it physically integrated into the investigated process/resource (process-inherent storage)?
+     (Only relevant if dedicated material storage resources have been identified) Is the filling level of each material storage resource currently measured?
+     Do you deliberately utilize any process-inherent storage capacities for operation/energy flexibility (e.g., thermal inertia, linepack or pressure buffers, integrated buffer tanks)? If so, are their relevant state variables measured quantitatively with sufficient resolution to determine usable storage capacity, rather than only through binary threshold or alarm signals?
+     (Only relevant if on-site energy generation exists) Is the internal energy generation currently measured?
+     Is the flow of materials and products into and out of the investigated system currently measured?
+     Are waste buffering/storage/processing constraints relevant for your system? If so, is the flow of waste materials currently measured?
+     Are relevant process/state variables and actuator positions (critical quantities for process quality/safety/utility and control programs) currently measured/tracked?
+     (Only relevant if power grid services are to be provided) Is the state of the power grid (e.g., grid frequency or voltage) currently measured? (This is only relevant if grid services are intended.)
+     Is the quality of the incoming raw-materials or intermediate products currently measured?
+     Are relevant ambient conditions currently measured? (This question covers the investigated system as a whole, including any associated storage systems and on-site energy generation.)

@@ -1,0 +1,14 @@
+The following is a list of questions, that need to be answered by the user, if we are to gather sufficient information to assess the status quo of the production system. Some questions include some notes in brackets to you, the assistant, in order to be able to grasp the purpose of the question. These notes need not be conveyed to the user:
+
+Questions regarding the status quo of forecasting components in the investigated system: 
+     Do you currently use any forecasts (e.g., energy loads, prices, production volumes, weather) for the operation of the investigated system? (If no - skip remainder of the questions -> all is answered as no)
+
+     (Only relevant for proactive approaches; and only if load forecasts are relevant for the use case, e.g., market participation, self-consumption maximization, Peak Load Shaving with an explicit objective to reduce maximum or peak load, or if required by external actors) Are energy load forecasts (e.g., electricity, heating, cooling) currently generated for this resource? If yes, how precise are the forecasts (e.g., typical forecasting error and forecast horizon)?
+     (Only relevant for self-generating resources) Are forecasts of the energy generation from variable renewable energy resources currently available? If yes, how precise are these forecasts?
+     (Only relevant for participation in energy or balancing markets or when leveraging variable energy rates) Are forecasts of energy prices (electricity, heat) or other relevant market prices currently available? If yes, how precise are these forecasts?
+     (Only relevant for resources with downstream logistic dependencies) Are forecasts of required production volumes for final and/or intermediate products currently available? If yes, how precise are these forecasts?
+     (Only relevant for resources with upstream logistic dependencies) Are forecasts of incoming material flows (type and amount) currently available? If yes, how precise are these forecasts?
+     (Only relevant for temperature-dependent resources) Are forecasts of ambient and weather conditions impacting the operation of this resource currently utilized? If yes, how precise are these forecasts?
+     (Only relevant for resources affected by variable qualities of incoming materials) Are forecasts or estimations of the physical qualities of incoming materials currently available? If yes, how precise are these forecasts?
+
+It should be assumed that the user is not able to provide precise values regarding the precision of currently available forecasts. A rough estimation of the precision based on three categories can be considered sufficient: rough estimation, medium accuracy, precise forecast. 

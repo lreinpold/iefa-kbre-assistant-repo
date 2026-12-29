@@ -1,0 +1,10 @@
+The following is a list of questions, that need to be answered by the user, if we are to identify a suitable system or subsystem for the energy flexibility assessment. The goal of this stage is to identify exactly ONE system or subsystem that will be the focus of the entire remaining assessment. Some questions include some notes in brackets to you, the assistant, in order to be able to grasp the purpose of the question. These notes need not be conveyed to the user:
+
+Questions for system identification and flexibility assessment: 
+     Please name the system you intend to operate energy-flexibly? (This question is only to grasp, what kind of system we are dealing with. All important specifics will be answered in later questions.)
+     Does the system run in full-load continuously, or are there times when the system is run in partial load / paused / switched off?
+     (Only ask if the system runs in full-load continuously OR if the system has rigid dependencies to other process steps that dictate fixed production rates at all times OR if the physical process cannot be operated flexibly) The system you described does not appear to offer flexibility for energy-flexible operation. Does the system have a subsystem or component that can, within certain limits, be operated independently of the overall system? (If yes, this subsystem becomes the focus of the remaining assessment. If no, energy-flexible operation of this system is not feasible and the assessment cannot continue meaningfully.)
+     (Only ask if a subsystem has been identified in the previous question) Please describe this subsystem briefly. What does it do, and why can it be operated somewhat independently?
+     Are there any storage systems (e.g., material buffers, thermal storage, intermediate product storage) downstream and/or upstream of the identified system/subsystem?
+     Is there any on-site energy generation (e.g., photovoltaics, CHP) or energy storage (e.g., battery storage)?
+

@@ -1,0 +1,238 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "assessment_comparison",
+  "case_id": "distillation_column",
+  "session_id": "ua_distillation_20260728_codex_01",
+  "catalog_id": "energy-flexibility-requirements",
+  "summary": {
+    "exact_match": false,
+    "expected_requirement_count": 120,
+    "observed_requirement_count": 120,
+    "matched_status_count": 113,
+    "status_accuracy": 0.9416666666666667,
+    "missing_requirement_count": 0,
+    "unexpected_requirement_count": 0,
+    "status_mismatch_count": 7,
+    "strategy_mismatch_count": 0,
+    "artifact_consistency_error_count": 0
+  },
+  "expected_status_distribution": {
+    "fulfilled": 35,
+    "partially_fulfilled": 19,
+    "not_fulfilled": 21,
+    "not_applicable": 45,
+    "unclear": 0
+  },
+  "observed_status_distribution": {
+    "fulfilled": 34,
+    "partially_fulfilled": 24,
+    "not_fulfilled": 19,
+    "not_applicable": 43,
+    "unclear": 0
+  },
+  "confusion_matrix": {
+    "fulfilled": {
+      "fulfilled": 33,
+      "partially_fulfilled": 2,
+      "not_fulfilled": 0,
+      "not_applicable": 0,
+      "unclear": 0
+    },
+    "partially_fulfilled": {
+      "fulfilled": 0,
+      "partially_fulfilled": 19,
+      "not_fulfilled": 0,
+      "not_applicable": 0,
+      "unclear": 0
+    },
+    "not_fulfilled": {
+      "fulfilled": 0,
+      "partially_fulfilled": 3,
+      "not_fulfilled": 18,
+      "not_applicable": 0,
+      "unclear": 0
+    },
+    "not_applicable": {
+      "fulfilled": 1,
+      "partially_fulfilled": 0,
+      "not_fulfilled": 1,
+      "not_applicable": 43,
+      "unclear": 0
+    },
+    "unclear": {
+      "fulfilled": 0,
+      "partially_fulfilled": 0,
+      "not_fulfilled": 0,
+      "not_applicable": 0,
+      "unclear": 0
+    }
+  },
+  "missing_requirement_ids": [],
+  "unexpected_requirement_ids": [],
+  "status_mismatches": [
+    {
+      "requirement_id": "communication.internal_component_exchange",
+      "stage_id": "communication",
+      "expected_status": "not_fulfilled",
+      "observed_status": "partially_fulfilled",
+      "expected_rationale": "Interner Austausch funktioniert nur Best Effort; eine jederzeitige Verfügbarkeit ist nicht abgesichert.",
+      "observed_rationale": "Die technische Kopplung zwischen PC (Planung) und SPS (Steuerung) ist via OPC UA vorhanden. Es fehlt jedoch eine verlässliche Absicherung des Datenflusses, da der Austausch rein nach \"Best Effort\" ohne Verfügbarkeitsgarantien erfolgt. Die Analytik ist zudem als händischer Offline-Tabellenprozess komplett vom automatisierten Datenfluss isoliert."
+    },
+    {
+      "requirement_id": "data_and_information_management.managed_data_exchange",
+      "stage_id": "data_and_information_management",
+      "expected_status": "not_fulfilled",
+      "observed_status": "partially_fulfilled",
+      "expected_rationale": "Das Zielkonzept erfordert automatisierten Datenaustausch, aber es gibt keine Management-/Integrationskomponente, die die Datenflüsse zwischen allen relevanten Komponenten automatisch koordiniert und routet. Der vorhandene Best-effort- und teilweise manuelle Punkt-zu-Punkt-Austausch erfüllt die ausdrücklich geforderte Kernfunktion nicht.",
+      "observed_rationale": "Ein Teil des Datenaustauschs (Sollwertübermittlung) erfolgt automatisiert. Es fehlt jedoch eine zentrale Integrationskomponente zur Koordination des Datenflusses. Zudem müssen externe Preisdaten und die Umgebungstemperatur entgegen dem vollautomatischen Ziel-Betriebskonzept manuell übertragen werden."
+    },
+    {
+      "requirement_id": "execution.replan_or_internal_flex_call",
+      "stage_id": "execution",
+      "expected_status": "not_fulfilled",
+      "observed_status": "partially_fulfilled",
+      "expected_rationale": "Es gibt weder automatische Abweichungserkennung mit ausgelöstem Replanning noch interne Flexibilitätsaufrufe.",
+      "observed_rationale": "Das System erlaubt zwar eine Neuplanung, diese muss jedoch manuell und mit hohem Aufwand durch den Bediener gestartet werden. Eine automatische Abweichungserkennung und die im Zielkonzept vorgesehene automatisierte zyklische Neuplanung fehlen."
+    },
+    {
+      "requirement_id": "forecast.energy_and_market_prices",
+      "stage_id": "forecast",
+      "expected_status": "fulfilled",
+      "observed_status": "partially_fulfilled",
+      "expected_rationale": "Die Preiszeitreihe zeigt aktuelle Intraday-Marktpreise für die zukünftigen Lieferperioden des verfügbaren 24-Stunden-Horizonts und gilt damit als Forecast.",
+      "observed_rationale": "Eine Preisprognose liegt durch die Nutzung realer Intraday-Preise für zukünftige Lieferzeiträume vor. Der aktuelle Beschaffungsweg dieser Datei (manuell) widerspricht jedoch dem angestrebten vollautomatischen Ziel-Betriebsmodell."
+    },
+    {
+      "requirement_id": "forecast.market_participation_load",
+      "stage_id": "forecast",
+      "expected_status": "not_applicable",
+      "observed_status": "fulfilled",
+      "expected_rationale": "Der Demo umfasst weder Markt-/Netzdienstleistungsteilnahme, Peak Load Shaving, Eigenerzeugung noch externe Akteure mit Lastprognosebedarf.",
+      "observed_rationale": "Das zukünftige Lastprofil wird deterministisch aus dem Schaltplan und den zugewiesenen Leistungswerten abgeleitet, was für den Anwendungsfall ausreichend präzise ist."
+    },
+    {
+      "requirement_id": "operational_planning.respect_market_mechanisms",
+      "stage_id": "operational_planning",
+      "expected_status": "not_applicable",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Der Demo-Case nimmt nicht am Markt teil; Preise sind ausschließlich Optimierungsinput.",
+      "observed_rationale": "Spezifische Regeln des Intraday-Marktes werden bei der Fahrplanerstellung nicht modelliert."
+    },
+    {
+      "requirement_id": "sensors.state_variable_measurement",
+      "stage_id": "sensors",
+      "expected_status": "fulfilled",
+      "observed_status": "partially_fulfilled",
+      "expected_rationale": "Die für Betrieb und Steuerung relevanten Temperatur-, Grenzstand-, Produktfüllstands- und Aktorzustände sind mess- beziehungsweise auslesbar; die eingeschränkte Bottomfüllstandsmessung wird separat bewertet.",
+      "observed_rationale": "Wichtige thermische Zustände und der Produktfüllstand werden erfasst, für den modellierten Füllstandszustand des Bodenwasserbehälters existiert jedoch nur ein binärer Sensor."
+    }
+  ],
+  "strategy_mismatches": [],
+  "artifact_consistency_errors": [],
+  "stage_results": {
+    "sensors": {
+      "expected": 16,
+      "observed": 16,
+      "matched": 15,
+      "status_mismatched": 1,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "operational_planning": {
+      "expected": 10,
+      "observed": 10,
+      "matched": 9,
+      "status_mismatched": 1,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "planning_model": {
+      "expected": 25,
+      "observed": 25,
+      "matched": 25,
+      "status_mismatched": 0,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "execution": {
+      "expected": 6,
+      "observed": 6,
+      "matched": 5,
+      "status_mismatched": 1,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "forecast": {
+      "expected": 10,
+      "observed": 10,
+      "matched": 8,
+      "status_mismatched": 2,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "simulation": {
+      "expected": 3,
+      "observed": 3,
+      "matched": 3,
+      "status_mismatched": 0,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "data_and_information_management": {
+      "expected": 4,
+      "observed": 4,
+      "matched": 3,
+      "status_mismatched": 1,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "analytics": {
+      "expected": 15,
+      "observed": 15,
+      "matched": 15,
+      "status_mismatched": 0,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "human_machine_interface": {
+      "expected": 14,
+      "observed": 14,
+      "matched": 14,
+      "status_mismatched": 0,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "communication": {
+      "expected": 6,
+      "observed": 6,
+      "matched": 5,
+      "status_mismatched": 1,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "data_storage": {
+      "expected": 5,
+      "observed": 5,
+      "matched": 5,
+      "status_mismatched": 0,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "control": {
+      "expected": 4,
+      "observed": 4,
+      "matched": 4,
+      "status_mismatched": 0,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "actuators": {
+      "expected": 2,
+      "observed": 2,
+      "matched": 2,
+      "status_mismatched": 0,
+      "missing": 0,
+      "unexpected": 0
+    }
+  }
+}

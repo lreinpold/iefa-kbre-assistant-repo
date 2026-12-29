@@ -1,0 +1,25 @@
+Sensors
+The filling level of material storage resources should be measured
+Material buffer capacities must be classified exactly once: dedicated storage units external to the investigated process or resource are material storage resources, while buffer capacities physically integrated into the investigated process or resource are process-inherent storage capacities.
+If deliberately utilized process-inherent storage capacities exist (e.g., thermal inertia, linepack or pressure buffers, integrated buffer tanks), their relevant state variables should be measured quantitatively with sufficient resolution to determine the usable storage capacity. A binary threshold or alarm signal alone is not a quantitative state measurement.
+The state of charge of energy storage resources should be measured.
+    Storage Measurement Requirements depend on: Size of storage - the smaller the storage the more important measurements are
+Energy flowing into and out of storage resources should be measured, if the state of charge of the storage resource cannot otherwise be determined reliably.
+Various forms of energy generation by resources should be measured.
+Various forms of energy consumption by resources should be measured.
+The flow of waste products should be measured if constraints apply regarding the storage, buffering, or further processing of waste products. 
+The flow of incoming raw materials or intermediate products into a resource should be measured, if constraints regarding the processing of raw materials and intermediate products apply. 
+The flow of products produced by a resource should be measured.
+Positions of actuators that impact the process quality, safety or utility of a resource or are relevant for control programs should be tracked.
+Tracking means the current actuator state is observable to the control program. Having the setpoints as variables in the control code is sufficient to fulfill the tracking actuator state requirement.
+Process variables that impact the process quality, safety or utility of a resource or are relevant for control programs should be measured.
+State variables that impact the process quality, safety or utility of a resource or are relevant for control programs should be measured.
+Filling levels and states of charge of storage resources and of process-inherent storage capacities are assessed exclusively by the storage requirements above and must not be re-assessed as state variables here.
+If power grid services are performed, the physical state of the grid, i.e., the voltage and / or grid frequency should be measured. 
+Other physical quantities that impact the energy conversion or utility of a resource should be measured.
+Qualities of raw materials or intermediate products that impact the energy consumption or productivity of a resource should be measured.
+Ambient conditions that impact the energy conversion or productivity of a resource should be measured.
+Measurement requirements depend on:
+    Predictability - the more unpredictable relevant impact factors are, the more important measurements become. In highly predictable resources, some measurements may be substitutable by mathematical models.
+    Use case / required precision - high precision use cases require better measurement quality and time resolution.
+    Relevance - the addressed measurements are only necessary in resources that have a direct or indirect impact on energy flexible operation.

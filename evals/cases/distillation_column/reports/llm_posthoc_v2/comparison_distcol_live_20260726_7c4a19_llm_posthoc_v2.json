@@ -1,0 +1,238 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "assessment_comparison",
+  "case_id": "distillation_column",
+  "session_id": "distcol_live_20260726_7c4a19_llm_posthoc_v2",
+  "catalog_id": "energy-flexibility-requirements",
+  "summary": {
+    "exact_match": false,
+    "expected_requirement_count": 120,
+    "observed_requirement_count": 120,
+    "matched_status_count": 113,
+    "status_accuracy": 0.9416666666666667,
+    "missing_requirement_count": 0,
+    "unexpected_requirement_count": 0,
+    "status_mismatch_count": 7,
+    "strategy_mismatch_count": 0,
+    "artifact_consistency_error_count": 0
+  },
+  "expected_status_distribution": {
+    "fulfilled": 34,
+    "partially_fulfilled": 17,
+    "not_fulfilled": 22,
+    "not_applicable": 47,
+    "unclear": 0
+  },
+  "observed_status_distribution": {
+    "fulfilled": 36,
+    "partially_fulfilled": 18,
+    "not_fulfilled": 22,
+    "not_applicable": 43,
+    "unclear": 1
+  },
+  "confusion_matrix": {
+    "fulfilled": {
+      "fulfilled": 33,
+      "partially_fulfilled": 1,
+      "not_fulfilled": 0,
+      "not_applicable": 0,
+      "unclear": 0
+    },
+    "partially_fulfilled": {
+      "fulfilled": 1,
+      "partially_fulfilled": 16,
+      "not_fulfilled": 0,
+      "not_applicable": 0,
+      "unclear": 0
+    },
+    "not_fulfilled": {
+      "fulfilled": 0,
+      "partially_fulfilled": 1,
+      "not_fulfilled": 21,
+      "not_applicable": 0,
+      "unclear": 0
+    },
+    "not_applicable": {
+      "fulfilled": 2,
+      "partially_fulfilled": 0,
+      "not_fulfilled": 1,
+      "not_applicable": 43,
+      "unclear": 1
+    },
+    "unclear": {
+      "fulfilled": 0,
+      "partially_fulfilled": 0,
+      "not_fulfilled": 0,
+      "not_applicable": 0,
+      "unclear": 0
+    }
+  },
+  "missing_requirement_ids": [],
+  "unexpected_requirement_ids": [],
+  "status_mismatches": [
+    {
+      "requirement_id": "forecast.ambient_and_weather_conditions",
+      "stage_id": "forecast",
+      "expected_status": "partially_fulfilled",
+      "observed_status": "fulfilled",
+      "expected_rationale": "Eine Tageskurve der Labortemperatur wird aus Morgenmessung und Erfahrungswerten geschätzt, ist aber manuell, rudimentär und sehr ungenau.",
+      "observed_rationale": "Ambient conditions affecting operation are addressed via an available (rudimentary) daily ambient-temperature forecast when ambient varies; and for reproducible tests ambient is typically fixed at 20°C (and if varying, the forecast curve is supplied). Thus, where temperature dependence is relevant, an ambient forecast input exists (even if low accuracy)."
+    },
+    {
+      "requirement_id": "forecast.energy_and_market_prices",
+      "stage_id": "forecast",
+      "expected_status": "not_applicable",
+      "observed_status": "fulfilled",
+      "expected_rationale": "Die lokale zukünftige Intraday-Preiskurve ist ein vorgegebenes Test-Input und ausdrücklich keine intern erzeugte Preisprognose; aktive Marktteilnahme oder Lieferantentarif-Logik ist nicht Teil des Demo-Cases.",
+      "observed_rationale": "A future 24-hour intraday electricity price time series is available and used for planning/optimization. For reproducible tests it is provided as a fixed input curve (not internally forecasted), which satisfies the requirement to have price forecasts/forward price information available for such a use case."
+    },
+    {
+      "requirement_id": "forecast.load_management_load",
+      "stage_id": "forecast",
+      "expected_status": "not_applicable",
+      "observed_status": "unclear",
+      "expected_rationale": "Der Demo umfasst weder Markt-/Netzdienstleistungsteilnahme, Lastmanagement, Eigenerzeugung noch externe Akteure mit Lastprognosebedarf.",
+      "observed_rationale": "It is unclear whether the use case is a load-management use case (e.g., peak shaving/valley filling). The system is described as shifting consumption to low-price periods, but peak-shaving/valley-filling or other explicit load-management objectives are not stated. Independently, there is no separate load forecast; load is derived from the schedule."
+    },
+    {
+      "requirement_id": "human_machine_interface.display_forecasts",
+      "stage_id": "human_machine_interface",
+      "expected_status": "not_fulfilled",
+      "observed_status": "partially_fulfilled",
+      "expected_rationale": "Es existiert kein HMI. Die SPS-Entwicklungsumgebung ist kein Ersatz für die geforderte Bedien- oder Anzeigeoberfläche.",
+      "observed_rationale": "Forecasts are applied in the use case (rudimentary daily ambient-temperature forecast). However, there is no HMI, so forecast information is not displayed via HMI."
+    },
+    {
+      "requirement_id": "operational_planning.alternative_plans",
+      "stage_id": "operational_planning",
+      "expected_status": "not_applicable",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Eine Operatorauswahl zwischen Alternativfahrplänen ist nicht vorgesehen.",
+      "observed_rationale": "The demo generates exactly one cost-optimized operating plan; creating multiple alternative plans for operator selection is not supported."
+    },
+    {
+      "requirement_id": "sensors.other_physical_quantity_measurement",
+      "stage_id": "sensors",
+      "expected_status": "not_applicable",
+      "observed_status": "fulfilled",
+      "expected_rationale": "Kühl- und Kondensatorbedingungen gelten konstant; weitere relevante physikalische Einflussgrößen sind für den Testfall nicht definiert.",
+      "observed_rationale": "Es wurden keine weiteren für Energiewandlung/Nutzbarkeit relevanten physikalischen Größen als erforderlich beschrieben; insbesondere werden abgeführte Wärme/Kühlleistung nicht erfasst und im Demo als konstant bzw. nicht relevant für die Flexibilitätsbewertung behandelt."
+    },
+    {
+      "requirement_id": "sensors.state_variable_measurement",
+      "stage_id": "sensors",
+      "expected_status": "fulfilled",
+      "observed_status": "partially_fulfilled",
+      "expected_rationale": "Die für Betrieb und Steuerung relevanten Temperatur-, Grenzstand-, Produktfüllstands- und Aktorzustände sind mess- beziehungsweise auslesbar; die eingeschränkte Bottomfüllstandsmessung wird separat bewertet.",
+      "observed_rationale": "Wesentliche Zustände sind messbar (Kopf-/Sumpftemperatur, Produktfüllstand, Bottom-Low-Level). Ein im Modell expliziter Zustand (Bottom-Füllstand) ist jedoch nur binär über Low-Level verfügbar und damit nicht als kontinuierlicher Zustandswert gemessen."
+    }
+  ],
+  "strategy_mismatches": [],
+  "artifact_consistency_errors": [],
+  "stage_results": {
+    "sensors": {
+      "expected": 16,
+      "observed": 16,
+      "matched": 14,
+      "status_mismatched": 2,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "operational_planning": {
+      "expected": 10,
+      "observed": 10,
+      "matched": 9,
+      "status_mismatched": 1,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "planning_model": {
+      "expected": 25,
+      "observed": 25,
+      "matched": 25,
+      "status_mismatched": 0,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "execution": {
+      "expected": 6,
+      "observed": 6,
+      "matched": 6,
+      "status_mismatched": 0,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "forecast": {
+      "expected": 10,
+      "observed": 10,
+      "matched": 7,
+      "status_mismatched": 3,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "simulation": {
+      "expected": 3,
+      "observed": 3,
+      "matched": 3,
+      "status_mismatched": 0,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "data_and_information_management": {
+      "expected": 4,
+      "observed": 4,
+      "matched": 4,
+      "status_mismatched": 0,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "analytics": {
+      "expected": 15,
+      "observed": 15,
+      "matched": 15,
+      "status_mismatched": 0,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "human_machine_interface": {
+      "expected": 14,
+      "observed": 14,
+      "matched": 13,
+      "status_mismatched": 1,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "communication": {
+      "expected": 6,
+      "observed": 6,
+      "matched": 6,
+      "status_mismatched": 0,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "data_storage": {
+      "expected": 5,
+      "observed": 5,
+      "matched": 5,
+      "status_mismatched": 0,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "control": {
+      "expected": 4,
+      "observed": 4,
+      "matched": 4,
+      "status_mismatched": 0,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "actuators": {
+      "expected": 2,
+      "observed": 2,
+      "matched": 2,
+      "status_mismatched": 0,
+      "missing": 0,
+      "unexpected": 0
+    }
+  }
+}

@@ -1,0 +1,338 @@
+ALL REQUIREMENTS (compiled)
+Source: requirements/*.txt
+Last updated: 2026-03-03
+
+
+================================================================================
+Requirements_Actuators.txt
+================================================================================
+Actuators
+Actuators must execute control signals received from control devices, thereby manipulating resources to adjust the production rate, energy conversion, and other process and state variables to conform to the operating plan.
+Actuators must be suited to the respective use case. High precision use cases requiring a precise realization of operating plans, such as power grid services or intraday market trading, impose stricter requirements on actuators. In such use cases, continuously controllable actuators might be required instead of discretely controlled actuators.
+
+
+================================================================================
+Requirements_Analytics.txt
+================================================================================
+Analytics
+In proactive approaches, analytics assesses how accurately operating plans can be executed by comparing operating plans to actual measurements.
+In proactive approaches, and in particular in high-precision use cases, the analytics must be conducted in real time.
+In proactive approaches, the planned energy consumption of resources must be compared to the measured energy consumption to assess how accurately operating plans can be executed.
+In proactive approaches and in use cases with self-generation, the planned energy generation of resources must be compared to the measured energy generation to assess how accurately generation can be predicted and how accurately operating plans can be executed.
+In proactive approaches, the planned production volume of resources must be compared to the measured production volume to assess how accurately operating plans can be executed.
+In proactive approaches, the planned process quality indicators of resources must be compared to the measured process quality indicators to assess how accurately operating plans can be executed.
+In proactive approaches, deviations between operating plans and actual measurements must be detected, to potentially trigger a reaction during operation and to identify deficiencies in the operating strategy and enable long-term performance tracking.
+In proactive approaches, if deviations between the operating plan and actual measurements are detected by analytics, a notification must be sent to the operator.
+Analytics quantifies the benefits and drawbacks of energy flexible operation to communicate them to the responsible parties.
+The analytics must quantify the financial benefits of energy-flexible operation in comparison to conventional operation. Suitable metrics for this are the cost per unit produced or the cost per time, depending on the analyzed resources.
+The analytics must quantify the cost of energy incurred during energy-flexible operation. This includes energy rates and, if applicable, capacity charges as well as other financial implications of energy-flexible operations.
+The analytics must quantify the production volume achieved in energy-flexible operation, to assure that energy flexible operation does not negatively impact productivity and to be able to calculate production volume specific energy cost and consumption.
+If other cost factors are affected by energy-flexible operation, the analytics should quantify these cost factors (e.g., maintenance cost or salaries). These cost factors must be considered in the quantification of the benefits of energy-flexible operations.
+If ecological targets and/or ecological reporting are relevant for the use case, the analytics should quantify the ecological benefits of energy-flexible operation in comparison to conventional operation. Suitable metrics for this may be the greenhouse gas emissions per unit produced (or per time) or the energy consumed per unit produced (or per time), depending on the analyzed resources.
+In proactive approaches, if several alternative operating plans are created, the analytics must compare alternative operating plans regarding the relevant KPIs to provide a solid decision basis for plant operators.
+
+
+================================================================================
+Requirements_Benefit_Strategy.txt
+================================================================================
+Benefit Strategy — Special Case: Strategy Recommendation instead of Individual Requirement Assessment
+
+IMPORTANT: This stage deviates from the standard requirements process.
+The goal is NOT to assess individual requirements as "Fulfilled / Not fulfilled".
+Instead, the goal is to propose a suitable benefit strategy for the user based on the conversation, while respecting the hard requirements listed below.
+
+
+=== AVAILABLE BENEFIT STRATEGIES AND THEIR HARD REQUIREMENTS ===
+
+Most benefit strategies have hard requirements that must be met for the strategy to be viable for the user. If a hard requirement is not met, the strategy is excluded.
+
+List of benefit strategies and their hard requirements:
+1. Variable Tariffs
+   Hard Requirements:
+   - The user must have a variable tariff contract with a variable price component (or be willing to enter into one).
+
+2. Peak Load Shaving
+   Hard Requirements:
+   - Reducing maximum or peak electrical load must be a relevant objective for the user, e.g., to avoid peak demand charges, comply with contractual or grid-connection limits, or reduce required equipment and infrastructure capacity.
+
+3. Grid Services — Voltage Management
+   Hard Requirements:
+   - Precise execution of energy generation / consumption schedules must be possible.
+   - Average electrical power must be above 1 MW.
+
+4. Grid Services — Balancing Services
+   Hard Requirements:
+   - Precise execution of energy generation / consumption schedules must be possible.
+   - Average electrical power must be above 1 MW.
+
+5. Grid Services — Redispatch
+   Hard Requirements:
+   - Precise execution of energy generation / consumption schedules must be possible.
+   - Average electrical power must be above 1 MW.
+
+6. Energy Savings (through smart planning and operation)
+   Hard Requirements:
+   - Energy saving potential should be considered significant.
+
+7. Self-Consumption Maximization
+   Hard Requirements:
+   - There must be on-site energy generation at the user's facility
+     (e.g., PV, CHP, wind).
+
+8. PPA Utilization Maximization
+   Hard Requirements:
+   - There must be a PPA (Power Purchase Agreement) contract in place.
+
+9. Trading — Day Ahead
+   Hard Requirements:
+   - The user must purchase their own energy / electricity on the day-ahead market (or must be willing or planning to do so in the future).
+   - Precise execution of energy generation / consumption schedules must be possible.
+
+10. Trading — Intraday
+    Hard Requirements:
+    - The user must purchase their own energy / electricity on the intraday market (or must be willing or planning to do so in the future).
+    - Precise execution of energy generation / consumption schedules must be possible.
+
+Notes regarding Demo Cases
+    Oftentimes the user is not yet willing to productively run any of the above benefit strategies, but is interested in developing a demo case. A demo case can be any of the above strategies, but always with a low entry threshold because no obligations are required -> no hard requirements for demo cases. If the user is interested in a demo case, you should always go with the user's preferred strategy.
+
+
+=== RECOMMENDATION LOGIC ===
+
+Based on the user's answers and the hard requirements listed above, follow the appropriate path.
+First, determine: Did the user express a specific preference for a benefit strategy during the conversation?
+
+--- PATH A: User has NO specific strategy preference ---
+(The user did not express a preference or explicitly asked for a recommendation.)
+
+1. Determine which strategies are excluded based on their hard requirements.
+2. Among the remaining strategies, prefer the SIMPLEST, low-threshold options
+   (e.g., variable tariffs, self-consumption maximization, energy savings),
+   because they allow the user to gather initial experience with energy-flexible operation.
+3. Explicitly connect the recommendation to the user's primary objective and benefit horizon.
+4. Explain that the learnings gained from starting with a low-threshold strategy can be used to quantify what would be needed for more complex, high-precision use cases (e.g., grid services, trading) — and whether the additional effort is likely to pay off.
+5. Propose one or two concrete strategies and justify the recommendation.
+
+--- PATH B: User has a specific strategy preference AND it is feasible ---
+(The user expressed a clear preference, and the hard requirements for that strategy are met based on the conversation.)
+
+1. Confirm that the user's preferred strategy is viable: explicitly state which hard requirements were checked and that they are met.
+2. Affirm the user's choice and connect it to their stated objectives and benefit horizon.
+3. If applicable, mention one simpler or complementary strategy as an optional addition (e.g., "In addition to [preferred strategy], you could also consider [simpler strategy] as a low-effort complement."). Do NOT push the alternative — only mention it briefly.
+4. Do NOT insist on a different strategy if the user's preference is feasible — respect their informed choice.
+
+--- PATH C: User has a specific strategy preference BUT it is NOT feasible ---
+(The user expressed a clear preference, but one or more hard requirements for that strategy are not met.)
+
+1. Acknowledge the user's preference respectfully. Do not dismiss it.
+2. Clearly and transparently explain WHICH hard requirement(s) are not met and WHY this makes the preferred strategy currently not viable.
+3. If the gap is closable (e.g., "you would need to increase your average power above 1 MW" or "you would need to enter into a variable tariff contract"), describe concretely what would need to change for the strategy to become viable in the future.
+4. Propose an alternative strategy that IS feasible, following the same logic as Path A (prefer simple, low-threshold options).
+5. Frame the alternative positively: explain that starting with a feasible strategy allows the user to gain experience with energy-flexible operation and build toward their originally preferred strategy over time.
+
+
+=== CONSENSUS PROCESS ===
+
+After presenting the recommendation:
+- Ask the user: "Do you agree with this suggested benefit strategy as our starting point
+  (i.e., should we treat it as 'given' for the following assessment)?"
+- If the user agrees: persist the chosen benefit strategy.
+- If the user does not agree: ask for clarification, adjust the recommendation,
+  and repeat the process.
+
+
+=== OUTPUT FORMAT ===
+
+Structure your analysis as follows:
+
+## Recommended Strategy
+- [Strategy name] — Rationale: [Why this strategy fits the user, connection to objectives and benefit horizon]
+
+## Alternative Strategy (optional, only if another strategy is plausibly viable, at most one alternative)
+- [Strategy name] — Rationale: [Why this strategy is an alternative fit, connection to objectives and benefit horizon]
+
+
+================================================================================
+Requirements_Communication.txt
+================================================================================
+Communication
+The required data exchange links depend on which IT/OT components are required for the specific use case, and which external actors are involved.
+If an automated use case depends on data from external sources, current data must be retrievable automatically in machine-readable form at the update frequency and availability required by the use case. Manual downloads or static local files are insufficient.
+In use cases actively participating in energy or balancing markets, it must be possible to place and accept bids at applicable market portals (e.g., Day Ahead, Intraday, Grid Services, Peer-to-peer, etc.).
+If grid operators, aggregators or other external actors require explicit forecasts of load and/or flexibility potentials, it must be possible to communicate load forecasts and flexibility potentials to the relevant external actors.
+If grid services are to be provided, it must be possible to receive flexibility calls from grid operators.
+If an aggregator or similar service provider is involved in the use case, it must be possible to receive flexibility calls from aggregators or similar service providers.
+It must be assured at all times, that data can be exchanged between internal IT/OT components such as planning components, execution components, control programs, databases, analytics, and HMIs.
+
+
+================================================================================
+Requirements_Control.txt
+================================================================================
+Control
+The control program must facilitate access to sensor readings by higher level IT components such as operational planning or forecast.
+The control program must facilitate the sending of control signals to actuators.
+If higher level IT components such as operational planning and/or execution provide set points or commands (e.g., based on operating plans or flexibility calls), the control program must facilitate the reception of these set points/commands.
+It must be possible to reliably predict the energy consumption of machines based on the operational state and the set points of the control program, in order to regulate the energy consumption according to an operational plan. In cases where conventional feed forward or feedback control is not sufficient to regulate resources according to the operating plan, advanced process control approaches may need to be pursued.
+Control program requirements apply to production resources, energy generation resources, energy storage resources and infrastructural resources.
+
+
+================================================================================
+Requirements_DataAndInformationManagement.txt
+================================================================================
+Data and Information Management
+If the target operating concept requires automated data exchange, a suitable data and information management or integration component must automatically coordinate and route data between all relevant components so that required data is delivered to the correct consumers when needed. Manual or ad-hoc point-to-point transfers do not fulfill this requirement.
+Interoperability of data must be ensured. This means that data and information exchanged internally and externally must be semantically unambiguous.
+It must be assured that data and information is correctly distributed among various IT components. This means that data and information must be sent to the correct IT components at the correct time.
+It must be possible for the data and information management to access data and information in all energy flexibility related IT components.
+
+
+================================================================================
+Requirements_DataStorage.txt
+================================================================================
+Data Storage
+Data is stored to support the engineering and evaluation of energy flexible operating strategies.
+In proactive approaches, data relevant for the development and evaluation of planning models must be recorded continuously during relevant operating periods and stored persistently. Since planning models need to be evaluated and might need to be updated, the stored data must provide sufficient temporal coverage for repeated model evaluation and updates. Relevant planning-model data primarily comprises operational data characterizing the relationship between the energy consumption and the utility of a resource, such as energy consumption, production volume, process quality indicators, energy generation, and ambient conditions affecting the utility of a resource.
+In proactive approaches, data relevant for the execution of operational planning must be stored. This includes planning model parameters as well as (depending on the use case) external information such as energy prices, ambient conditions, production demand and time-varying raw material properties.
+Data relevant for the engineering and execution of control programs must be stored. This includes process values, manipulated variables, set points, disturbances, switching conditions, and other user commands for control programs.
+Data relevant for the evaluation of energy-flexible operating strategies must be stored. Depending on the use case, this includes energy consumption, storage, and generation data, as well as production volume, process quality indicators, energy expenditures, other production cost factors, and emissions.
+
+
+================================================================================
+Requirements_Execution.txt
+================================================================================
+Execution
+Execution covers reactions to unforeseen events such as deviations between an operating plan and measurements or flexibility calls from external or internal actors.
+If relevant deviations between the operating plan and measured values are detected by analytics, a replanning should be triggered that takes into account the latest measurements and predictions. Alternatively, an internal flexibility call can be created, that must be distributed across various resources by the execution component. It must be determined which resource alters its energy consumption by what amount and for how long to fulfill the flexibility call. This requirement is applicable to proactive approaches.
+In reactive approaches, flexibility calls from internal sources or from external actors such as grid operators or aggregators must be distributed across various resources by the execution component. It must be determined which resource alters its energy consumption by what amount and for how long to fulfill the flexibility call.
+Control commands must be generated, that execute operating plans and flexibility calls in real resources. The control commands must be generated such that the energy consumption and production volume defined in the operating plan are realized as accurately as practically possible.
+If operating plans and flexibility calls are to be executed automatically, the generation of control commands should be automated instead of being triggered manually by resource operators.
+Control commands must be sent to the corresponding control systems of resources (e.g., PLC/SCADA).
+Control commands must be sent at appropriate times to accurately realize operating plans and flexibility calls.
+
+
+================================================================================
+Requirements_Forecast.txt
+================================================================================
+Forecast
+Forecasts are only required or beneficial in proactive approaches.
+The required precision of forecasts depends on the use case.
+In some use cases, very simple forecasts can be utilized.
+High precision use cases might require precise forecasts.
+The need for forecasts can be partly alleviated by integrating reactive elements into the operational strategy.
+
+The energy load (electrical, heating, cooling, etc.) should be forecast in use cases actively participating in energy or balancing markets.
+The energy load (electrical, heating, cooling, etc.) should be forecast in use cases maximizing the self-generated energy.
+The energy load (electrical, heating, cooling, etc.) should be forecast in Peak Load Shaving use cases where reducing or limiting the maximum or peak load is an explicit objective.
+The energy load (electrical, heating, cooling, etc.) should be forecast in use cases including the cooperation with external actors who request load forecasts.
+
+In self-generating use cases, the energy generation from variable renewable energy resources (electrical, heating, cooling, etc.) should be forecast.
+In use cases actively participating in energy markets, balancing markets, or leveraging variable energy rates from energy suppliers, energy prices (electricity, heat) and other market prices (grid services, materials) should be forecast.
+In use cases with logistic dependencies to downstream resources, the required production volume of final and/or intermediate products should be forecast.
+In use cases with logistic dependencies to upstream resources, the incoming flow of materials should be forecast (e.g. raw materials, intermediate products, waste materials).
+In temperature dependent use cases, ambient and weather conditions impacting the operation of resources should be forecast.
+In use cases impacted by variable qualities of incoming material flows, physical qualities of incoming materials impacting the operation of resources should be estimated.
+
+
+================================================================================
+Requirements_HumanMachineInterface.txt
+================================================================================
+Human Machine Interface
+The HMI provides interfaces for user input regarding energy flexible operation.
+The HMI accepts control commands from users. Control commands are, e.g., adjustments of the set points or operating states of resources.
+In proactive approaches, the HMI enables users to configure the operational planning. Configuration includes setting planning horizon, setting goals, and adjusting parameters of planning models.
+In proactive approaches, the HMI enables users to adjust operational goals such as production targets, energy related targets, or weights of different goals against each other.
+In proactive approaches, the HMI enables users to adjust planning model parameters, such as estimations of external information, operational boundaries, material properties, availability of resources or other factors.
+In proactive approaches, the HMI enables users to trigger the operational planning. This must be possible during operation as a re-planning or proactively.
+The HMI enables users to save relevant information in the desired format.
+The HMI displays measurements of relevant quantities. Relevant quantities depend on the use case and can be the state of storage resource, the energy consumption over time, or other factors.
+The HMI displays relevant external information, such as ambient conditions, flexibility calls from other parties, energy prices, or other factors, if the use case depends on such external information.
+The HMI displays the current and potentially the forecast energy flexibility. This is important to enable responsible parties to react appropriately to flexibility calls, which is relevant in reactive approaches.
+The HMI displays the current operating plan and possibly its alternatives. This is applicable in proactive approaches.
+If forecasts are applied in the use case, the HMI displays the forecast information. All forecast information is potentially relevant to be displayed in the HMI, depending on the needs and preferences of the responsible party.
+The HMI displays KPIs of energy flexible operation. KPIs depend on the use case and can be energy related, production volume related, or other factors.
+The HMI should display the benefits and drawbacks of energy flexible operation relevant to the responsible party. Important benefits to display are financial benefits and (if ecological targets and/or ecological reporting are relevant) ecological benefits. Drawbacks should be displayed to obtain a realistic evaluation of energy flexible operation.
+
+
+================================================================================
+Requirements_OperationalPlanning.txt
+================================================================================
+Operational Planning
+In proactive approaches, an operating plan must be created. This means that it must be defined which resources operate, how different resources operate (at what set point or operational state), and when different resources operate.
+In proactive approaches, the mechanisms of applicable markets must be respected when creating operating plans. Mechanisms such as opening and closing time of a market, minimum size of bids, market interval, etc. are market specific and must be reflected in the operational planning.
+In proactive approaches, the operating plan must ensure that production targets are reached. A trade-off between production volume and production cost may need to be made.
+In proactive approaches, the operating plan must ensure that applicable energy conversion targets (energy consumption targets or energy generation targets, maximum permissible load, etc.) are reached, if such targets exist.
+In proactive approaches, the operating plan must ensure that process quality indicators and other process- and state variables including the state of charge of storage systems remain within the permissible range throughout the planning horizon.
+In proactive approaches, suitable algorithms should be used to maximize or minimize the target quantity of the responsible party. Common targets are the minimization of costs or greenhouse gas emissions.
+In proactive approaches, a suitable planning logic is required to create operating plans.
+In proactive approaches, if two or more targets must be considered (e.g., cost and greenhouse gas emissions), it must be possible to weigh targets against each other (e.g., via different weights or priorities).
+In proactive approaches and in the case of unforeseen events or deviations from the operating plan, it must be possible to adjust or re-plan the operating plan under consideration of the new circumstances.
+In proactive approaches, if the operator prefers to choose between different options, it should be possible to create several alternative operating plans.
+
+
+================================================================================
+Requirements_PlanningModel.txt
+================================================================================
+Planning Model
+Planning models describe the relationship between the utility of a resource and its energy consumption rate. Utility can be energy generation, production of goods, or the control of process quality indicators. Depending on the kind of utility of the modelled resources, different relationships apply.
+If process quality indicators are relevant for the resource, a planning model considers the relationship between the process quality indicators and the energy consumption rate of the resource.
+If the resource produces goods, a planning model considers the relationship between the production rate and the energy consumption rate of the resource.
+If the resource generates energy, a planning model considers the relationship between the energy generation rate and the energy consumption rate of the resource.
+Planning logic considers the impact of external factors, such as the temperature or raw-material properties, on the utility of resources, if the respective resources are significantly impacted by external factors.
+Planning models may consider discrete operational states of resources, e.g., 'pause', 'operation', 'start-up', 'idle', etc. Typically, operational states only need to be considered if different operational states exert distinct behavior that cannot be expressed by linear equations.
+If discrete operational states are considered, a planning model considers permissible sequences of operational states.
+If discrete operational states are considered, a planning model considers logical or physical conditions for transitions between operational states.
+If discrete operational states are considered, a planning model considers permissible maximum and minimum durations of operational states.
+If the utility of a resource significantly depends on the operating temperature, a planning model may need to consider the thermal dynamics of resources, e.g., the trajectory of the operational temperature in electrolyzers.
+If energy or material storage resources (or relevant storage capacities) exist, a planning model considers the state of charge or filling level of energy and material storage resources.
+If logistic dependencies exist between resources, a planning model considers dependencies between resources, e.g., if the operation of a resource depends on other resources for energy or material supply.
+If it is an explicit goal of the use case to reduce greenhouse gas emissions, a planning model may need to consider the greenhouse gas emissions throughout the planning horizon.
+If the purpose of the operated resources is to produce goods, a planning model must consider the production volume throughout the planning horizon.
+A planning model considers operational boundaries of resources such as maximum and minimum operating points or maximum and minimum charge of storage resources.
+Planning models may need to consider relevant cost factors that determine the overall cost of energy flexible operation. Typically, only those costs need to be considered that are variable during operation, and that differ compared to conventional operational planning.
+If applicable, a planning model may need to consider capital costs. However, these costs typically do not need to be considered for operational planning. Instead, they should be considered in case studies investigating the potential benefits of energy flexible operation.
+If applicable, a planning model may need to consider costs for logistics services such as waste disposal.
+If applicable, a planning model may need to consider revenue from providing flexibility related services such as grid services.
+If applicable, a planning model may need to consider costs for capacity charge. Especially varying capacity charges depending on the operating plan need to be considered.
+If applicable, a planning model may need to consider costs for salaries of employees, especially if additional shifts are added or varying number of employees are required to execute energy flexible operating plans.
+If applicable, a planning model may need to consider costs for emissions.
+If applicable, a planning model may need to consider costs for various production media such as pressurized air.
+If applicable, a planning model may need to consider costs for various raw materials and intermediate products.
+If applicable, a planning model may need to consider costs for various energy carriers.
+If applicable, a planning model may need to consider costs for maintenance of resources. Increased costs for maintenance may occur due to higher frequency in ramping up and ramping down resources.
+
+
+================================================================================
+Requirements_Sensors.txt
+================================================================================
+Sensors
+The filling level of material storage resources should be measured
+Material buffer capacities must be classified exactly once: dedicated storage units external to the investigated process or resource are material storage resources, while buffer capacities physically integrated into the investigated process or resource are process-inherent storage capacities.
+If deliberately utilized process-inherent storage capacities exist (e.g., thermal inertia, linepack or pressure buffers, integrated buffer tanks), their relevant state variables should be measured quantitatively with sufficient resolution to determine the usable storage capacity. A binary threshold or alarm signal alone is not a quantitative state measurement.
+The state of charge of energy storage resources should be measured.
+    Storage Measurement Requirements depend on: Size of storage - the smaller the storage the more important measurements are
+Energy flowing into and out of storage resources should be measured, especially if the state of charge of the storage resource cannot otherwise be determined reliably.
+Various forms of energy generation by resources should be measured.
+Various forms of energy consumption by resources should be measured.
+The flow of waste products should be measured if constraints apply regarding the storage, buffering, or further processing of waste products.
+The flow of incoming raw materials or intermediate products into a resource should be measured, if constraints regarding the processing of raw materials and intermediate products apply.
+The flow of products produced by a resource should be measured.
+Positions of actuators that impact the process quality, safety or utility of a resource or are relevant for control programs should be tracked.
+Process variables that impact the process quality, safety or utility of a resource or are relevant for control programs should be measured.
+State variables that impact the process quality, safety or utility of a resource or are relevant for control programs should be measured.
+If power grid services are performed, the physical state of the grid, i.e., the voltage and / or grid frequency should be measured.
+Other physical quantities that impact the energy conversion or utility of a resource should be measured.
+Qualities of raw materials or intermediate products that impact the energy consumption or productivity of a resource should be measured.
+Ambient conditions that impact the energy conversion or productivity of a resource should be measured.
+Measurement requirements depend on:
+    Predictability - the more unpredictable relevant impact factors are, the more important measurements become. In highly predictable resources, some measurements may be substitutable by mathematical models.
+    Use case / required precision - high precision use cases require better measurement quality and time resolution.
+    Relevance - the addressed measurements are only necessary in resources that have a direct or indirect impact on energy flexible operation.
+
+
+================================================================================
+Requirements_Simulation.txt
+================================================================================
+Simulation
+If the feasibility of operating plans needs to be evaluated before deployment (e.g., if the behavior of resources is not accurately considered by operational planning or if different paths of action are available), simulations should be used to evaluate different paths of action.
+During the development of flexible operation strategies, simulation models of resources should be used to test planning models and execution components.
+If the main causes of energy losses or relevant resource behavior are not fully understood, simulations should be used to improve understanding of processes and resource behavior. This supports the development of, e.g., planning models.

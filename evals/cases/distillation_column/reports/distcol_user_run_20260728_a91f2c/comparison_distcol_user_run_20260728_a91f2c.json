@@ -1,0 +1,270 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "assessment_comparison",
+  "case_id": "distillation_column",
+  "session_id": "distcol_user_run_20260728_a91f2c",
+  "catalog_id": "energy-flexibility-requirements",
+  "summary": {
+    "exact_match": false,
+    "expected_requirement_count": 120,
+    "observed_requirement_count": 120,
+    "matched_status_count": 109,
+    "status_accuracy": 0.9083333333333333,
+    "missing_requirement_count": 0,
+    "unexpected_requirement_count": 0,
+    "status_mismatch_count": 11,
+    "strategy_mismatch_count": 0,
+    "artifact_consistency_error_count": 0
+  },
+  "expected_status_distribution": {
+    "fulfilled": 35,
+    "partially_fulfilled": 19,
+    "not_fulfilled": 21,
+    "not_applicable": 45,
+    "unclear": 0
+  },
+  "observed_status_distribution": {
+    "fulfilled": 31,
+    "partially_fulfilled": 28,
+    "not_fulfilled": 16,
+    "not_applicable": 45,
+    "unclear": 0
+  },
+  "confusion_matrix": {
+    "fulfilled": {
+      "fulfilled": 31,
+      "partially_fulfilled": 4,
+      "not_fulfilled": 0,
+      "not_applicable": 0,
+      "unclear": 0
+    },
+    "partially_fulfilled": {
+      "fulfilled": 0,
+      "partially_fulfilled": 18,
+      "not_fulfilled": 1,
+      "not_applicable": 0,
+      "unclear": 0
+    },
+    "not_fulfilled": {
+      "fulfilled": 0,
+      "partially_fulfilled": 6,
+      "not_fulfilled": 15,
+      "not_applicable": 0,
+      "unclear": 0
+    },
+    "not_applicable": {
+      "fulfilled": 0,
+      "partially_fulfilled": 0,
+      "not_fulfilled": 0,
+      "not_applicable": 45,
+      "unclear": 0
+    },
+    "unclear": {
+      "fulfilled": 0,
+      "partially_fulfilled": 0,
+      "not_fulfilled": 0,
+      "not_applicable": 0,
+      "unclear": 0
+    }
+  },
+  "missing_requirement_ids": [],
+  "unexpected_requirement_ids": [],
+  "status_mismatches": [
+    {
+      "requirement_id": "actuators.use_case_suitability",
+      "stage_id": "actuators",
+      "expected_status": "fulfilled",
+      "observed_status": "partially_fulfilled",
+      "expected_rationale": "Der nicht hochpräzise Demo-Case ist explizit für binäre Ein/Aus-Aktorik ausgelegt.",
+      "observed_rationale": "Der hochpräzise Intraday-Anwendungsfall stellt strenge Anforderungen an die Stellgenauigkeit. Die Aktoren sind jedoch rein diskret steuerbar. Zudem schränkt die softwareseitige Kopplung der Hilfsaggregate über eine einzige Variable die selektive Flexibilität der einzelnen Aggregate ein. Für den Labor-Demo-Case wird dieser Nachteil durch das präzise MILP-Modell ausgeglichen."
+    },
+    {
+      "requirement_id": "analytics.deviation_detection",
+      "stage_id": "analytics",
+      "expected_status": "not_fulfilled",
+      "observed_status": "partially_fulfilled",
+      "expected_rationale": "Es gibt keine automatische Abweichungserkennung.",
+      "observed_rationale": "Abweichungen werden nur nachträglich und manuell identifiziert; eine automatisierte, prozessbegleitende Erkennung zur unmittelbaren Reaktion existiert nicht."
+    },
+    {
+      "requirement_id": "communication.external_actor_exchange",
+      "stage_id": "communication",
+      "expected_status": "not_fulfilled",
+      "observed_status": "partially_fulfilled",
+      "expected_rationale": "Der automatisierte Use Case hängt von aktuellen externen Intraday-Preisen ab; diese werden derzeit nur manuell beschafft und nicht automatisch maschinenlesbar abgerufen.",
+      "observed_rationale": "Das System ist für die Optimierung auf aktuelle Intraday-Preise angewiesen. Der Datenbezug erfolgt im aktuellen Zustand jedoch manuell über den Import einer lokalen Datei, was eine funktionale Lücke zum vollautomatisierten Zielkonzept darstellt."
+    },
+    {
+      "requirement_id": "communication.internal_component_exchange",
+      "stage_id": "communication",
+      "expected_status": "not_fulfilled",
+      "observed_status": "partially_fulfilled",
+      "expected_rationale": "Interner Austausch funktioniert nur Best Effort; eine jederzeitige Verfügbarkeit ist nicht abgesichert.",
+      "observed_rationale": "Der Datenaustausch zwischen den Kernkomponenten (SPS und zentraler PC mit MILP) ist funktional über OPC UA realisiert, besitzt jedoch keine feste Verfügbarkeitsgarantie. Weitere im Anforderungskatalog erwähnte Komponenten wie Datenbanken oder HMIs existieren nicht und sind nicht Teil des Zielkonzepts."
+    },
+    {
+      "requirement_id": "data_and_information_management.managed_data_exchange",
+      "stage_id": "data_and_information_management",
+      "expected_status": "not_fulfilled",
+      "observed_status": "partially_fulfilled",
+      "expected_rationale": "Das Zielkonzept erfordert automatisierten Datenaustausch, aber es gibt keine Management-/Integrationskomponente, die die Datenflüsse zwischen allen relevanten Komponenten automatisch koordiniert und routet. Der vorhandene Best-effort- und teilweise manuelle Punkt-zu-Punkt-Austausch erfüllt die ausdrücklich geforderte Kernfunktion nicht.",
+      "observed_rationale": "Es fehlt eine automatisierte Koordinations- oder Integrationskomponente für den Gesamtablauf. Während lokale Zugriffe über den PC laufen, müssen Marktpreise und Raumtemperaturen manuell übertragen werden, was dem automatisierten Zielkonzept widerspricht."
+    },
+    {
+      "requirement_id": "data_and_information_management.semantic_interoperability",
+      "stage_id": "data_and_information_management",
+      "expected_status": "not_fulfilled",
+      "observed_status": "partially_fulfilled",
+      "expected_rationale": "Bedeutung, Einheiten und Semantik der OPC-UA-Werte sind nur informell bekannt und nicht verbindlich dokumentiert.",
+      "observed_rationale": "Eine systemseitige, eindeutige semantische Interoperabilität ist nicht formal gesichert, da Datenstrukturen und OPC-UA-Werte nur informell vereinbart wurden und keine formale Dokumentation oder Standards vorliegen."
+    },
+    {
+      "requirement_id": "data_storage.control_program_data",
+      "stage_id": "data_storage",
+      "expected_status": "partially_fulfilled",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Mehrstündige Kampagnendatensätze sind vorhanden, aber es gibt weder kontinuierliches Logging noch Historian oder Datenbank für eine fortlaufende, wiederholbare Nutzung.",
+      "observed_rationale": "Laufzeitdaten wie Prozesswerte, Sollwerte, Stellgrößen und Störungen von Steuerungsprogrammen werden im Betrieb nicht archiviert oder dauerhaft gespeichert"
+    },
+    {
+      "requirement_id": "execution.replan_or_internal_flex_call",
+      "stage_id": "execution",
+      "expected_status": "not_fulfilled",
+      "observed_status": "partially_fulfilled",
+      "expected_rationale": "Es gibt weder automatische Abweichungserkennung mit ausgelöstem Replanning noch interne Flexibilitätsaufrufe.",
+      "observed_rationale": "Ein mathematisches Modell für die Re-Planung ist vorhanden, aber die Erkennung von Abweichungen und die Triggerung erfolgen im Ist-Zustand rein manuell und aufwendig. Im Zielkonzept soll dies automatisch geschehen."
+    },
+    {
+      "requirement_id": "forecast.energy_and_market_prices",
+      "stage_id": "forecast",
+      "expected_status": "fulfilled",
+      "observed_status": "partially_fulfilled",
+      "expected_rationale": "Die Preiszeitreihe zeigt aktuelle Intraday-Marktpreise für die zukünftigen Lieferperioden des verfügbaren 24-Stunden-Horizonts und gilt damit als Forecast.",
+      "observed_rationale": "Ein zukunftsgerichteter Preis-Forecast für den 24-Stunden-Horizont ist über die lokale Datei vorhanden. Für das vollautomatisierte Zielkonzept fehlt jedoch die automatische Systemintegration, da die Datei im Ist-Zustand manuell importiert werden muss."
+    },
+    {
+      "requirement_id": "operational_planning.create_operating_plan",
+      "stage_id": "operational_planning",
+      "expected_status": "fulfilled",
+      "observed_status": "partially_fulfilled",
+      "expected_rationale": "Das MILP erzeugt einen zeitlich definierten Fahrplan mit Zuständen und binären Stellgrößen.",
+      "observed_rationale": "Die mathematische Fahrplanerstellung für Heizung und Hilfsaggregate steht bereit, erfordert im aktuellen Ist-Zustand jedoch eine manuelle Preisbereitstellung („Das MILP erzeugt einen proaktiven, kostenoptimierten Fahrplan... Im heutigen Aufbau werden Preise jedoch manuell beschafft“)."
+    },
+    {
+      "requirement_id": "sensors.state_variable_measurement",
+      "stage_id": "sensors",
+      "expected_status": "fulfilled",
+      "observed_status": "partially_fulfilled",
+      "expected_rationale": "Die für Betrieb und Steuerung relevanten Temperatur-, Grenzstand-, Produktfüllstands- und Aktorzustände sind mess- beziehungsweise auslesbar; die eingeschränkte Bottomfüllstandsmessung wird separat bewertet.",
+      "observed_rationale": "Die Temperaturen und der Produktfüllstand werden kontinuierlich gemessen, aber der Zustand des Bodenbehälters ist nicht quantitativ erfasst (\n„...beim Bodenbehälter steht nur das binäre Niedrigstandssignal zur Verfügung“).\nDas Planungsmodell muss den Zustand mathematisch mitführen."
+    }
+  ],
+  "strategy_mismatches": [],
+  "artifact_consistency_errors": [],
+  "stage_results": {
+    "sensors": {
+      "expected": 16,
+      "observed": 16,
+      "matched": 15,
+      "status_mismatched": 1,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "operational_planning": {
+      "expected": 10,
+      "observed": 10,
+      "matched": 9,
+      "status_mismatched": 1,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "planning_model": {
+      "expected": 25,
+      "observed": 25,
+      "matched": 25,
+      "status_mismatched": 0,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "execution": {
+      "expected": 6,
+      "observed": 6,
+      "matched": 5,
+      "status_mismatched": 1,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "forecast": {
+      "expected": 10,
+      "observed": 10,
+      "matched": 9,
+      "status_mismatched": 1,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "simulation": {
+      "expected": 3,
+      "observed": 3,
+      "matched": 3,
+      "status_mismatched": 0,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "data_and_information_management": {
+      "expected": 4,
+      "observed": 4,
+      "matched": 2,
+      "status_mismatched": 2,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "analytics": {
+      "expected": 15,
+      "observed": 15,
+      "matched": 14,
+      "status_mismatched": 1,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "human_machine_interface": {
+      "expected": 14,
+      "observed": 14,
+      "matched": 14,
+      "status_mismatched": 0,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "communication": {
+      "expected": 6,
+      "observed": 6,
+      "matched": 4,
+      "status_mismatched": 2,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "data_storage": {
+      "expected": 5,
+      "observed": 5,
+      "matched": 4,
+      "status_mismatched": 1,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "control": {
+      "expected": 4,
+      "observed": 4,
+      "matched": 4,
+      "status_mismatched": 0,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "actuators": {
+      "expected": 2,
+      "observed": 2,
+      "matched": 1,
+      "status_mismatched": 1,
+      "missing": 0,
+      "unexpected": 0
+    }
+  }
+}

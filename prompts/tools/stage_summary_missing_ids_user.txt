@@ -1,0 +1,18 @@
+Die zuletzt erzeugte Stage Summary ist unvollständig und darf so nicht
+persistiert werden.
+
+Es fehlen genau die folgenden erwarteten Requirement-IDs:
+{missing_requirement_ids}
+
+Erzeuge jetzt eine vollständige Ersatz-Summary, nicht nur einen Nachtrag.
+Übernimm alle fachlichen Informationen, finalen Nutzerkorrekturen und bereits
+enthaltenen Requirement-Bewertungen aus dem bisherigen Entwurf. Ergänze jede
+fehlende ID mit der im Gespräch finalisierten Bewertung, Begründung und Evidenz.
+Erfinde keine Bewertung. Befolge weiterhin den vollständigen ursprünglichen
+Auftrag.
+
+Ursprünglicher Auftrag:
+{original_prompt}
+
+Bisheriger unvollständiger Entwurf:
+{previous_summary}

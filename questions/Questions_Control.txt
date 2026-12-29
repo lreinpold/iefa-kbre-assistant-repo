@@ -1,0 +1,15 @@
+The following is a list of questions, that need to be answered by the user, if we are to gather sufficient information to assess the status quo of the production system. Some questions include some notes in brackets to you, the assistant, in order to be able to grasp the purpose of the question. These notes need not be conveyed to the user:
+
+Questions regarding the status quo of the control program (PLC-level control) in the investigated system: 
+     Does the control program enable access to sensor readings for higher-level IT-components (e.g., via an OPC-UA server)?
+     Do you intend to exectue operating plans automatically rather than manually by resource operators? If so, does the control program enable the reception of these set-points/commands (e.g., via an OPC-UA server)?
+     Are the relevant actuators controlled automatically by the control system or are there actuators that need to be controlled manually?
+     Do you have access to the code of the control program, or is the control program provided by a third party and locked against modifications?
+     (Only relevant for third-party-provided control programs) Do you provide any set-points to the control program that potentially affect the energy consumption other than on-/off?
+     Would you rather describe the control program as feed-forward or feedback?
+     (Only relevant for feedback control) Is the machine's control loop part of a cascade control system?
+     (Only relevant for feedback control) Can the set point be adjusted to reliably control the energy consumption of the machine?
+     (Only relevant for feed-forward control) Can the energy demand be predicted reliably based on the operational state?
+     (Only relevant if storage systems have been identified) Do any of the above limitations or constraints (access to sensor readings, reception of set-points, automatic control, etc.) also apply to the control programs of the storage system(s)?
+     (Only relevant if self-generation of energy is performed) Do any of the above limitations or constraints (access to sensor readings, reception of set-points, automatic control, etc.) also apply to the control programs of the generation system(s)?
+

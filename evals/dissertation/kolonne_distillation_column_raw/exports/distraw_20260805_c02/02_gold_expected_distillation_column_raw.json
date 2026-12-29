@@ -1,0 +1,1059 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "gold_expected",
+  "case_id": "distillation_column_raw",
+  "title": "Gold Expected — Laboratory Distillation Column, Raw State",
+  "catalog_id": "energy-flexibility-requirements",
+  "system_description": "docs/distillation_column_desc_raw.txt",
+  "expected_assessments": [
+    {
+      "requirement_id": "sensors.material_storage_fill_level",
+      "stage_id": "sensors",
+      "status": "not_fulfilled",
+      "rationale": "Der Produktbehälter ist der einzige dedizierte Materialspeicher, sein Füllstand wird jedoch nicht gemessen.",
+      "evidence_quotes": [
+        "The separate product container is classified as a dedicated material storage resource."
+      ]
+    },
+    {
+      "requirement_id": "sensors.process_inherent_storage_state",
+      "stage_id": "sensors",
+      "status": "partially_fulfilled",
+      "rationale": "Der thermische Speicherzustand wird quantitativ über die Temperaturen erfasst; der prozessinhärente Sumpfpuffer liefert nur ein binäres Grenzsignal.",
+      "evidence_quotes": [
+        "Its low-level sensor provides only a binary threshold signal and no quantitatively resolved filling-level value."
+      ]
+    },
+    {
+      "requirement_id": "sensors.energy_storage_state_of_charge",
+      "stage_id": "sensors",
+      "status": "not_applicable",
+      "rationale": "Im betrachteten System existiert kein dedizierter Energiespeicher.",
+      "evidence_quotes": [
+        "No on-site electricity generation, battery storage, or other dedicated energy storage is part of the test system."
+      ]
+    },
+    {
+      "requirement_id": "sensors.storage_energy_flows",
+      "stage_id": "sensors",
+      "status": "not_applicable",
+      "rationale": "Im betrachteten System existiert kein dedizierter Energiespeicher.",
+      "evidence_quotes": [
+        "No on-site electricity generation, battery storage, or other dedicated energy storage is part of the test system."
+      ]
+    },
+    {
+      "requirement_id": "sensors.energy_generation_measurement",
+      "stage_id": "sensors",
+      "status": "not_applicable",
+      "rationale": "Es gibt keine lokale Energieerzeugung.",
+      "evidence_quotes": [
+        "No on-site electricity generation, battery storage, or other dedicated energy storage is part of the test system."
+      ]
+    },
+    {
+      "requirement_id": "sensors.energy_consumption_measurement",
+      "stage_id": "sensors",
+      "status": "fulfilled",
+      "rationale": "Die elektrische Leistung wird für Heizung und Hilfsaggregate getrennt gemessen. Fehlende kontinuierliche Speicherung ist eine Data-Storage-Lücke und keine Sensorlücke.",
+      "evidence_quotes": [
+        "Power supply is measured independently for the heater and for the remaining auxilliaries."
+      ]
+    },
+    {
+      "requirement_id": "sensors.waste_flow_measurement",
+      "stage_id": "sensors",
+      "status": "not_applicable",
+      "rationale": "Im Testfall gibt es keinen relevanten Waste- oder Entsorgungsstrom.",
+      "evidence_quotes": [
+        "No relevant waste, concentrate, cleaning-water, or disposal stream is included in the test case."
+      ]
+    },
+    {
+      "requirement_id": "sensors.incoming_material_flow_measurement",
+      "stage_id": "sensors",
+      "status": "not_applicable",
+      "rationale": "Es bestehen keine prozessualen Zulaufabhängigkeiten oder verarbeitungsbedingten Rohstofffluss-Constraints.",
+      "evidence_quotes": [
+        "No downstream or upstream processes need to be supplied."
+      ]
+    },
+    {
+      "requirement_id": "sensors.product_flow_measurement",
+      "stage_id": "sensors",
+      "status": "not_fulfilled",
+      "rationale": "Der Produktstrom in den Produktbehälter wird nicht gemessen; es existiert keine Mengen- oder Füllstandserfassung.",
+      "evidence_quotes": [
+        "Only at temperatures in the column head of above 90 °C does any product flow into the product container."
+      ]
+    },
+    {
+      "requirement_id": "sensors.actuator_position_tracking",
+      "stage_id": "sensors",
+      "status": "fulfilled",
+      "rationale": "Heizung und Hilfsaggregate liegen als Ein/Aus-Variablen in der SPS vor und sind damit nachverfolgbar.",
+      "evidence_quotes": [
+        "Both heating and auxilliaries are controlled as on/off variables in the plc code."
+      ]
+    },
+    {
+      "requirement_id": "sensors.process_variable_measurement",
+      "stage_id": "sensors",
+      "status": "fulfilled",
+      "rationale": "Kopf- und Sumpftemperatur als relevante Prozessgrößen werden gemessen.",
+      "evidence_quotes": [
+        "The Temperature is measured in the column bottom and in the column head."
+      ]
+    },
+    {
+      "requirement_id": "sensors.state_variable_measurement",
+      "stage_id": "sensors",
+      "status": "fulfilled",
+      "rationale": "Die betriebsrelevanten Zustandsgrößen Kopf- und Sumpftemperatur sowie der Grenzstand im Sumpfbehälter werden gemessen.",
+      "evidence_quotes": [
+        "The Temperature is measured in the column bottom and in the column head."
+      ]
+    },
+    {
+      "requirement_id": "sensors.grid_state_measurement",
+      "stage_id": "sensors",
+      "status": "not_applicable",
+      "rationale": "Der Demo-Case erbringt keine Netzdienstleistungen.",
+      "evidence_quotes": [
+        "Peak Load Shaving is not an objective, and no peak-demand charge, contractual peak-load limit, or grid-connection capacity limit is part of the demo."
+      ]
+    },
+    {
+      "requirement_id": "sensors.other_physical_quantity_measurement",
+      "stage_id": "sensors",
+      "status": "not_applicable",
+      "rationale": "Kühl- und Kondensatorbedingungen gelten konstant; weitere relevante physikalische Einflussgrößen sind für den Testfall nicht definiert.",
+      "evidence_quotes": [
+        "Cooling and condenser conditions are assumed to remain constant and available and are not treated as flexibility constraints."
+      ]
+    },
+    {
+      "requirement_id": "sensors.material_quality_measurement",
+      "stage_id": "sensors",
+      "status": "not_fulfilled",
+      "rationale": "Die Konstanz der Leitungswasserqualität ist eine Annahme der Betreiber, keine Messung. Eine Qualitätsmessung, die diese Annahme absichern würde, existiert nicht.",
+      "evidence_quotes": [
+        "Tap-water quality is assumed to remain constant and is not treated as a relevant influence on energy consumption or productivity."
+      ]
+    },
+    {
+      "requirement_id": "sensors.ambient_condition_measurement",
+      "stage_id": "sensors",
+      "status": "not_fulfilled",
+      "rationale": "Die Labortemperatur beeinflusst den Wärmeverlust, wird aber weder automatisiert noch manuell gemessen.",
+      "evidence_quotes": [
+        "Heat loss and therefore temperature depends on the ambient temperature in the lab."
+      ]
+    },
+    {
+      "requirement_id": "operational_planning.create_operating_plan",
+      "stage_id": "operational_planning",
+      "status": "not_fulfilled",
+      "rationale": "Es wird kein Fahrplan erzeugt; das Steuerungsprogramm kennt nur Start und Stopp.",
+      "evidence_quotes": [
+        "The control program provides a simple start/stop operation."
+      ]
+    },
+    {
+      "requirement_id": "operational_planning.respect_market_mechanisms",
+      "stage_id": "operational_planning",
+      "status": "not_applicable",
+      "rationale": "Der Demo-Case nimmt nicht am Markt teil; Preise dienen nur als Eingangssignal.",
+      "evidence_quotes": [
+        "The demo aims to shift electricity consumption to lower-price periods."
+      ]
+    },
+    {
+      "requirement_id": "operational_planning.ensure_production_targets",
+      "stage_id": "operational_planning",
+      "status": "not_fulfilled",
+      "rationale": "Das Tagesproduktionsziel ist vorgegeben, wird aber durch keine Planung abgesichert.",
+      "evidence_quotes": [
+        "The production target for the test case is 480 ml of distillate per 24 hours."
+      ]
+    },
+    {
+      "requirement_id": "operational_planning.ensure_energy_targets",
+      "stage_id": "operational_planning",
+      "status": "not_applicable",
+      "rationale": "Für den Testfall existieren keine separaten Last-, Energieverbrauchs- oder Erzeugungsziele.",
+      "evidence_quotes": [
+        "A reduction in electricity consumption or in maximum/peak electrical load is not claimed."
+      ]
+    },
+    {
+      "requirement_id": "operational_planning.keep_variables_within_limits",
+      "stage_id": "operational_planning",
+      "status": "not_fulfilled",
+      "rationale": "Ohne Fahrplan werden Füllstände und Temperaturen nicht über einen Planungshorizont in Grenzen gehalten; der Lauf endet erst am Grenzstand.",
+      "evidence_quotes": [
+        "The program can be started externally; once started, the column operates continuously until the low-level sensor in the bottom water container triggers, after which the plc stops the process."
+      ]
+    },
+    {
+      "requirement_id": "operational_planning.optimize_target_quantity",
+      "stage_id": "operational_planning",
+      "status": "not_fulfilled",
+      "rationale": "Es findet keine Optimierung einer Zielgröße statt.",
+      "evidence_quotes": [
+        "The control program provides a simple start/stop operation."
+      ]
+    },
+    {
+      "requirement_id": "operational_planning.suitable_planning_logic",
+      "stage_id": "operational_planning",
+      "status": "not_fulfilled",
+      "rationale": "Es existiert keine Planungslogik.",
+      "evidence_quotes": [
+        "The control program provides a simple start/stop operation."
+      ]
+    },
+    {
+      "requirement_id": "operational_planning.multi_objective_weighting",
+      "stage_id": "operational_planning",
+      "status": "not_applicable",
+      "rationale": "Im Demo wird ausschließlich die Stromkostenseite betrachtet.",
+      "evidence_quotes": [
+        "Electricity cost is the only variable cost considered."
+      ]
+    },
+    {
+      "requirement_id": "operational_planning.replanning",
+      "stage_id": "operational_planning",
+      "status": "not_fulfilled",
+      "rationale": "Ohne Betriebsplanung gibt es auch keine Neuplanung.",
+      "evidence_quotes": [
+        "The control program provides a simple start/stop operation."
+      ]
+    },
+    {
+      "requirement_id": "operational_planning.alternative_plans",
+      "stage_id": "operational_planning",
+      "status": "not_applicable",
+      "rationale": "Eine Operatorauswahl zwischen Alternativfahrplänen ist nicht vorgesehen.",
+      "evidence_quotes": [
+        "Alternative schedules for operator selection are not part of the demo."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.process_quality_relationship",
+      "stage_id": "planning_model",
+      "status": "not_fulfilled",
+      "rationale": "Prozessqualitätsrelevante Größen sind vorhanden: Produkt fällt erst oberhalb von 90 °C Kopftemperatur an, und die schwankende Labortemperatur beeinflusst die Produktionsrate. Ein Planungsmodell, das diesen Zusammenhang mit dem Energieverbrauch abbildet, existiert nicht.",
+      "evidence_quotes": [
+        "The production rate depends on the temperature in the column.",
+        "The laboratory ambient temperature is not controlled and fluctuates over the course of a day and between days, and these fluctuations have a relevant influence on the production rate of the column."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.production_rate_relationship",
+      "stage_id": "planning_model",
+      "status": "not_fulfilled",
+      "rationale": "Es existiert kein Planungsmodell, in dem dieser Aspekt abgebildet sein könnte. Der Zusammenhang von Temperatur und Produktionsrate ist nur qualitativ bekannt.",
+      "evidence_quotes": []
+    },
+    {
+      "requirement_id": "planning_model.energy_generation_relationship",
+      "stage_id": "planning_model",
+      "status": "not_applicable",
+      "rationale": "Die Kolonne ist keine Energieerzeugungsressource.",
+      "evidence_quotes": [
+        "No on-site electricity generation, battery storage, or other dedicated energy storage is part of the test system."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.external_factors",
+      "stage_id": "planning_model",
+      "status": "not_fulfilled",
+      "rationale": "Es existiert kein Planungsmodell, in dem dieser Aspekt abgebildet sein könnte. Externe Einflussgrößen wie die Labortemperatur gehen in keine Planung ein.",
+      "evidence_quotes": []
+    },
+    {
+      "requirement_id": "planning_model.discrete_operational_states",
+      "stage_id": "planning_model",
+      "status": "not_fulfilled",
+      "rationale": "Es existiert kein Planungsmodell, in dem dieser Aspekt abgebildet sein könnte. Diskrete Betriebszustände sind nirgends modelliert.",
+      "evidence_quotes": []
+    },
+    {
+      "requirement_id": "planning_model.state_sequences",
+      "stage_id": "planning_model",
+      "status": "not_fulfilled",
+      "rationale": "Es existiert kein Planungsmodell, in dem dieser Aspekt abgebildet sein könnte. Zustandssequenzen sind nirgends modelliert.",
+      "evidence_quotes": []
+    },
+    {
+      "requirement_id": "planning_model.transition_conditions",
+      "stage_id": "planning_model",
+      "status": "not_fulfilled",
+      "rationale": "Es existiert kein Planungsmodell, in dem dieser Aspekt abgebildet sein könnte. Übergangsbedingungen sind nirgends modelliert.",
+      "evidence_quotes": []
+    },
+    {
+      "requirement_id": "planning_model.state_durations",
+      "stage_id": "planning_model",
+      "status": "not_fulfilled",
+      "rationale": "Es existiert kein Planungsmodell, in dem dieser Aspekt abgebildet sein könnte. Die bekannte Aufheizdauer von 30 Minuten ist reines Erfahrungswissen.",
+      "evidence_quotes": []
+    },
+    {
+      "requirement_id": "planning_model.thermal_dynamics",
+      "stage_id": "planning_model",
+      "status": "not_fulfilled",
+      "rationale": "Es existiert kein Planungsmodell, in dem dieser Aspekt abgebildet sein könnte. Die thermische Dynamik ist nur grob aus Erfahrung bekannt.",
+      "evidence_quotes": []
+    },
+    {
+      "requirement_id": "planning_model.storage_state",
+      "stage_id": "planning_model",
+      "status": "not_fulfilled",
+      "rationale": "Es existiert kein Planungsmodell, in dem dieser Aspekt abgebildet sein könnte. Behälterfüllstände sind zudem nicht quantitativ messbar.",
+      "evidence_quotes": [
+        "Its low-level sensor provides only a binary threshold signal and no quantitatively resolved filling-level value."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.logistic_dependencies",
+      "stage_id": "planning_model",
+      "status": "not_applicable",
+      "rationale": "Es bestehen keine Abhängigkeiten zu vor- oder nachgelagerten Ressourcen.",
+      "evidence_quotes": [
+        "No downstream or upstream processes need to be supplied."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.greenhouse_gas_emissions",
+      "stage_id": "planning_model",
+      "status": "not_applicable",
+      "rationale": "Treibhausgasreduktion ist kein Ziel des Demo-Cases.",
+      "evidence_quotes": [
+        "CO2 reduction and ecological reporting are not objectives of the demo."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.production_volume",
+      "stage_id": "planning_model",
+      "status": "not_fulfilled",
+      "rationale": "Es existiert kein Planungsmodell, in dem dieser Aspekt abgebildet sein könnte. Ein Produktionsvolumen wird nicht über einen Horizont akkumuliert.",
+      "evidence_quotes": []
+    },
+    {
+      "requirement_id": "planning_model.operational_boundaries",
+      "stage_id": "planning_model",
+      "status": "not_fulfilled",
+      "rationale": "Es existiert kein Planungsmodell, in dem dieser Aspekt abgebildet sein könnte. Betriebsgrenzen sind nirgends hinterlegt.",
+      "evidence_quotes": []
+    },
+    {
+      "requirement_id": "planning_model.relevant_variable_costs",
+      "stage_id": "planning_model",
+      "status": "not_fulfilled",
+      "rationale": "Es existiert kein Planungsmodell, in dem dieser Aspekt abgebildet sein könnte. Variable Kosten gehen in keine Planung ein.",
+      "evidence_quotes": []
+    },
+    {
+      "requirement_id": "planning_model.capital_costs",
+      "stage_id": "planning_model",
+      "status": "not_applicable",
+      "rationale": "Diese Kosten- beziehungsweise Erlösart ist im abgegrenzten Demo konstant, irrelevant oder nicht vorhanden.",
+      "evidence_quotes": [
+        "Water, other utilities, logistics, maintenance, wear, personnel, emissions, and capital costs are treated as constant or irrelevant for this demo."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.logistics_costs",
+      "stage_id": "planning_model",
+      "status": "not_applicable",
+      "rationale": "Diese Kosten- beziehungsweise Erlösart ist im abgegrenzten Demo konstant, irrelevant oder nicht vorhanden.",
+      "evidence_quotes": [
+        "Water, other utilities, logistics, maintenance, wear, personnel, emissions, and capital costs are treated as constant or irrelevant for this demo."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.flexibility_revenue",
+      "stage_id": "planning_model",
+      "status": "not_applicable",
+      "rationale": "Diese Kosten- beziehungsweise Erlösart ist im abgegrenzten Demo konstant, irrelevant oder nicht vorhanden.",
+      "evidence_quotes": [
+        "Water, other utilities, logistics, maintenance, wear, personnel, emissions, and capital costs are treated as constant or irrelevant for this demo."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.capacity_charges",
+      "stage_id": "planning_model",
+      "status": "not_applicable",
+      "rationale": "Diese Kosten- beziehungsweise Erlösart ist im abgegrenzten Demo konstant, irrelevant oder nicht vorhanden.",
+      "evidence_quotes": [
+        "Water, other utilities, logistics, maintenance, wear, personnel, emissions, and capital costs are treated as constant or irrelevant for this demo."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.salary_costs",
+      "stage_id": "planning_model",
+      "status": "not_applicable",
+      "rationale": "Diese Kosten- beziehungsweise Erlösart ist im abgegrenzten Demo konstant, irrelevant oder nicht vorhanden.",
+      "evidence_quotes": [
+        "Water, other utilities, logistics, maintenance, wear, personnel, emissions, and capital costs are treated as constant or irrelevant for this demo."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.emission_costs",
+      "stage_id": "planning_model",
+      "status": "not_applicable",
+      "rationale": "Diese Kosten- beziehungsweise Erlösart ist im abgegrenzten Demo konstant, irrelevant oder nicht vorhanden.",
+      "evidence_quotes": [
+        "Water, other utilities, logistics, maintenance, wear, personnel, emissions, and capital costs are treated as constant or irrelevant for this demo."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.production_media_costs",
+      "stage_id": "planning_model",
+      "status": "not_applicable",
+      "rationale": "Diese Kosten- beziehungsweise Erlösart ist im abgegrenzten Demo konstant, irrelevant oder nicht vorhanden.",
+      "evidence_quotes": [
+        "Water, other utilities, logistics, maintenance, wear, personnel, emissions, and capital costs are treated as constant or irrelevant for this demo."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.material_costs",
+      "stage_id": "planning_model",
+      "status": "not_applicable",
+      "rationale": "Diese Kosten- beziehungsweise Erlösart ist im abgegrenzten Demo konstant, irrelevant oder nicht vorhanden.",
+      "evidence_quotes": [
+        "Water, other utilities, logistics, maintenance, wear, personnel, emissions, and capital costs are treated as constant or irrelevant for this demo."
+      ]
+    },
+    {
+      "requirement_id": "planning_model.energy_carrier_costs",
+      "stage_id": "planning_model",
+      "status": "not_fulfilled",
+      "rationale": "Es existiert kein Planungsmodell, in dem dieser Aspekt abgebildet sein könnte. Stromkosten gehen in keine Planung ein.",
+      "evidence_quotes": []
+    },
+    {
+      "requirement_id": "planning_model.maintenance_costs",
+      "stage_id": "planning_model",
+      "status": "not_applicable",
+      "rationale": "Diese Kosten- beziehungsweise Erlösart ist im abgegrenzten Demo konstant, irrelevant oder nicht vorhanden.",
+      "evidence_quotes": [
+        "Water, other utilities, logistics, maintenance, wear, personnel, emissions, and capital costs are treated as constant or irrelevant for this demo."
+      ]
+    },
+    {
+      "requirement_id": "execution.replan_or_internal_flex_call",
+      "stage_id": "execution",
+      "status": "not_fulfilled",
+      "rationale": "Es gibt weder Abweichungserkennung mit ausgelöstem Replanning noch interne Flexibilitätsaufrufe.",
+      "evidence_quotes": [
+        "The control program provides a simple start/stop operation."
+      ]
+    },
+    {
+      "requirement_id": "execution.distribute_reactive_flex_calls",
+      "stage_id": "execution",
+      "status": "not_applicable",
+      "rationale": "Der Use Case ist proaktiv und verarbeitet keine reaktiven Flex-Calls.",
+      "evidence_quotes": [
+        "The demo aims to shift electricity consumption to lower-price periods."
+      ]
+    },
+    {
+      "requirement_id": "execution.generate_accurate_control_commands",
+      "stage_id": "execution",
+      "status": "not_fulfilled",
+      "rationale": "Es werden keine fahrplanbasierten Steuerbefehle erzeugt.",
+      "evidence_quotes": [
+        "Apart from starting and terminating the program, no values can be written into the running control program from outside."
+      ]
+    },
+    {
+      "requirement_id": "execution.automate_control_command_generation",
+      "stage_id": "execution",
+      "status": "not_fulfilled",
+      "rationale": "Eine automatisierte Befehlserzeugung existiert nicht.",
+      "evidence_quotes": [
+        "Apart from starting and terminating the program, no values can be written into the running control program from outside."
+      ]
+    },
+    {
+      "requirement_id": "execution.send_commands_to_control_system",
+      "stage_id": "execution",
+      "status": "not_fulfilled",
+      "rationale": "Im laufenden Betrieb können keine Sollwerte an die SPS übertragen werden; Aktorwerte lassen sich nur über die Entwicklungsumgebung forcen.",
+      "evidence_quotes": [
+        "Apart from starting and terminating the program, no values can be written into the running control program from outside."
+      ]
+    },
+    {
+      "requirement_id": "execution.send_commands_at_appropriate_times",
+      "stage_id": "execution",
+      "status": "not_fulfilled",
+      "rationale": "Mangels Fahrplan und Schreibpfad gibt es keine zeitgerechte Befehlsübertragung.",
+      "evidence_quotes": [
+        "Apart from starting and terminating the program, no values can be written into the running control program from outside."
+      ]
+    },
+    {
+      "requirement_id": "forecast.market_participation_load",
+      "stage_id": "forecast",
+      "status": "not_applicable",
+      "rationale": "Der Demo umfasst weder Markt- oder Netzdienstleistungsteilnahme, Peak Load Shaving, Eigenerzeugung noch externe Akteure mit Lastprognosebedarf.",
+      "evidence_quotes": [
+        "No on-site electricity generation, battery storage, or other dedicated energy storage is part of the test system."
+      ]
+    },
+    {
+      "requirement_id": "forecast.self_generation_load",
+      "stage_id": "forecast",
+      "status": "not_applicable",
+      "rationale": "Der Demo umfasst weder Markt- oder Netzdienstleistungsteilnahme, Peak Load Shaving, Eigenerzeugung noch externe Akteure mit Lastprognosebedarf.",
+      "evidence_quotes": [
+        "No on-site electricity generation, battery storage, or other dedicated energy storage is part of the test system."
+      ]
+    },
+    {
+      "requirement_id": "forecast.peak_load_shaving_load",
+      "stage_id": "forecast",
+      "status": "not_applicable",
+      "rationale": "Der Demo umfasst weder Markt- oder Netzdienstleistungsteilnahme, Peak Load Shaving, Eigenerzeugung noch externe Akteure mit Lastprognosebedarf.",
+      "evidence_quotes": [
+        "Peak Load Shaving is not an objective, and no peak-demand charge, contractual peak-load limit, or grid-connection capacity limit is part of the demo."
+      ]
+    },
+    {
+      "requirement_id": "forecast.external_actor_load",
+      "stage_id": "forecast",
+      "status": "not_applicable",
+      "rationale": "Der Demo umfasst weder Markt- oder Netzdienstleistungsteilnahme, Peak Load Shaving, Eigenerzeugung noch externe Akteure mit Lastprognosebedarf.",
+      "evidence_quotes": [
+        "No on-site electricity generation, battery storage, or other dedicated energy storage is part of the test system."
+      ]
+    },
+    {
+      "requirement_id": "forecast.variable_renewable_generation",
+      "stage_id": "forecast",
+      "status": "not_applicable",
+      "rationale": "Der Demo umfasst weder Markt- oder Netzdienstleistungsteilnahme, Peak Load Shaving, Eigenerzeugung noch externe Akteure mit Lastprognosebedarf.",
+      "evidence_quotes": [
+        "No on-site electricity generation, battery storage, or other dedicated energy storage is part of the test system."
+      ]
+    },
+    {
+      "requirement_id": "forecast.energy_and_market_prices",
+      "stage_id": "forecast",
+      "status": "partially_fulfilled",
+      "rationale": "Intraday-Preise für künftige Lieferperioden sind grundsätzlich beziehbar, jedoch nur manuell und ohne zyklische maschinenlesbare Bereitstellung.",
+      "evidence_quotes": [
+        "Power Prices can be recieved from the stock exchange operator for the continuous intraday power exchange.",
+        "There is no cyclical or automated machine-readable retrieval of the latest power prices."
+      ]
+    },
+    {
+      "requirement_id": "forecast.downstream_production_volume",
+      "stage_id": "forecast",
+      "status": "not_applicable",
+      "rationale": "Es bestehen keine logistischen Upstream- oder Downstream-Abhängigkeiten.",
+      "evidence_quotes": [
+        "No downstream or upstream processes need to be supplied."
+      ]
+    },
+    {
+      "requirement_id": "forecast.upstream_material_flow",
+      "stage_id": "forecast",
+      "status": "not_applicable",
+      "rationale": "Es bestehen keine logistischen Upstream- oder Downstream-Abhängigkeiten.",
+      "evidence_quotes": [
+        "No downstream or upstream processes need to be supplied."
+      ]
+    },
+    {
+      "requirement_id": "forecast.ambient_and_weather_conditions",
+      "stage_id": "forecast",
+      "status": "not_fulfilled",
+      "rationale": "Die Labortemperatur beeinflusst den Betrieb, es existiert aber keine Prognose.",
+      "evidence_quotes": [
+        "Heat loss and therefore temperature depends on the ambient temperature in the lab."
+      ]
+    },
+    {
+      "requirement_id": "forecast.incoming_material_quality",
+      "stage_id": "forecast",
+      "status": "not_applicable",
+      "rationale": "Die Qualität des Leitungswassers wird als konstant behandelt.",
+      "evidence_quotes": [
+        "Tap-water quality is assumed to remain constant."
+      ]
+    },
+    {
+      "requirement_id": "simulation.predeployment_feasibility",
+      "stage_id": "simulation",
+      "status": "not_fulfilled",
+      "rationale": "Das Anlagenverhalten ist nur über streuende Erfahrungswerte bekannt und wird von keinem Planungsmodell exakt abgebildet; eine simulative Machbarkeitsprüfung von Fahrplänen vor der Ausführung existiert nicht.",
+      "evidence_quotes": [
+        "They scatter noticeably between runs, and the causes of this scatter are not fully understood."
+      ]
+    },
+    {
+      "requirement_id": "simulation.development_testing",
+      "stage_id": "simulation",
+      "status": "not_fulfilled",
+      "rationale": "Es existiert kein Simulationsmodell, das für Entwicklung oder Test genutzt werden könnte.",
+      "evidence_quotes": []
+    },
+    {
+      "requirement_id": "simulation.process_understanding",
+      "stage_id": "simulation",
+      "status": "not_fulfilled",
+      "rationale": "Die genannten Zahlenwerte sind Erfahrungswerte mit unverstandener Streuung; Simulationen werden zum Prozessverständnis nicht eingesetzt.",
+      "evidence_quotes": [
+        "All numerical values in this description (capacity, electrical power, heat-up duration, cool-down rates, production rate) are estimates derived from operating experience, not results of a characterization campaign.",
+        "They scatter noticeably between runs, and the causes of this scatter are not fully understood."
+      ]
+    },
+    {
+      "requirement_id": "data_and_information_management.managed_data_exchange",
+      "stage_id": "data_and_information_management",
+      "status": "not_fulfilled",
+      "rationale": "Es gibt keine Management- oder Integrationskomponente für die Datenflüsse; der interne Austausch läuft nur auf Best-Effort-Basis.",
+      "evidence_quotes": [
+        "Internal data exchange is operated on a best-effort basis without an availability guarantee."
+      ]
+    },
+    {
+      "requirement_id": "data_and_information_management.semantic_interoperability",
+      "stage_id": "data_and_information_management",
+      "status": "not_fulfilled",
+      "rationale": "Die Bedeutung der ausgetauschten Werte ist nur informell in der Entwicklungsumgebung bekannt und nicht verbindlich dokumentiert.",
+      "evidence_quotes": [
+        "The interface is not used; sensor readings and actuator values are accessed through the plc development environment."
+      ]
+    },
+    {
+      "requirement_id": "data_and_information_management.correct_distribution",
+      "stage_id": "data_and_information_management",
+      "status": "not_fulfilled",
+      "rationale": "Es gibt keine ziel- und zeitgerechte Wertübertragung im laufenden Betrieb.",
+      "evidence_quotes": [
+        "Apart from starting and terminating the program, no values can be written into the running control program from outside."
+      ]
+    },
+    {
+      "requirement_id": "data_and_information_management.component_access",
+      "stage_id": "data_and_information_management",
+      "status": "partially_fulfilled",
+      "rationale": "Der zentrale PC erreicht die SPS-Werte und lokale Dateien, hat aber keinen direkten maschinenlesbaren Zugriff auf aktuelle Marktpreise.",
+      "evidence_quotes": [
+        "The central PC can access the PLC values and locally stored input files."
+      ]
+    },
+    {
+      "requirement_id": "analytics.plan_actual_execution_accuracy",
+      "stage_id": "analytics",
+      "status": "not_fulfilled",
+      "rationale": "Ohne Fahrplan und ohne aufgezeichnete Ist-Daten ist kein Plan-Ist-Vergleich möglich.",
+      "evidence_quotes": []
+    },
+    {
+      "requirement_id": "analytics.real_time",
+      "stage_id": "analytics",
+      "status": "not_fulfilled",
+      "rationale": "Es existiert keinerlei Analytics und damit auch keine echtzeitnahe Auswertung.",
+      "evidence_quotes": []
+    },
+    {
+      "requirement_id": "analytics.energy_plan_actual",
+      "stage_id": "analytics",
+      "status": "not_fulfilled",
+      "rationale": "Ein Plan-Ist-Vergleich des Energieverbrauchs findet nicht statt.",
+      "evidence_quotes": []
+    },
+    {
+      "requirement_id": "analytics.generation_plan_actual",
+      "stage_id": "analytics",
+      "status": "not_applicable",
+      "rationale": "Es gibt keine lokale Energieerzeugung.",
+      "evidence_quotes": [
+        "No on-site electricity generation, battery storage, or other dedicated energy storage is part of the test system."
+      ]
+    },
+    {
+      "requirement_id": "analytics.production_plan_actual",
+      "stage_id": "analytics",
+      "status": "not_fulfilled",
+      "rationale": "Ein Plan-Ist-Vergleich des Produktionsvolumens findet nicht statt; das Volumen wird zudem nicht gemessen.",
+      "evidence_quotes": [
+        "Only at temperatures in the column head of above 90 °C does any product flow into the product container."
+      ]
+    },
+    {
+      "requirement_id": "analytics.quality_plan_actual",
+      "stage_id": "analytics",
+      "status": "not_fulfilled",
+      "rationale": "Die Produktionsrate ist die prozessqualitätsrelevante Größe des Demos und hängt von der unkontrollierten, schwankenden Laborumgebungstemperatur ab. Ein Vergleich geplanter mit gemessenen Prozessqualitätsgrößen findet im Ist-Zustand nicht statt.",
+      "evidence_quotes": [
+        "The laboratory ambient temperature is not controlled and fluctuates over the course of a day and between days, and these fluctuations have a relevant influence on the production rate of the column."
+      ]
+    },
+    {
+      "requirement_id": "analytics.deviation_detection",
+      "stage_id": "analytics",
+      "status": "not_fulfilled",
+      "rationale": "Es gibt keine Abweichungserkennung.",
+      "evidence_quotes": [
+        "The control program provides a simple start/stop operation."
+      ]
+    },
+    {
+      "requirement_id": "analytics.operator_notification",
+      "stage_id": "analytics",
+      "status": "not_fulfilled",
+      "rationale": "Mangels Abweichungserkennung existiert keine Operatorbenachrichtigung.",
+      "evidence_quotes": [
+        "The control program provides a simple start/stop operation."
+      ]
+    },
+    {
+      "requirement_id": "analytics.quantify_benefits_and_drawbacks",
+      "stage_id": "analytics",
+      "status": "not_fulfilled",
+      "rationale": "Nutzen und Nachteile des flexiblen Betriebs werden nicht quantifiziert.",
+      "evidence_quotes": []
+    },
+    {
+      "requirement_id": "analytics.financial_benefit",
+      "stage_id": "analytics",
+      "status": "not_fulfilled",
+      "rationale": "Ein finanzieller Vorteil wird weder berechnet noch gegen eine Referenz verglichen.",
+      "evidence_quotes": []
+    },
+    {
+      "requirement_id": "analytics.energy_cost",
+      "stage_id": "analytics",
+      "status": "not_fulfilled",
+      "rationale": "Stromkosten werden nicht ausgewertet.",
+      "evidence_quotes": []
+    },
+    {
+      "requirement_id": "analytics.production_volume",
+      "stage_id": "analytics",
+      "status": "not_fulfilled",
+      "rationale": "Das produzierte Volumen wird nicht erfasst und damit auch nicht ausgewertet.",
+      "evidence_quotes": [
+        "Only at temperatures in the column head of above 90 °C does any product flow into the product container."
+      ]
+    },
+    {
+      "requirement_id": "analytics.other_cost_factors",
+      "stage_id": "analytics",
+      "status": "not_applicable",
+      "rationale": "Weitere flexible Kostenfaktoren gelten im Demo als konstant oder irrelevant.",
+      "evidence_quotes": [
+        "Water, other utilities, logistics, maintenance, wear, personnel, emissions, and capital costs are treated as constant or irrelevant."
+      ]
+    },
+    {
+      "requirement_id": "analytics.ecological_benefit",
+      "stage_id": "analytics",
+      "status": "not_applicable",
+      "rationale": "Ökologische Ziele oder Berichte sind nicht Bestandteil des Demo-Cases.",
+      "evidence_quotes": [
+        "CO2 reduction and ecological reporting are not objectives of the demo."
+      ]
+    },
+    {
+      "requirement_id": "analytics.compare_alternative_plans",
+      "stage_id": "analytics",
+      "status": "not_applicable",
+      "rationale": "Es werden keine Alternativfahrpläne erzeugt oder verglichen.",
+      "evidence_quotes": [
+        "Alternative schedules for operator selection are not part of the demo."
+      ]
+    },
+    {
+      "requirement_id": "human_machine_interface.flexibility_user_input",
+      "stage_id": "human_machine_interface",
+      "status": "not_fulfilled",
+      "rationale": "Es existiert kein HMI. Die SPS-Entwicklungsumgebung ist kein Ersatz für die geforderte Bedien- oder Anzeigeoberfläche.",
+      "evidence_quotes": [
+        "currently there is no HMI. PLC Set points and sensor readings can be read/set during operation via the PLC development environment."
+      ]
+    },
+    {
+      "requirement_id": "human_machine_interface.user_control_commands",
+      "stage_id": "human_machine_interface",
+      "status": "not_fulfilled",
+      "rationale": "Es existiert kein HMI. Die SPS-Entwicklungsumgebung ist kein Ersatz für die geforderte Bedien- oder Anzeigeoberfläche.",
+      "evidence_quotes": [
+        "currently there is no HMI. PLC Set points and sensor readings can be read/set during operation via the PLC development environment."
+      ]
+    },
+    {
+      "requirement_id": "human_machine_interface.configure_planning",
+      "stage_id": "human_machine_interface",
+      "status": "not_fulfilled",
+      "rationale": "Es existiert kein HMI. Die SPS-Entwicklungsumgebung ist kein Ersatz für die geforderte Bedien- oder Anzeigeoberfläche.",
+      "evidence_quotes": [
+        "currently there is no HMI. PLC Set points and sensor readings can be read/set during operation via the PLC development environment."
+      ]
+    },
+    {
+      "requirement_id": "human_machine_interface.adjust_operational_goals",
+      "stage_id": "human_machine_interface",
+      "status": "not_fulfilled",
+      "rationale": "Es existiert kein HMI. Die SPS-Entwicklungsumgebung ist kein Ersatz für die geforderte Bedien- oder Anzeigeoberfläche.",
+      "evidence_quotes": [
+        "currently there is no HMI. PLC Set points and sensor readings can be read/set during operation via the PLC development environment."
+      ]
+    },
+    {
+      "requirement_id": "human_machine_interface.adjust_model_parameters",
+      "stage_id": "human_machine_interface",
+      "status": "not_fulfilled",
+      "rationale": "Es existiert kein HMI. Die SPS-Entwicklungsumgebung ist kein Ersatz für die geforderte Bedien- oder Anzeigeoberfläche.",
+      "evidence_quotes": [
+        "currently there is no HMI. PLC Set points and sensor readings can be read/set during operation via the PLC development environment."
+      ]
+    },
+    {
+      "requirement_id": "human_machine_interface.trigger_planning",
+      "stage_id": "human_machine_interface",
+      "status": "not_fulfilled",
+      "rationale": "Es existiert kein HMI. Die SPS-Entwicklungsumgebung ist kein Ersatz für die geforderte Bedien- oder Anzeigeoberfläche.",
+      "evidence_quotes": [
+        "currently there is no HMI. PLC Set points and sensor readings can be read/set during operation via the PLC development environment."
+      ]
+    },
+    {
+      "requirement_id": "human_machine_interface.save_information",
+      "stage_id": "human_machine_interface",
+      "status": "not_fulfilled",
+      "rationale": "Es existiert kein HMI. Die SPS-Entwicklungsumgebung ist kein Ersatz für die geforderte Bedien- oder Anzeigeoberfläche.",
+      "evidence_quotes": [
+        "currently there is no HMI. PLC Set points and sensor readings can be read/set during operation via the PLC development environment."
+      ]
+    },
+    {
+      "requirement_id": "human_machine_interface.display_measurements",
+      "stage_id": "human_machine_interface",
+      "status": "not_fulfilled",
+      "rationale": "Es existiert kein HMI. Die SPS-Entwicklungsumgebung ist kein Ersatz für die geforderte Bedien- oder Anzeigeoberfläche.",
+      "evidence_quotes": [
+        "currently there is no HMI. PLC Set points and sensor readings can be read/set during operation via the PLC development environment."
+      ]
+    },
+    {
+      "requirement_id": "human_machine_interface.display_external_information",
+      "stage_id": "human_machine_interface",
+      "status": "not_fulfilled",
+      "rationale": "Es existiert kein HMI. Die SPS-Entwicklungsumgebung ist kein Ersatz für die geforderte Bedien- oder Anzeigeoberfläche.",
+      "evidence_quotes": [
+        "currently there is no HMI. PLC Set points and sensor readings can be read/set during operation via the PLC development environment."
+      ]
+    },
+    {
+      "requirement_id": "human_machine_interface.display_flexibility",
+      "stage_id": "human_machine_interface",
+      "status": "not_applicable",
+      "rationale": "Die Anforderung dient reaktiven Flexibility Calls; der Demo-Case ist proaktiv und hat keine solchen Abrufe.",
+      "evidence_quotes": [
+        "The demo aims to shift electricity consumption to lower-price periods."
+      ]
+    },
+    {
+      "requirement_id": "human_machine_interface.display_operating_plan",
+      "stage_id": "human_machine_interface",
+      "status": "not_fulfilled",
+      "rationale": "Es existiert kein HMI. Die SPS-Entwicklungsumgebung ist kein Ersatz für die geforderte Bedien- oder Anzeigeoberfläche.",
+      "evidence_quotes": [
+        "currently there is no HMI. PLC Set points and sensor readings can be read/set during operation via the PLC development environment."
+      ]
+    },
+    {
+      "requirement_id": "human_machine_interface.display_forecasts",
+      "stage_id": "human_machine_interface",
+      "status": "not_fulfilled",
+      "rationale": "Es existiert kein HMI. Die SPS-Entwicklungsumgebung ist kein Ersatz für die geforderte Bedien- oder Anzeigeoberfläche.",
+      "evidence_quotes": [
+        "currently there is no HMI. PLC Set points and sensor readings can be read/set during operation via the PLC development environment."
+      ]
+    },
+    {
+      "requirement_id": "human_machine_interface.display_kpis",
+      "stage_id": "human_machine_interface",
+      "status": "not_fulfilled",
+      "rationale": "Es existiert kein HMI. Die SPS-Entwicklungsumgebung ist kein Ersatz für die geforderte Bedien- oder Anzeigeoberfläche.",
+      "evidence_quotes": [
+        "currently there is no HMI. PLC Set points and sensor readings can be read/set during operation via the PLC development environment."
+      ]
+    },
+    {
+      "requirement_id": "human_machine_interface.display_benefits_and_drawbacks",
+      "stage_id": "human_machine_interface",
+      "status": "not_fulfilled",
+      "rationale": "Es existiert kein HMI. Die SPS-Entwicklungsumgebung ist kein Ersatz für die geforderte Bedien- oder Anzeigeoberfläche.",
+      "evidence_quotes": [
+        "currently there is no HMI. PLC Set points and sensor readings can be read/set during operation via the PLC development environment."
+      ]
+    },
+    {
+      "requirement_id": "communication.external_actor_exchange",
+      "stage_id": "communication",
+      "status": "not_fulfilled",
+      "rationale": "Der automatisierte Use Case hängt von aktuellen externen Intraday-Preisen ab; diese werden derzeit nur manuell beschafft und nicht automatisch maschinenlesbar abgerufen.",
+      "evidence_quotes": [
+        "There is no cyclical or automated machine-readable retrieval of the latest power prices."
+      ]
+    },
+    {
+      "requirement_id": "communication.market_bids",
+      "stage_id": "communication",
+      "status": "not_applicable",
+      "rationale": "Marktgebote, Forecast-Übermittlung und Flexibility Calls externer Akteure sind nicht Teil des Demo-Cases.",
+      "evidence_quotes": [
+        "The demo aims to shift electricity consumption to lower-price periods."
+      ]
+    },
+    {
+      "requirement_id": "communication.communicate_load_and_flexibility_forecasts",
+      "stage_id": "communication",
+      "status": "not_applicable",
+      "rationale": "Marktgebote, Forecast-Übermittlung und Flexibility Calls externer Akteure sind nicht Teil des Demo-Cases.",
+      "evidence_quotes": [
+        "The demo aims to shift electricity consumption to lower-price periods."
+      ]
+    },
+    {
+      "requirement_id": "communication.receive_grid_operator_calls",
+      "stage_id": "communication",
+      "status": "not_applicable",
+      "rationale": "Marktgebote, Forecast-Übermittlung und Flexibility Calls externer Akteure sind nicht Teil des Demo-Cases.",
+      "evidence_quotes": [
+        "The demo aims to shift electricity consumption to lower-price periods."
+      ]
+    },
+    {
+      "requirement_id": "communication.receive_aggregator_calls",
+      "stage_id": "communication",
+      "status": "not_applicable",
+      "rationale": "Marktgebote, Forecast-Übermittlung und Flexibility Calls externer Akteure sind nicht Teil des Demo-Cases.",
+      "evidence_quotes": [
+        "The demo aims to shift electricity consumption to lower-price periods."
+      ]
+    },
+    {
+      "requirement_id": "communication.internal_component_exchange",
+      "stage_id": "communication",
+      "status": "not_fulfilled",
+      "rationale": "Interner Austausch funktioniert nur Best Effort; eine jederzeitige Verfügbarkeit ist nicht abgesichert.",
+      "evidence_quotes": [
+        "Internal data exchange is operated on a best-effort basis without an availability guarantee."
+      ]
+    },
+    {
+      "requirement_id": "data_storage.support_engineering_and_evaluation",
+      "stage_id": "data_storage",
+      "status": "not_fulfilled",
+      "rationale": "Es werden keine Betriebsdaten aufgezeichnet oder gespeichert; es gibt weder Datenlogger noch Historian oder Datenbank.",
+      "evidence_quotes": []
+    },
+    {
+      "requirement_id": "data_storage.planning_model_data",
+      "stage_id": "data_storage",
+      "status": "not_fulfilled",
+      "rationale": "Es werden keine Betriebsdaten aufgezeichnet oder gespeichert; es gibt weder Datenlogger noch Historian oder Datenbank.",
+      "evidence_quotes": []
+    },
+    {
+      "requirement_id": "data_storage.operational_planning_data",
+      "stage_id": "data_storage",
+      "status": "not_fulfilled",
+      "rationale": "Es werden keine Betriebsdaten aufgezeichnet oder gespeichert; es gibt weder Datenlogger noch Historian oder Datenbank.",
+      "evidence_quotes": []
+    },
+    {
+      "requirement_id": "data_storage.control_program_data",
+      "stage_id": "data_storage",
+      "status": "not_fulfilled",
+      "rationale": "Es werden keine Betriebsdaten aufgezeichnet oder gespeichert; es gibt weder Datenlogger noch Historian oder Datenbank.",
+      "evidence_quotes": []
+    },
+    {
+      "requirement_id": "data_storage.strategy_evaluation_data",
+      "stage_id": "data_storage",
+      "status": "not_fulfilled",
+      "rationale": "Es werden keine Betriebsdaten aufgezeichnet oder gespeichert; es gibt weder Datenlogger noch Historian oder Datenbank.",
+      "evidence_quotes": []
+    },
+    {
+      "requirement_id": "control.higher_level_sensor_access",
+      "stage_id": "control",
+      "status": "fulfilled",
+      "rationale": "Die SPS hostet nativ einen OPC-UA-Server, über den höhere IT-Komponenten die Sensorwerte lesen könnten; die Schnittstelle wird derzeit nicht genutzt.",
+      "evidence_quotes": [
+        "The plc natively hosts an OPC UA server, so sensor values could in principle be read from the plc over that interface."
+      ]
+    },
+    {
+      "requirement_id": "control.send_signals_to_actuators",
+      "stage_id": "control",
+      "status": "fulfilled",
+      "rationale": "Die SPS schaltet alle fahrplanrelevanten Aktoren.",
+      "evidence_quotes": [
+        "Both heating and auxilliaries are controlled as on/off variables in the plc code."
+      ]
+    },
+    {
+      "requirement_id": "control.receive_automatic_commands",
+      "stage_id": "control",
+      "status": "not_fulfilled",
+      "rationale": "Das Steuerungsprogramm kann keine Fahrplan-Sollwerte empfangen; es lässt sich nur starten und stoppen.",
+      "evidence_quotes": [
+        "Apart from starting and terminating the program, no values can be written into the running control program from outside."
+      ]
+    },
+    {
+      "requirement_id": "control.predict_energy_from_state_and_setpoints",
+      "stage_id": "control",
+      "status": "fulfilled",
+      "rationale": "Für die binären Zustände ist die Zuordnung zu gemessener elektrischer Leistung im Test ausreichend zuverlässig.",
+      "evidence_quotes": [
+        "the mapping from the heater and auxiliary command states to electrical power is treated as sufficiently reliable."
+      ]
+    },
+    {
+      "requirement_id": "actuators.execute_control_signals",
+      "stage_id": "actuators",
+      "status": "fulfilled",
+      "rationale": "Die SPS schaltet Heizung und Hilfsaggregate über ihre Ausgänge.",
+      "evidence_quotes": [
+        "Both heating and auxilliaries are controlled as on/off variables in the plc code."
+      ]
+    },
+    {
+      "requirement_id": "actuators.use_case_suitability",
+      "stage_id": "actuators",
+      "status": "fulfilled",
+      "rationale": "Der nicht hochpräzise Demo-Case ist explizit für binäre Ein/Aus-Aktorik ausgelegt.",
+      "evidence_quotes": [
+        "Both heating and auxilliaries are controlled as on/off variables in the plc code."
+      ]
+    }
+  ],
+  "expected_strategy": {
+    "selected_strategy_id": "benefit_strategy.intraday_trading",
+    "case_mode": "demo",
+    "viability": "viable",
+    "focus_only_on_selected_strategy": true,
+    "productive_hard_requirements_apply": false,
+    "rationale": "Der Nutzer hat die Intraday-preisbasierte Stromkostenoptimierung als gesetzten Demo-Case gewählt. Für Demo-Cases gelten die produktiven Hard Requirements nicht; die Bewertung bleibt auf diese Strategie fokussiert.",
+    "evidence_quotes": [
+      "In this demo case we want to use real prices from the intrady-energy exchange to pick the time windows where power is cheap and operate the column in those windows.",
+      "A demo case can be any of the above strategies, but always with a low entry threshold because no obligations are required -> no hard requirements for demo cases."
+    ]
+  }
+}

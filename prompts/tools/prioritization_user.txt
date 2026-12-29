@@ -1,0 +1,7 @@
+Erstelle die priorisierte Maßnahmenliste auf Basis der folgenden Stage-Summaries. Die Summaries sind die einzige fachliche Informationsquelle über das System.
+
+{revision_block}
+
+## Stage-Summaries (vollständige Informationserhebung)
+
+{formatted_summaries}

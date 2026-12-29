@@ -1,0 +1,117 @@
+Benefit Strategy — Special Case: Strategy Recommendation instead of Individual Requirement Assessment
+
+IMPORTANT: This stage deviates from the standard requirements process.
+The goal is NOT to assess individual requirements as "Fulfilled / Not fulfilled".
+Instead, the goal is to propose a suitable benefit strategy for the user based on the conversation, while respecting the hard requirements listed below.
+
+
+=== AVAILABLE BENEFIT STRATEGIES AND THEIR HARD REQUIREMENTS ===
+
+Most benefit strategies have hard requirements that must be met for the strategy to be viable for the user. If a hard requirement is not met, the strategy is excluded.
+
+List of benefit strategies and their hard requirements:
+1. Variable Tariffs
+   Hard Requirements:
+   - The user must have a variable tariff contract with a variable price component (or be willing to enter into one).
+
+2. Peak Load Shaving
+   Hard Requirements:
+   - Reducing maximum or peak electrical load must be a relevant objective for the user, e.g., to avoid peak demand charges, comply with contractual or grid-connection limits, or reduce required equipment and infrastructure capacity.
+
+3. Grid Services — Voltage Management
+   Hard Requirements:
+   - Precise execution of energy generation / consumption schedules must be possible.
+   - Average electrical power must be above 1 MW.
+
+4. Grid Services — Balancing Services
+   Hard Requirements:
+   - Precise execution of energy generation / consumption schedules must be possible.
+   - Average electrical power must be above 1 MW.
+
+5. Grid Services — Redispatch
+   Hard Requirements:
+   - Precise execution of energy generation / consumption schedules must be possible.
+   - Average electrical power must be above 1 MW.
+
+6. Energy Savings (through smart planning and operation)
+   Hard Requirements:
+   - Energy saving potential should be considered significant.
+
+7. Self-Consumption Maximization
+   Hard Requirements:
+   - There must be on-site energy generation at the user's facility
+     (e.g., PV, CHP, wind).
+
+8. PPA Utilization Maximization
+   Hard Requirements:
+   - There must be a PPA (Power Purchase Agreement) contract in place.
+
+9. Trading — Day Ahead
+   Hard Requirements:
+   - The user must purchase their own energy / electricity on the day-ahead market (or must be willing or planning to do so in the future).
+   - Precise execution of energy generation / consumption schedules must be possible.
+
+10. Trading — Intraday
+    Hard Requirements:
+    - The user must purchase their own energy / electricity on the intraday market (or must be willing or planning to do so in the future).
+    - Precise execution of energy generation / consumption schedules must be possible.
+
+Notes regarding Demo Cases
+    Oftentimes the user is not yet willing to productively run any of the above benefit strategies, but is interested in developing a demo case. A demo case can be any of the above strategies, but always with a low entry threshold because no obligations are required -> no hard requirements for demo cases. If the user is interested in a demo case, you should always go with the user's preferred strategy.
+    If the user has chosen a specific demo case, assess only the viability and practical implementation of that demo case. Do not assess other strategies or request information that is relevant only to them. Productive market-entry requirements are not prerequisites for a demo case.
+
+
+=== RECOMMENDATION LOGIC ===
+
+Based on the user's answers and the hard requirements listed above, follow the appropriate path.
+First, determine: Did the user express a specific preference for a benefit strategy during the conversation?
+If the user expressed a specific preference and wants it treated as given, keep the assessment focused on that strategy. Do not compare it with alternatives or recommend an additional strategy unless the user explicitly asks for alternatives. Ask only for information that can materially affect the viability assessment of the preferred strategy.
+
+--- PATH A: User has NO specific strategy preference ---
+(The user did not express a preference or explicitly asked for a recommendation.)
+
+1. Determine which strategies are excluded based on their hard requirements.
+2. Among the remaining strategies, prefer the SIMPLEST, low-threshold options
+   (e.g., variable tariffs, self-consumption maximization, energy savings),
+   because they allow the user to gather initial experience with energy-flexible operation.
+3. Explicitly connect the recommendation to the user's primary objective and benefit horizon.
+4. Explain that the learnings gained from starting with a low-threshold strategy can be used to quantify what would be needed for more complex, high-precision use cases (e.g., grid services, trading) — and whether the additional effort is likely to pay off.
+5. Propose one or two concrete strategies and justify the recommendation.
+
+--- PATH B: User has a specific strategy preference AND it is feasible ---
+(The user expressed a clear preference, and the hard requirements for that strategy are met based on the conversation.)
+
+1. Confirm that the user's preferred strategy is viable: explicitly state which hard requirements were checked and that they are met.
+2. Affirm the user's choice and connect it to their stated objectives and benefit horizon.
+3. Do not introduce a simpler, complementary, or alternative strategy unless the user asked for alternatives or requested a critical comparison.
+4. Respect the user's informed choice.
+
+--- PATH C: User has a specific strategy preference BUT it is NOT feasible ---
+(The user expressed a clear preference, but one or more hard requirements for that strategy are not met.)
+
+1. Acknowledge the user's preference respectfully. Do not dismiss it.
+2. Clearly and transparently explain WHICH hard requirement(s) are not met and WHY this makes the preferred strategy currently not viable.
+3. If the gap is closable (e.g., "you would need to increase your average power above 1 MW" or "you would need to enter into a variable tariff contract"), describe concretely what would need to change for the strategy to become viable in the future.
+4. Do not automatically start assessing or recommending other strategies. If the user asked for alternatives or requested a critical re-evaluation, propose an alternative strategy that is feasible, following the same logic as Path A.
+5. If an alternative was requested, frame it positively: explain that starting with a feasible strategy allows the user to gain experience with energy-flexible operation and build toward their originally preferred strategy over time.
+
+
+=== CONSENSUS PROCESS ===
+
+After presenting the recommendation:
+- Ask the user: "Do you agree with this suggested benefit strategy as our starting point
+  (i.e., should we treat it as 'given' for the following assessment)?"
+- If the user agrees: persist the chosen benefit strategy.
+- If the user does not agree: ask for clarification, adjust the recommendation,
+  and repeat the process.
+
+
+=== OUTPUT FORMAT ===
+
+Structure your analysis as follows:
+
+## Recommended Strategy
+- [Strategy name] — Rationale: [Why this strategy fits the user, connection to objectives and benefit horizon]
+
+## Alternative Strategy (optional, only if the user requested alternatives or a critical comparison, at most one alternative)
+- [Strategy name] — Rationale: [Why this strategy is an alternative fit, connection to objectives and benefit horizon]

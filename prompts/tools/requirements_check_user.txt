@@ -1,0 +1,28 @@
+Bewerte jetzt die unten aufgeführten Requirements auf Basis des Gesprächsverlaufs.
+Bewertungsskala, Anwendbarkeitsprüfung, Bewertungslogik, Begriffsregeln und Automatisierungsmaßstab stehen im Systemprompt und gelten unverändert.
+
+Requirements-Liste:
+{requirements_text}
+
+Gesprächsverlauf:
+{conversation_text}
+
+---
+
+Gib das Ergebnis in genau diesem Format aus:
+
+## Bewertung der Requirements
+
+### Nicht erfüllt / Teilweise erfüllt
+- [Requirement-Text exakt] — Bezug (optional): [System / Speicher / On-site Erzeugungsanlage] — Bewertung: [Nicht erfüllt / Teilweise erfüllt] — Begründung: [Kurze Begründung mit Beleg-Zitat aus dem Gespräch, bei Nicht erfüllt: 1 Satz, bei Teilweise erfüllt: 2-3 Sätze]
+
+### Unklar
+- [Requirement-Text exakt] — Bezug (optional): [System / Speicher / On-site / Organisation] — Klärungsstatus: [Rückfrage erforderlich / Information ausdrücklich nicht bekannt oder verfügbar] — Fehlende Info: [1 Satz, welche konkrete Information fehlt]
+
+### Erfüllt
+- [Requirement-Text exakt] — Bezug (optional): [System / Speicher / On-site / Organisation] — Bewertung: [Erfüllt] — Begründung: [1 Satz mit Beleg-Zitat aus dem Gespräch]
+
+### Nicht anwendbar
+- [Requirement-Text exakt] — Bezug (optional): [System / Speicher / On-site / Organisation] — Bewertung: [Nicht anwendbar] — Begründung: [1 Satz: welche Anwendbarkeitsbedingung nachweislich nicht erfüllt ist, mit Beleg-Zitat]
+
+Sind keine Requirements „Nicht erfüllt", „Teilweise erfüllt" oder „Unklar", schreibe unter den ersten beiden Abschnitten: „Alle Requirements sind erfüllt oder nicht anwendbar."

@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="de" x-data="app()" :class="{ 'dark': darkMode }">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Energy Flexibility Agent UI</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Alpine.js via CDN -->
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <!-- Marked.js for Markdown rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        [x-cloak] { display: none !important; }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+        .prose pre { background-color: #f3f4f6; padding: 1rem; border-radius: 0.5rem; overflow-x: auto; }
+        .dark .prose pre { background-color: #1f2937; color: #f9fafb; }
+        .prose ul { list-style-type: disc; padding-left: 1.5rem; margin-top: 0.5rem; margin-bottom: 0.5rem; }
+        .prose li { margin-top: 0.25rem; margin-bottom: 0.25rem; }
+        .prose h1, .prose h2, .prose h3 { font-weight: bold; margin-top: 1rem; margin-bottom: 0.5rem; }
+        .prose h1 { font-size: 1.25rem; }
+        .prose h2 { font-size: 1.1rem; }
+        .prose h3 { font-size: 1rem; }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 font-sans transition-colors duration-200">
+    <div class="h-screen flex flex-col" x-init="initApp()">
+        <!-- Header -->
+        <header class="bg-white dark:bg-gray-800 border-b dark:border-gray-700 px-4 py-3 flex items-center justify-between shadow-sm z-10">
+            <div class="flex items-center space-x-3">
+                <div class="bg-primary-600 p-1.5 rounded-lg text-white">
+                    <i data-lucide="zap" class="w-6 h-6"></i>
+                </div>
+                <h1 class="text-xl font-bold tracking-tight">Energy Flex Agent</h1>
+            </div>
+
+            <div class="flex items-center space-x-4">
+                <div class="hidden md:flex flex-col items-end mr-4">
+                    <span class="text-xs text-gray-500 dark:text-gray-400">Session ID</span>
+                    <span class="text-sm font-mono font-medium" x-text="sessionId || 'Keine Session'"></span>
+                </div>
+
+                <div class="flex items-center bg-gray-100 dark:bg-gray-700 rounded-full p-1">
+                    <button @click="darkMode = false" class="p-1.5 rounded-full" :class="!darkMode ? 'bg-white shadow text-primary-600' : 'text-gray-500'">
+                        <i data-lucide="sun" class="w-4 h-4"></i>
+                    </button>
+                    <button @click="darkMode = true" class="p-1.5 rounded-full" :class="darkMode ? 'bg-gray-600 shadow text-primary-400' : 'text-gray-500'">
+                        <i data-lucide="moon" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <div class="h-6 w-px bg-gray-200 dark:bg-gray-700"></div>
+
+                <button @click="newSession()" class="flex items-center space-x-1.5 bg-primary-600 hover:bg-primary-700 text-white px-3 py-1.5 rounded-md text-sm font-medium transition-colors">
+                    <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                    <span>Neu</span>
+                </button>
+                
+                <button @click="exportSession()" :disabled="!sessionId" class="flex items-center space-x-1.5 bg-white dark:bg-gray-700 border dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-600 px-3 py-1.5 rounded-md text-sm font-medium transition-colors disabled:opacity-50">
+                    <i data-lucide="download" class="w-4 h-4"></i>
+                    <span>Export</span>
+                </button>
+
+                <label class="cursor-pointer flex items-center space-x-1.5 bg-white dark:bg-gray-700 border dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-600 px-3 py-1.5 rounded-md text-sm font-medium transition-colors">
+                    <i data-lucide="upload" class="w-4 h-4"></i>
+                    <span>Import</span>
+                    <input type="file" @change="importSession($event)" class="hidden">
+                </label>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-1 flex overflow-hidden">
+            <!-- Left Sidebar (Stages) -->
+            <aside class="w-72 bg-white dark:bg-gray-800 border-r dark:border-gray-700 flex flex-col">
+                <div class="p-4 border-b dark:border-gray-700">
+                    <h2 class="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Stages</h2>
+                    <div class="mt-4 bg-gray-100 dark:bg-gray-900 rounded-full h-2.5 w-full overflow-hidden">
+                        <div class="bg-primary-600 h-full transition-all duration-500" :style="`width: ${progressPercent}%`"></div>
+                    </div>
+                    <div class="mt-2 text-xs text-gray-500 dark:text-gray-400 flex justify-between">
+                        <span x-text="`${completedStageIds.length} von ${stages.length} abgeschlossen`"></span>
+                        <span x-text="`${Math.round(progressPercent)}%`"></span>
+                    </div>
+                </div>
+                <div class="flex-1 overflow-y-auto py-2 custom-scrollbar">
+                    <template x-for="stage in stages" :key="stage.id">
+                        <div class="px-2 mb-1">
+                            <button 
+                                @click="handleStageClick(stage)"
+                                class="w-full flex items-start p-3 rounded-lg text-left transition-all"
+                                :class="{
+                                    'bg-primary-50 dark:bg-primary-900/20 border border-primary-100 dark:border-primary-800': currentStageId === stage.id,
+                                    'hover:bg-gray-100 dark:hover:bg-gray-700': currentStageId !== stage.id
+                                }"
+                            >
+                                <div class="mt-0.5 mr-3 flex-shrink-0">
+                                    <div 
+                                        class="w-5 h-5 rounded-full flex items-center justify-center text-[10px]"
+                                        :class="completedStageIds.includes(stage.id) ? 'bg-green-500 text-white' : (currentStageId === stage.id ? 'bg-primary-500 text-white' : 'bg-gray-200 dark:bg-gray-700 text-gray-500')"
+                                    >
+                                        <template x-if="completedStageIds.includes(stage.id)">
+                                            <i data-lucide="check" class="w-3 h-3"></i>
+                                        </template>
+                                        <template x-if="!completedStageIds.includes(stage.id)">
+                                            <span x-text="stages.indexOf(stage) + 1"></span>
+                                        </template>
+                                    </div>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <h3 class="text-sm font-bold truncate" :class="currentStageId === stage.id ? 'text-primary-700 dark:text-primary-400' : ''" x-text="stage.name"></h3>
+                                    <p class="text-xs text-gray-500 dark:text-gray-400 line-clamp-2 mt-0.5" x-text="stage.description"></p>
+                                </div>
+                                <template x-if="completedStageIds.includes(stage.id) && stageSummaries[stage.id]">
+                                    <div class="ml-2 text-primary-600 hover:text-primary-700" @click.stop="openSummary(stage)">
+                                        <i data-lucide="file-text" class="w-4 h-4"></i>
+                                    </div>
+                                </template>
+                            </button>
+                        </div>
+                    </template>
+                </div>
+            </aside>
+
+            <!-- Chat Area (Center) -->
+            <section class="flex-1 flex flex-col bg-gray-50 dark:bg-gray-900 relative">
+                <!-- Messages -->
+                <div class="flex-1 overflow-y-auto p-4 space-y-4" x-ref="messageContainer">
+                    <template x-for="(msg, index) in messages" :key="index">
+                        <div class="flex flex-col" :class="msg.role === 'user' ? 'items-end' : 'items-start'">
+                            <!-- Role Label -->
+                            <span class="text-xs font-medium text-gray-500 dark:text-gray-400 mb-1 px-2" x-text="msg.role === 'user' ? 'Du' : 'Assistent'"></span>
+                            
+                            <!-- Message Content -->
+                            <div class="max-w-[85%] relative group">
+                                <div 
+                                    class="px-4 py-3 rounded-2xl shadow-sm prose dark:prose-invert max-w-none text-sm leading-relaxed"
+                                    :class="msg.role === 'user' 
+                                        ? 'bg-primary-600 text-white rounded-tr-none' 
+                                        : (msg.isSystem ? 'bg-gray-200 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-tl-none italic text-xs' : 'bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 border dark:border-gray-700 rounded-tl-none')"
+                                    x-html="renderMarkdown(msg.content)"
+                                ></div>
+                                
+                                <!-- Copy Button -->
+                                <button 
+                                    @click="copyToClipboard(msg.content)" 
+                                    class="absolute -right-8 top-2 opacity-0 group-hover:opacity-100 transition-opacity p-1 text-gray-400 hover:text-primary-600"
+                                    title="Nachricht kopieren"
+                                >
+                                    <i data-lucide="copy" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </template>
+                    
+                    <!-- Thinking indicator -->
+                    <div x-show="isThinking" class="flex flex-col items-start" x-cloak>
+                        <span class="text-xs font-medium text-gray-500 mb-1 px-2">Assistent</span>
+                        <div class="bg-white dark:bg-gray-800 border dark:border-gray-700 px-4 py-3 rounded-2xl rounded-tl-none shadow-sm flex items-center space-x-2">
+                            <div class="w-2 h-2 bg-primary-500 rounded-full animate-bounce"></div>
+                            <div class="w-2 h-2 bg-primary-500 rounded-full animate-bounce" style="animation-delay: 0.2s"></div>
+                            <div class="w-2 h-2 bg-primary-500 rounded-full animate-bounce" style="animation-delay: 0.4s"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="h-4"></div>
+                </div>
+
+                <!-- Input Area & Commands -->
+                <div class="bg-white dark:bg-gray-800 border-t dark:border-gray-700 p-4 space-y-4">
+                    <!-- Commands Bar -->
+                    <div class="flex flex-wrap gap-2">
+                        <!-- Stage Change -->
+                        <div class="relative" x-data="{ open: false }" @click.away="open = false">
+                            <button @click="open = !open" class="flex items-center space-x-1.5 px-3 py-1.5 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 rounded-md text-xs font-medium transition-colors">
+                                <i data-lucide="git-branch" class="w-3.5 h-3.5"></i>
+                                <span>Stage wechseln</span>
+                            </button>
+                            <div x-show="open" class="absolute bottom-full left-0 mb-2 w-56 bg-white dark:bg-gray-800 border dark:border-gray-700 rounded-lg shadow-xl py-1 z-20 max-h-60 overflow-y-auto custom-scrollbar" x-cloak>
+                                <template x-for="s in stages" :key="s.id">
+                                    <button @click="runCommand(`/stage set ${s.id}`); open = false" class="w-full text-left px-4 py-2 text-xs hover:bg-gray-100 dark:hover:bg-gray-700" x-text="s.name"></button>
+                                </template>
+                            </div>
+                        </div>
+
+                        <!-- Stage Reset -->
+                        <div class="relative" x-data="{ open: false }" @click.away="open = false">
+                            <button @click="open = !open" class="flex items-center space-x-1.5 px-3 py-1.5 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 rounded-md text-xs font-medium transition-colors">
+                                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                                <span>Stage zurücksetzen</span>
+                            </button>
+                            <div x-show="open" class="absolute bottom-full left-0 mb-2 w-56 bg-white dark:bg-gray-800 border dark:border-gray-700 rounded-lg shadow-xl py-1 z-20 max-h-60 overflow-y-auto custom-scrollbar" x-cloak>
+                                <button @click="runCommand('/stage reset'); open = false" class="w-full text-left px-4 py-2 text-xs hover:bg-gray-100 dark:hover:bg-gray-700 text-red-600 font-semibold italic">Aktuelle Stage</button>
+                                <div class="border-t dark:border-gray-700 my-1"></div>
+                                <template x-for="s in stages" :key="s.id">
+                                    <button @click="runCommand(`/stage reset ${s.id}`); open = false" class="w-full text-left px-4 py-2 text-xs hover:bg-gray-100 dark:hover:bg-gray-700" x-text="s.name"></button>
+                                </template>
+                            </div>
+                        </div>
+
+                        <!-- Rollback -->
+                        <div class="relative" x-data="{ open: false }" @click.away="open = false">
+                            <button @click="open = !open" class="flex items-center space-x-1.5 px-3 py-1.5 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 rounded-md text-xs font-medium transition-colors">
+                                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                                <span>Rollback</span>
+                            </button>
+                            <div x-show="open" class="absolute bottom-full left-0 mb-2 w-24 bg-white dark:bg-gray-800 border dark:border-gray-700 rounded-lg shadow-xl py-1 z-20" x-cloak>
+                                <template x-for="i in [1,2,3,4,5]" :key="i">
+                                    <button @click="runCommand(`/rollback ${i}`); open = false" class="w-full text-center px-4 py-2 text-xs hover:bg-gray-100 dark:hover:bg-gray-700" x-text="`${i} Turn${i > 1 ? 's' : ''}`"></button>
+                                </template>
+                            </div>
+                        </div>
+
+                        <!-- Other Commands -->
+                        <button @click="runCommand('/dump_prompt --both')" class="flex items-center space-x-1.5 px-3 py-1.5 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 rounded-md text-xs font-medium transition-colors">
+                            <i data-lucide="file-json" class="w-3.5 h-3.5"></i>
+                            <span>Prompt Dump</span>
+                        </button>
+                    </div>
+
+                    <!-- Main Input -->
+                    <div class="flex items-end space-x-3">
+                        <div class="flex-1 relative">
+                            <textarea 
+                                x-model="userInput"
+                                @keydown.enter.prevent="sendMessage()"
+                                @input="autoResize($event.target)"
+                                rows="1"
+                                placeholder="Nachricht eingeben..."
+                                class="w-full bg-gray-50 dark:bg-gray-900 border dark:border-gray-700 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all resize-none max-h-48 scrollbar-hide"
+                                :disabled="isThinking || !sessionId"
+                            ></textarea>
+                        </div>
+                        <button 
+                            @click="sendMessage()"
+                            :disabled="!userInput.trim() || isThinking || !sessionId"
+                            class="bg-primary-600 hover:bg-primary-700 disabled:opacity-50 disabled:hover:bg-primary-600 text-white p-3 rounded-xl transition-all shadow-md active:scale-95"
+                        >
+                            <i data-lucide="send" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Sidebar (Context) -->
+            <aside class="w-80 bg-white dark:bg-gray-800 border-l dark:border-gray-700 flex flex-col">
+                <div class="flex border-b dark:border-gray-700">
+                    <button 
+                        @click="rightTab = 'questions'" 
+                        class="flex-1 py-3 text-xs font-bold uppercase tracking-wider border-b-2 transition-colors"
+                        :class="rightTab === 'questions' ? 'border-primary-500 text-primary-600' : 'border-transparent text-gray-500 hover:text-gray-700 dark:hover:text-gray-300'"
+                    >Fragen</button>
+                    <button 
+                        @click="rightTab = 'requirements'" 
+                        class="flex-1 py-3 text-xs font-bold uppercase tracking-wider border-b-2 transition-colors"
+                        :class="rightTab === 'requirements' ? 'border-primary-500 text-primary-600' : 'border-transparent text-gray-500 hover:text-gray-700 dark:hover:text-gray-300'"
+                    >Anforderungen</button>
+                </div>
+                
+                <div class="flex-1 overflow-y-auto p-4 custom-scrollbar">
+                    <div x-show="rightTab === 'questions'" x-cloak class="space-y-4">
+                        <template x-if="!currentStageQuestions">
+                            <div class="text-center py-10">
+                                <i data-lucide="help-circle" class="w-10 h-10 text-gray-300 dark:text-gray-600 mx-auto mb-2"></i>
+                                <p class="text-sm text-gray-400">Keine Fragen geladen</p>
+                            </div>
+                        </template>
+                        <template x-if="currentStageQuestions">
+                            <div class="space-y-3">
+                                <template x-for="(q, idx) in currentStageQuestions.split('\n')" :key="idx">
+                                    <div x-show="q.trim()" class="bg-gray-50 dark:bg-gray-900 p-3 rounded-lg border dark:border-gray-700 text-xs leading-relaxed" x-text="q.trim().replace(/^[-*]\s+/, '')"></div>
+                                </template>
+                            </div>
+                        </template>
+                    </div>
+                    
+                    <div x-show="rightTab === 'requirements'" x-cloak class="space-y-4">
+                        <template x-if="!currentStageRequirements">
+                            <div class="text-center py-10">
+                                <i data-lucide="clipboard-check" class="w-10 h-10 text-gray-300 dark:text-gray-600 mx-auto mb-2"></i>
+                                <p class="text-sm text-gray-400">Keine Anforderungen geladen</p>
+                            </div>
+                        </template>
+                        <template x-if="currentStageRequirements">
+                            <div class="space-y-3">
+                                <template x-for="(r, idx) in currentStageRequirements.split('\n')" :key="idx">
+                                    <div x-show="r.trim()" class="bg-primary-50 dark:bg-primary-900/10 p-3 rounded-lg border border-primary-100 dark:border-primary-900/30 text-xs leading-relaxed text-primary-900 dark:text-primary-300" x-text="r.trim().replace(/^[-*]\s+/, '')"></div>
+                                </template>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </aside>
+        </main>
+
+        <!-- Modals / Overlays -->
+        <div x-show="modalOpen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm" x-cloak @click.self="modalOpen = false">
+            <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl w-full max-w-2xl max-h-[80vh] flex flex-col">
+                <div class="p-6 border-b dark:border-gray-700 flex justify-between items-center">
+                    <h2 class="text-xl font-bold" x-text="modalTitle"></h2>
+                    <button @click="modalOpen = false" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200">
+                        <i data-lucide="x" class="w-6 h-6"></i>
+                    </button>
+                </div>
+                <div class="p-6 overflow-y-auto prose dark:prose-invert max-w-none" x-html="renderMarkdown(modalContent)"></div>
+                <div class="p-4 border-t dark:border-gray-700 flex justify-end">
+                    <button @click="modalOpen = false" class="bg-primary-600 text-white px-6 py-2 rounded-lg font-medium hover:bg-primary-700">Schließen</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast / Notification -->
+        <div 
+            x-show="toast.show" 
+            x-transition:enter="transition ease-out duration-300"
+            x-transition:enter-start="opacity-0 transform translate-y-2"
+            x-transition:enter-end="opacity-100 transform translate-y-0"
+            x-transition:leave="transition ease-in duration-200"
+            x-transition:leave-start="opacity-100 transform translate-y-0"
+            x-transition:leave-end="opacity-0 transform translate-y-2"
+            class="fixed bottom-24 left-1/2 -translate-x-1/2 z-[100] px-4 py-2 bg-gray-900 dark:bg-gray-700 text-white text-sm rounded-full shadow-lg flex items-center space-x-2"
+            x-cloak
+        >
+            <i data-lucide="info" class="w-4 h-4"></i>
+            <span x-text="toast.message"></span>
+        </div>
+    </div>
+
+    <script>
+        function app() {
+            return {
+                sessionId: localStorage.getItem('last_session_id') || '',
+                currentStageId: '',
+                completedStageIds: [],
+                stageSummaries: {},
+                messages: [],
+                stages: [],
+                userInput: '',
+                isThinking: false,
+                rightTab: 'questions',
+                currentStageQuestions: '',
+                currentStageRequirements: '',
+                darkMode: localStorage.getItem('darkMode') === 'true',
+                modalOpen: false,
+                modalTitle: '',
+                modalContent: '',
+                progressPercent: 0,
+                toast: {
+                    show: false,
+                    message: ''
+                },
+
+                _isInternalMessage(content) {
+                    if (!content) return true;
+                    const trimmed = content.trim();
+                    if (!trimmed) return true;
+                    if (trimmed === 'Begin by asking the first question for this stage.') return true;
+                    return false;
+                },
+
+                _extractVisibleMessages(conversation) {
+                    return (conversation || [])
+                        .filter(m => (m.role === 'user' || m.role === 'assistant') && !this._isInternalMessage(m.content))
+                        .map(m => ({
+                            role: m.role,
+                            content: m.content,
+                            isSystem: false
+                        }));
+                },
+
+                async initApp() {
+                    this.$watch('darkMode', val => localStorage.setItem('darkMode', val));
+                    this.$watch('sessionId', val => localStorage.setItem('last_session_id', val));
+                    
+                    lucide.createIcons();
+                    
+                    try {
+                        const resp = await fetch('/api/stages');
+                        this.stages = await resp.json();
+                        
+                        if (this.sessionId) {
+                            await this.loadState();
+                        } else {
+                            await this.newSession();
+                        }
+                    } catch (e) {
+                        console.error('initApp error:', e);
+                        this.showToast('Fehler beim Initialisieren der Anwendung');
+                    }
+                    
+                    this.refreshIcons();
+                },
+
+                async newSession() {
+                    this.isThinking = true;
+                    this.messages = [];
+                    try {
+                        const resp = await fetch('/api/session/new', { method: 'POST' });
+                        const data = await resp.json();
+                        console.log('newSession response:', data);
+                        if (data.error) {
+                            this.showToast('Session-Fehler: ' + data.error);
+                            return;
+                        }
+                        this.sessionId = data.session_id;
+                        this.currentStageId = data.stage_id;
+                        this.completedStageIds = data.completed_stages || [];
+                        if (data.message) {
+                            this.messages = [{ role: 'assistant', content: data.message, isSystem: false }];
+                        }
+                        this.updateProgress();
+                        await this.loadContextData();
+                        this.scrollToBottom();
+                    } catch (e) {
+                        console.error('newSession error:', e);
+                        this.showToast('Fehler beim Starten einer neuen Session');
+                    } finally {
+                        this.isThinking = false;
+                    }
+                },
+
+                async loadState() {
+                    if (!this.sessionId) return;
+                    
+                    try {
+                        const resp = await fetch(`/api/state/${this.sessionId}`);
+                        if (!resp.ok) {
+                            console.error('loadState HTTP error:', resp.status);
+                            this.sessionId = '';
+                            await this.newSession();
+                            return;
+                        }
+                        
+                        const state = await resp.json();
+                        this.currentStageId = state.current_stage_id;
+                        this.completedStageIds = state.completed_stage_ids || [];
+                        this.stageSummaries = state.stage_summaries || {};
+                        
+                        this.messages = this._extractVisibleMessages(state.current_conversation);
+                            
+                        if (this.messages.length === 0) {
+                            this.messages.push({
+                                role: 'assistant',
+                                content: 'Hallo! Ich bin bereit für die Analyse. Fangen wir an.',
+                                isSystem: false
+                            });
+                        }
+                        
+                        this.updateProgress();
+                        await this.loadContextData();
+                        this.scrollToBottom();
+                    } catch (e) {
+                        console.error('loadState error:', e);
+                        this.sessionId = '';
+                        await this.newSession();
+                    }
+                },
+
+                async refreshStageData() {
+                    if (!this.sessionId) return;
+                    try {
+                        const resp = await fetch(`/api/state/${this.sessionId}`);
+                        if (!resp.ok) return;
+                        const state = await resp.json();
+                        const oldStageId = this.currentStageId;
+                        this.currentStageId = state.current_stage_id;
+                        this.completedStageIds = state.completed_stage_ids || [];
+                        this.stageSummaries = state.stage_summaries || {};
+                        this.updateProgress();
+                        if (oldStageId !== this.currentStageId) {
+                            await this.loadContextData();
+                            this.messages = this._extractVisibleMessages(state.current_conversation);
+                        }
+                    } catch (e) {
+                        console.error('refreshStageData error:', e);
+                    }
+                },
+
+                async loadContextData() {
+                    if (!this.currentStageId) return;
+                    
+                    try {
+                        const [qResp, rResp] = await Promise.all([
+                            fetch(`/api/stage/${this.currentStageId}/questions`),
+                            fetch(`/api/stage/${this.currentStageId}/requirements`)
+                        ]);
+                        const qData = await qResp.json();
+                        this.currentStageQuestions = qData.text;
+                        const rData = await rResp.json();
+                        this.currentStageRequirements = rData.text;
+                    } catch (e) {
+                        console.error('loadContextData error:', e);
+                    }
+                },
+
+                async sendMessage() {
+                    if (!this.userInput.trim() || this.isThinking || !this.sessionId) return;
+                    
+                    const text = this.userInput.trim();
+                    this.userInput = '';
+                    
+                    try {
+                        const ta = document.querySelector('textarea');
+                        if (ta) this.autoResize(ta);
+                    } catch (e) { /* ignore */ }
+                    
+                    this.messages.push({ role: 'user', content: text, isSystem: false });
+                    this.scrollToBottom();
+                    
+                    this.isThinking = true;
+                    
+                    try {
+                        const resp = await fetch('/api/chat', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ message: text, session_id: this.sessionId })
+                        });
+                        
+                        if (!resp.ok) {
+                            const errText = await resp.text();
+                            console.error('Chat API error:', resp.status, errText);
+                            this.showToast('Server-Fehler: ' + resp.status);
+                            return;
+                        }
+                        
+                        const data = await resp.json();
+                        console.log('Chat response:', data);
+                        
+                        if (data.status === 'error') {
+                            this.showToast('Fehler: ' + (data.error || 'Unbekannter Fehler'));
+                        } else {
+                            this.messages.push({ 
+                                role: 'assistant', 
+                                content: data.message || '(Keine Antwort erhalten)',
+                                isSystem: false
+                            });
+                            
+                            await this.refreshStageData();
+                        }
+                    } catch (e) {
+                        console.error('sendMessage error:', e);
+                        this.showToast('Verbindungsfehler zum Server');
+                    } finally {
+                        this.isThinking = false;
+                        this.scrollToBottom();
+                        this.refreshIcons();
+                    }
+                },
+
+                async runCommand(cmd) {
+                    if (this.isThinking || !this.sessionId) return;
+                    
+                    this.messages.push({ role: 'user', content: cmd, isSystem: true });
+                    this.scrollToBottom();
+                    this.isThinking = true;
+                    
+                    try {
+                        const resp = await fetch('/api/chat', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ message: cmd, session_id: this.sessionId })
+                        });
+                        
+                        if (!resp.ok) {
+                            this.showToast('Server-Fehler: ' + resp.status);
+                            return;
+                        }
+                        
+                        const data = await resp.json();
+                        console.log('Command response:', data);
+                        
+                        if (data.message) {
+                            this.messages.push({ 
+                                role: 'assistant', 
+                                content: data.message,
+                                isSystem: true
+                            });
+                        }
+                        
+                        await this.refreshStageData();
+                    } catch (e) {
+                        console.error('runCommand error:', e);
+                        this.showToast('Verbindungsfehler zum Server');
+                    } finally {
+                        this.isThinking = false;
+                        this.scrollToBottom();
+                        this.refreshIcons();
+                    }
+                },
+
+                async exportSession() {
+                    if (!this.sessionId) return;
+                    window.location.href = `/api/session/export/${this.sessionId}`;
+                },
+
+                async importSession(event) {
+                    const file = event.target.files[0];
+                    if (!file) return;
+                    
+                    const formData = new FormData();
+                    formData.append('file', file);
+                    
+                    try {
+                        const resp = await fetch('/api/session/import', {
+                            method: 'POST',
+                            body: formData
+                        });
+                        
+                        if (!resp.ok) throw new Error('Import failed');
+                        
+                        const data = await resp.json();
+                        this.sessionId = data.session_id;
+                        await this.loadState();
+                        this.showToast('Session erfolgreich importiert');
+                    } catch (e) {
+                        this.showToast('Import fehlgeschlagen: ' + e.message);
+                    }
+                    
+                    event.target.value = ''; // Reset input
+                },
+
+                handleStageClick(stage) {
+                    if (this.completedStageIds.includes(stage.id) && this.stageSummaries[stage.id]) {
+                        this.openSummary(stage);
+                    } else if (this.currentStageId === stage.id) {
+                        this.showToast('Das ist die aktuelle Stage');
+                    } else {
+                        this.showToast('Wechseln Sie die Stage über den Button "Stage wechseln"');
+                    }
+                },
+
+                openSummary(stage) {
+                    this.modalTitle = `Summary: ${stage.name}`;
+                    this.modalContent = this.stageSummaries[stage.id];
+                    this.modalOpen = true;
+                },
+
+                updateProgress() {
+                    if (this.stages.length === 0) return;
+                    this.progressPercent = (this.completedStageIds.length / this.stages.length) * 100;
+                },
+
+                renderMarkdown(text) {
+                    if (!text) return '';
+                    return marked.parse(text);
+                },
+
+                copyToClipboard(text) {
+                    navigator.clipboard.writeText(text).then(() => {
+                        this.showToast('In Zwischenablage kopiert');
+                    });
+                },
+
+                showToast(msg) {
+                    this.toast.message = msg;
+                    this.toast.show = true;
+                    setTimeout(() => this.toast.show = false, 3000);
+                },
+
+                scrollToBottom() {
+                    this.$nextTick(() => {
+                        const container = this.$refs.messageContainer;
+                        if (container) {
+                            container.scrollTop = container.scrollHeight;
+                        }
+                    });
+                },
+
+                autoResize(el) {
+                    el.style.height = 'auto';
+                    el.style.height = el.scrollHeight + 'px';
+                },
+
+                refreshIcons() {
+                    this.$nextTick(() => {
+                        lucide.createIcons();
+                    });
+                }
+            }
+        }
+    </script>
+</body>
+</html>

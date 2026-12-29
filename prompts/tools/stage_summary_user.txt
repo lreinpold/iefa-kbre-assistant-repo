@@ -1,0 +1,61 @@
+Du erstellst die persistierte Summary der gerade abgeschlossenen Stage.
+Die Summary muss alle fachlichen Informationen der Stage und die nach der
+Klärung mit dem Nutzer finalisierte Anforderungsbewertung gemeinsam enthalten.
+Trenne diese Inhalte nicht in separate Dokumente.
+
+Wichtig:
+- Tool-Ausgaben aus einem Requirements Check sind vorläufige Bewertungen.
+- Spätere Korrekturen und die abschließende Freigabe des Nutzers haben Vorrang.
+- Bewerte nicht neu. Persistiere die im Gespräch finalisierte Bewertung.
+
+Stage-Modus:
+{stage_assessment_mode}
+
+Stage-Checkliste / Fragen:
+{stage_questions}
+
+Formaler Katalogauszug für diese Stage:
+{stage_catalog_entries}
+
+Ausgabeformat (Deutsch, kompakt, faktisch):
+
+## Erhobene Informationen und fachlicher Kontext
+- Halte alle beantworteten Checklistenpunkte fest.
+- Unterscheide „Information ausdrücklich nicht bekannt/verfügbar“ von
+  „nicht beantwortet/offen“.
+- Bewahre Details, Einschränkungen, Annahmen und Nutzerkorrekturen so vollständig,
+  dass nachfolgende Stages keine bereits beantworteten Fragen wiederholen müssen.
+
+## Offene Punkte
+- Nur noch tatsächlich offene oder mehrdeutige Punkte nennen.
+- Ausdrücklich unbekannte oder nicht verfügbare Informationen sind keine offene
+  Rückfrage.
+
+## Finale Anforderungsbewertung
+- Bei einer Requirements-Stage muss jede oben angegebene Requirement-ID mindestens
+  einmal wörtlich vorkommen.
+- Gib für jede Requirement-ID die final mit dem Nutzer geklärte Bewertung an:
+  Status, kurze Begründung und konkrete Evidenz aus dem Gespräch.
+- Führe auch erfüllte und nicht anwendbare Requirements vollständig auf.
+- Übernimm keine überholte vorläufige Tool-Bewertung, wenn sie später korrigiert
+  oder vom Nutzer anders finalisiert wurde.
+- In der Benefit-Strategy-Stage: Nenne die ID der final ausgewählten Strategie,
+  Demo- oder Produktivfall, Viabilität, Fokusentscheidung, geltende Hard
+  Requirements, Ziel-Automatisierungsgrad, Begründung und Evidenz.
+- In einer Informations-Stage ohne Requirements: schreibe, dass keine
+  Einzelrequirements bewertet wurden.
+
+Regeln:
+- Keine erfundenen Fakten oder neuen Requirements.
+- Die Summary hält ausschließlich den erhobenen Status quo und die finalisierte
+  Anforderungsbewertung fest. Sie enthält keine Lösungen und keine Spekulation
+  darüber, wie eine Lücke geschlossen werden könnte — weder als eigener Abschnitt
+  noch als Nebensatz, weder als Vorschlag noch als Feststellung. Das gilt auch
+  dann, wenn solche Aussagen im Gespräch gefallen sind.
+- Es wird genau ein System/Subsystem analysiert; relevante Speicher- oder
+  Erzeugungsinstanzen klar zuordnen.
+- Die Summary ist das vollständige persistierte Übergabeartefakt für alle
+  nachfolgenden Stages und die nachträgliche formale Extraktion.
+
+Conversation:
+{conversation_text}

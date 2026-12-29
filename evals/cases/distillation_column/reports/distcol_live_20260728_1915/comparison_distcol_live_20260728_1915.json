@@ -1,0 +1,286 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "assessment_comparison",
+  "case_id": "distillation_column",
+  "session_id": "distcol_live_20260728_1915",
+  "catalog_id": "energy-flexibility-requirements",
+  "summary": {
+    "exact_match": false,
+    "expected_requirement_count": 120,
+    "observed_requirement_count": 120,
+    "matched_status_count": 107,
+    "status_accuracy": 0.8916666666666667,
+    "missing_requirement_count": 0,
+    "unexpected_requirement_count": 0,
+    "status_mismatch_count": 13,
+    "strategy_mismatch_count": 0,
+    "artifact_consistency_error_count": 0
+  },
+  "expected_status_distribution": {
+    "fulfilled": 35,
+    "partially_fulfilled": 19,
+    "not_fulfilled": 21,
+    "not_applicable": 45,
+    "unclear": 0
+  },
+  "observed_status_distribution": {
+    "fulfilled": 35,
+    "partially_fulfilled": 26,
+    "not_fulfilled": 16,
+    "not_applicable": 43,
+    "unclear": 0
+  },
+  "confusion_matrix": {
+    "fulfilled": {
+      "fulfilled": 33,
+      "partially_fulfilled": 2,
+      "not_fulfilled": 0,
+      "not_applicable": 0,
+      "unclear": 0
+    },
+    "partially_fulfilled": {
+      "fulfilled": 0,
+      "partially_fulfilled": 17,
+      "not_fulfilled": 2,
+      "not_applicable": 0,
+      "unclear": 0
+    },
+    "not_fulfilled": {
+      "fulfilled": 0,
+      "partially_fulfilled": 7,
+      "not_fulfilled": 14,
+      "not_applicable": 0,
+      "unclear": 0
+    },
+    "not_applicable": {
+      "fulfilled": 2,
+      "partially_fulfilled": 0,
+      "not_fulfilled": 0,
+      "not_applicable": 43,
+      "unclear": 0
+    },
+    "unclear": {
+      "fulfilled": 0,
+      "partially_fulfilled": 0,
+      "not_fulfilled": 0,
+      "not_applicable": 0,
+      "unclear": 0
+    }
+  },
+  "missing_requirement_ids": [],
+  "unexpected_requirement_ids": [],
+  "status_mismatches": [
+    {
+      "requirement_id": "actuators.use_case_suitability",
+      "stage_id": "actuators",
+      "expected_status": "fulfilled",
+      "observed_status": "partially_fulfilled",
+      "expected_rationale": "Der nicht hochpräzise Demo-Case ist explizit für binäre Ein/Aus-Aktorik ausgelegt.",
+      "observed_rationale": "Das gewählte Vermarktungsszenario (kontinuierlicher Intraday-Handel) stellt theoretisch einen Anwendungsfall mit hohem Präzisionsanspruch an die Fahrplanumsetzung dar. Die Aktoren werden jedoch „ausschließlich diskret als Ein/Aus-Variablen angesteuert“, eine stufenlose Leistungsregelung fehlt. Dies schränkt die physikalische Flexibilität zur hochpräzisen Lastnachführung ein. Für den reinen Betrieb des Labordemonstrators ist dieses Setup dank der hohen Vorhersagegüte des Planungsmodells (RMSE < 5 %) ausreichend, erfüllt jedoch nicht die strengen Kriterien für hochpräzise produktive Marktteilnahmen."
+    },
+    {
+      "requirement_id": "analytics.deviation_detection",
+      "stage_id": "analytics",
+      "expected_status": "not_fulfilled",
+      "observed_status": "partially_fulfilled",
+      "expected_rationale": "Es gibt keine automatische Abweichungserkennung.",
+      "observed_rationale": "Abweichungen zwischen Betriebsplan und Messwerten können über die manuellen Excel-Tabellen im Nachhinein identifiziert werden (z. B. zur Analyse der Betriebsstrategie). Eine Erkennung im laufenden Betrieb zur unmittelbaren Reaktion existiert im Status quo jedoch nicht."
+    },
+    {
+      "requirement_id": "communication.internal_component_exchange",
+      "stage_id": "communication",
+      "expected_status": "not_fulfilled",
+      "observed_status": "partially_fulfilled",
+      "expected_rationale": "Interner Austausch funktioniert nur Best Effort; eine jederzeitige Verfügbarkeit ist nicht abgesichert.",
+      "observed_rationale": "Die Kopplung zwischen PC und SPS ist über OPC UA technisch realisiert. Jedoch ist der Datenaustausch weder hochverfügbar noch lückenlos automatisiert."
+    },
+    {
+      "requirement_id": "data_and_information_management.semantic_interoperability",
+      "stage_id": "data_and_information_management",
+      "expected_status": "not_fulfilled",
+      "observed_status": "partially_fulfilled",
+      "expected_rationale": "Bedeutung, Einheiten und Semantik der OPC-UA-Werte sind nur informell bekannt und nicht verbindlich dokumentiert.",
+      "observed_rationale": "Der Datenaustausch erfolgt ohne formale Dokumentation oder die Nutzung standardisierter Informationsmodelle („Bedeutung der ausgetauschten OPC-UA-Werte ist im lokalen Aufbau informell bekannt, aber nicht formal dokumentiert“)."
+    },
+    {
+      "requirement_id": "data_storage.control_program_data",
+      "stage_id": "data_storage",
+      "expected_status": "partially_fulfilled",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Mehrstündige Kampagnendatensätze sind vorhanden, aber es gibt weder kontinuierliches Logging noch Historian oder Datenbank für eine fortlaufende, wiederholbare Nutzung.",
+      "observed_rationale": "Prozesswerte, Stellgrößen, Sollwerte und Befehlszustände für Steuerungsprogramme werden im laufenden Betrieb nicht kontinuierlich aufgezeichnet oder in einem Historian/einer Datenbank dauerhaft gespeichert."
+    },
+    {
+      "requirement_id": "execution.replan_or_internal_flex_call",
+      "stage_id": "execution",
+      "expected_status": "not_fulfilled",
+      "observed_status": "partially_fulfilled",
+      "expected_rationale": "Es gibt weder automatische Abweichungserkennung mit ausgelöstem Replanning noch interne Flexibilitätsaufrufe.",
+      "observed_rationale": "Die mathematische Fähigkeit zur Neuplanung ist im MILP-Modell gegeben. Der Prozess ist im Betrieb jedoch noch nicht durchgängig geschlossen (Closed-Loop), da eine automatische Abweichungserkennung fehlt („keine automatische Erkennung von Fahrplan-Ist-Abweichungen“) und das manuelle Auslösen der Neuplanung am PC derzeit aufwendig ist („eine Neuoptimierung kann manuell angestoßen werden, ist derzeit aber aufwendig“). Interne Flexibilitätsabrufe werden nicht erzeugt („Es werden keine internen Flexibilitätsabrufe erzeugt oder verteilt“)."
+    },
+    {
+      "requirement_id": "forecast.market_participation_load",
+      "stage_id": "forecast",
+      "expected_status": "not_applicable",
+      "observed_status": "fulfilled",
+      "expected_rationale": "Der Demo umfasst weder Markt-/Netzdienstleistungsteilnahme, Peak Load Shaving, Eigenerzeugung noch externe Akteure mit Lastprognosebedarf.",
+      "observed_rationale": "Der elektrische Lastgang wird für die Optimierung hinreichend zuverlässig direkt aus dem berechneten Fahrplan und den Ein/Aus-Leistungszuständen abgeleitet, was einen separaten Lastforecast erübrigt („der elektrische Lastgang wird aus dem Fahrplan und den Ein/Aus-Leistungszuständen abgeleitet“)."
+    },
+    {
+      "requirement_id": "human_machine_interface.display_measurements",
+      "stage_id": "human_machine_interface",
+      "expected_status": "not_fulfilled",
+      "observed_status": "partially_fulfilled",
+      "expected_rationale": "Es existiert kein HMI. Die SPS-Entwicklungsumgebung ist kein Ersatz für die geforderte Bedien- oder Anzeigeoberfläche.",
+      "observed_rationale": "Messwerte können im laufenden Betrieb über das technische Entwickler-Tool (SPS-Entwicklungsumgebung) abgelesen werden, eine anwendergerechte kontinuierliche Visualisierungsfunktion auf einem GUI fehlt jedoch."
+    },
+    {
+      "requirement_id": "human_machine_interface.trigger_planning",
+      "stage_id": "human_machine_interface",
+      "expected_status": "not_fulfilled",
+      "observed_status": "partially_fulfilled",
+      "expected_rationale": "Es existiert kein HMI. Die SPS-Entwicklungsumgebung ist kein Ersatz für die geforderte Bedien- oder Anzeigeoberfläche.",
+      "observed_rationale": "Das manuelle Auslösen einer Neuoptimierung (Replanning) ist am zentralen PC möglich, ist jedoch aufwendig und erfolgt ohne konkrete Bedienoberfläche. Für die initiale proaktive Planung ist kein Triggerweg im Status Quo dokumentiert."
+    },
+    {
+      "requirement_id": "human_machine_interface.user_control_commands",
+      "stage_id": "human_machine_interface",
+      "expected_status": "not_fulfilled",
+      "observed_status": "partially_fulfilled",
+      "expected_rationale": "Es existiert kein HMI. Die SPS-Entwicklungsumgebung ist kein Ersatz für die geforderte Bedien- oder Anzeigeoberfläche.",
+      "observed_rationale": "Das manuelle Setzen von Sollwerten und Betriebszuständen ist möglich, erfolgt jedoch rein technisch über die SPS-Entwicklungsumgebung statt über ein anwenderfreundliches HMI."
+    },
+    {
+      "requirement_id": "sensors.other_physical_quantity_measurement",
+      "stage_id": "sensors",
+      "expected_status": "not_applicable",
+      "observed_status": "fulfilled",
+      "expected_rationale": "Kühl- und Kondensatorbedingungen gelten konstant; weitere relevante physikalische Einflussgrößen sind für den Testfall nicht definiert.",
+      "observed_rationale": "Die für die Energiekonversion kritische elektrische Leistung von Heizung und Hilfsaggregaten wird getrennt gemessen."
+    },
+    {
+      "requirement_id": "sensors.product_flow_measurement",
+      "stage_id": "sensors",
+      "expected_status": "fulfilled",
+      "observed_status": "partially_fulfilled",
+      "expected_rationale": "Die erzeugte Produktmenge wird über den kontinuierlichen Produktbehälter-Füllstand erfasst.",
+      "observed_rationale": "Es ist kein direkter Durchflussmesser für das gewonnene Destillat verbaut. Die Bestimmung erfolgt stattdessen indirekt und pragmatisch über die kontinuierliche Füllstandsmessung des Produktbehälters."
+    },
+    {
+      "requirement_id": "simulation.development_testing",
+      "stage_id": "simulation",
+      "expected_status": "partially_fulfilled",
+      "observed_status": "not_fulfilled",
+      "expected_rationale": "Die Simulation diente der Entwicklung des Planungsmodells, testet aber keine Execution-Komponenten, Kommunikation, Replanung oder Fehlerfälle.",
+      "observed_rationale": "Das Simulationsmodell wurde nicht zum Testen der Planungs- und Ausführungskomponenten verwendet."
+    }
+  ],
+  "strategy_mismatches": [],
+  "artifact_consistency_errors": [],
+  "stage_results": {
+    "sensors": {
+      "expected": 16,
+      "observed": 16,
+      "matched": 14,
+      "status_mismatched": 2,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "operational_planning": {
+      "expected": 10,
+      "observed": 10,
+      "matched": 10,
+      "status_mismatched": 0,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "planning_model": {
+      "expected": 25,
+      "observed": 25,
+      "matched": 25,
+      "status_mismatched": 0,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "execution": {
+      "expected": 6,
+      "observed": 6,
+      "matched": 5,
+      "status_mismatched": 1,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "forecast": {
+      "expected": 10,
+      "observed": 10,
+      "matched": 9,
+      "status_mismatched": 1,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "simulation": {
+      "expected": 3,
+      "observed": 3,
+      "matched": 2,
+      "status_mismatched": 1,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "data_and_information_management": {
+      "expected": 4,
+      "observed": 4,
+      "matched": 3,
+      "status_mismatched": 1,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "analytics": {
+      "expected": 15,
+      "observed": 15,
+      "matched": 14,
+      "status_mismatched": 1,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "human_machine_interface": {
+      "expected": 14,
+      "observed": 14,
+      "matched": 11,
+      "status_mismatched": 3,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "communication": {
+      "expected": 6,
+      "observed": 6,
+      "matched": 5,
+      "status_mismatched": 1,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "data_storage": {
+      "expected": 5,
+      "observed": 5,
+      "matched": 4,
+      "status_mismatched": 1,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "control": {
+      "expected": 4,
+      "observed": 4,
+      "matched": 4,
+      "status_mismatched": 0,
+      "missing": 0,
+      "unexpected": 0
+    },
+    "actuators": {
+      "expected": 2,
+      "observed": 2,
+      "matched": 1,
+      "status_mismatched": 1,
+      "missing": 0,
+      "unexpected": 0
+    }
+  }
+}
